@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 """
-MedAtlas Global Cross-Subject Concept & MCQ Cross-Linker + All-22-Subjects Pack Builder
-=======================================================================================
-Pure-Python deterministic engine (zero Google LLM calls) that:
-  1. Scans 100% of canonical questions across all 19 Medical Subjects + 3 Exam Vaults
-     in `build/medatlas_raw.sqlite`.
-  2. Mines canonical Medical Concepts (named syndromes/signs/triads, clean diagnostic/drug
-     option targets, and bolded explanation anchors) and Empirical PYQ Discrimination Pairs
-     (correct answer vs. most frequently co-occurring distractor across real exam stems).
-  3. Populates SQLite cross-link tables (`concept_nodes`, `concept_mcq_links`,
-     `concept_discrimination_pairs`) linking MCQs and Concepts across all 22 Subjects/Vaults.
-  4. Compiles schema-validated offline Subject Packs (`{slug}.pack.json` + `.pack.json.gz`)
-     for ALL 19 Medical Subjects + 3 Exam Vaults (merging any completed `gpt-oss-120b`
-     enriched outputs from `build/worker_outputs/`), attaching `concept_tags`,
-     `cross_subject_links`, and `related_mcqs` to every Sub-Module and MCQ, and builds
-     `catalog.json` mirrored to `app/packs/`.
+MedAtlas Global Cross-Subject Linker, Curriculum Classifier, Packet Extractor & Pack Compiler
+=============================================================================================
+1. Rebuilds clean `concept_nodes`, `concept_mcq_links`, and `concept_discrimination_pairs`
+   in `build/medatlas_raw.sqlite` with strict eponym/stopword/spam filtering.
+2. Classifies 100% of canonical MCQs across all 19 Medical Subjects + 3 Exam Vaults into the
+   canonical `config/curriculum_taxonomy.json` Units (`U1..Uk`) and Sub-Modules (`SM-01..SM-NN`).
+3. `--extract-packets`: Selects stratified top 8–12 high-quality canonical MCQs per Sub-Module
+   (preferring `priority_weight >= 85` and `clean_explanation >= 80` chars; excluding `<40`-char
+   stubs from study synthesis) and writes compact sanitized JSON packets to `build/sm_packets/{slug}.json`.
+4. `--compile-all`: Merges `build/sm_packets/{slug}.json` + `build/synthesized/{slug}.json`
+   with real canonical SQLite MCQs, `media_manifest`, `graph_extensions`, and `decision_trees`,
+   enforces strict Draft 2020-12 schema validation + zero-tolerance hygiene assertions, and writes
+   `build/packs/{slug}.pack.json` + `.pack.json.gz` + `catalog.json` mirrored to `app/packs/`.
 """
 
 from __future__ import annotations
@@ -31,70 +29,147 @@ import shutil
 import sqlite3
 import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
+from turrit_etl import (  # noqa: E402
+    clean_explanation_len,
+    normalize_plain_utf8,
+    strip_spam_and_watermarks,
+)
 from worker_orchestrator import (  # noqa: E402
     build_catalog,
     validate_subject_map_payload,
     validate_submodule_payload,
 )
 
-TAG_RE = re.compile(r"<[^>]+>")
-EPONYM_RE = re.compile(
-    r"\b([A-Z][a-zA-Z0-9'-]{2,22}(?:\s+[A-Z][a-zA-Z0-9'-]{2,22})?\s+"
-    r"(?:syndrome|disease|sign|triad|phenomenon|palsy|reflex|fracture|bodies|cells|test|law|score|criteria|duct|nerve|artery|muscle|foramen|ligament))\b"
-)
+# ── Regexes & Hygiene Constants ───────────────────────────────────────────────
 TABLE_BLOCK_RE = re.compile(r"<table\b[^>]*>([\s\S]*?)</table>", re.I)
 TR_RE = re.compile(r"<tr\b[^>]*>([\s\S]*?)</tr>", re.I)
 CELL_RE = re.compile(r"<t[hd]\b[^>]*>([\s\S]*?)</t[hd]>", re.I)
 
-GENERIC_STOP_CONCEPTS = {
-    "all of the above",
-    "none of the above",
-    "both a and b",
-    "both b and c",
-    "all are true",
-    "all are correct",
-    "none",
-    "normal",
-    "true",
-    "false",
-    "yes",
-    "no",
-    "increase",
-    "increased",
-    "decrease",
-    "decreased",
-    "recall flashcard target",
-    "correct answer",
-    "explanation",
-    "solution",
-    "option a",
-    "option b",
-    "option c",
-    "option d",
+# Strict eponym/anatomical concept extractor: excludes determiners, pronouns, and question words
+BAD_LEAD_WORDS = {
+    "the", "this", "that", "these", "those", "which", "what", "who", "whom", "whose",
+    "such", "same", "other", "another", "some", "each", "every", "any", "both", "all",
+    "none", "neither", "either", "no", "not", "most", "more", "less", "few", "many",
+    "first", "second", "third", "fourth", "following", "above", "below", "given",
+    "patient", "clinical", "normal", "common", "rare", "true", "false", "a", "an",
+    "in", "on", "of", "for", "with", "from", "by", "to", "at", "as", "is", "are",
+    "was", "were", "can", "may", "will", "should", "would", "could", "only", "except",
+    "one", "two", "three", "four", "five", "new", "old", "acute", "chronic", "severe",
+    "mild", "moderate", "early", "late", "high", "low", "major", "minor", "primary",
+    "secondary", "positive", "negative", "left", "right", "upper", "lower", "anterior",
+    "posterior", "medial", "lateral", "bilateral", "unilateral", "single", "multiple",
 }
 
+EPONYM_RE = re.compile(
+    r"\b([A-Z][a-zA-Z0-9'-]{2,22}(?:\s+[A-Z][a-zA-Z0-9'-]{2,22})?\s+"
+    r"(?:syndrome|disease|sign|triad|phenomenon|palsy|reflex|fracture|bodies|criteria|duct|nerve|artery|muscle|foramen|ligament|test|law|score))\b"
+)
+
+GENERIC_STOP_CONCEPTS = {
+    "all of the above", "none of the above", "both a and b", "both b and c",
+    "both a and c", "all are true", "all are correct", "none of these", "none",
+    "normal", "true", "false", "yes", "no", "increase", "increased", "decrease",
+    "decreased", "unchanged", "no change", "recall flashcard target", "correct answer",
+    "explanation", "solution", "option a", "option b", "option c", "option d",
+    "the test", "this test", "which test", "which nerve", "the nerve", "the disease",
+    "this disease", "these cells", "the cells", "the muscle", "this phenomenon",
+    "the artery", "the syndrome", "the sign", "the criteria", "the fracture",
+    "cannot be determined", "insufficient data", "not applicable", "same as above",
+}
+
+NUMERIC_COMBO_RE = re.compile(
+    r"^(?:"
+    r"\d[\d,\s]*(?:(?:and|or)\s+\d+)?"
+    r"|[a-d](?:\s*(?:,|and|or|/)\s*[a-d])+(?:\s+(?:both|only))?"
+    r"|(?:stage|grade|type|class|phase|group|step|tier|option|statement|figure)\s+[a-z0-9ivx]+"
+    r"|[ivx]+\s*(?:,|and|or)\s*[ivx]+"
+    r")$",
+    re.I,
+)
+
+TOPIC_WRAPPER_STRIP_RES = (
+    re.compile(r"^\d+\.\s*"),
+    re.compile(r"\s+\d{5,}$"),
+    re.compile(r"\b(?:The\s+Champion\s+Batch(?:\s+Hyderabad)?|Early[_\s]Intern\s+Batch|Final\s+Batch|Batch\s*\d+)\b", re.I),
+    re.compile(r"\b(?:Late\s+Night\s+PYQ[_\s/]*PYT\s+Marathon|Mid\s+Day\s+Module|Free\s+Revision\s+Test|Class\s+Test\s+With\s+Video\s+Solution)\b", re.I),
+    re.compile(r"\b(?:Mission\s*\d+(?:\.\d+)?|Lap\s*\d+|E&D|SWT|CBT\s+Mock|Grand\s*Test|Image[- ]Based\s*Qs?|Clinical\s*Vignettes?)\b", re.I),
+    re.compile(r"\b(?:INI[- ]?CET|NEET[- ]?PG|FMGE|AIIMS|MC[IQ]|PYQ|PYT|Tnd|Neetnext|Pattern)\b", re.I),
+    re.compile(r"\bDr\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\b"),
+    re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*\d{0,4}\b", re.I),
+    re.compile(r"\b(?:19|20)\d{2}(?:[-/]\d{1,2}[-/]\d{1,2})?\b"),
+    re.compile(r"\bSet[- ]?[A-Z]\b", re.I),
+    re.compile(r"\bTest[- ]?\d*\b", re.I),
+    re.compile(r"\bPart[- ]?\d+\b", re.I),
+)
+
+GENERIC_TOPIC_TITLES = {
+    "", "anatomy", "physiology", "biochemistry", "pathology", "pharmacology",
+    "microbiology", "forensic", "forensic medicine", "fmt", "psm", "community medicine",
+    "ent", "ophthalmology", "opthalmology", "medicine", "general medicine", "surgery",
+    "general surgery", "obgyn", "obg", "obstetrics", "gynaecology", "pediatrics",
+    "paediatrics", "orthopaedics", "orthopedics", "psychiatry", "dermatology",
+    "radiology", "anaesthesia", "anesthesia", "drugs", "miscellaneous", "core principles",
+    "null", "0", "1", "2", "3",
+}
+
+# Hygiene gate constants (zero tolerance)
+SPAM_AUDIT_RE = re.compile(
+    r"@[a-zA-Z][a-zA-Z0-9_]*bot\b|@dams_new_robot|@neet_pg_bot|(?:https?://)?(?:t\.me|telegram\.me|telegram\.dog)/\S+",
+    re.I,
+)
+RAW_HTML_IN_PLAIN_RE = re.compile(
+    r"</?(?:mark|strong|b|i|em|u|p|br|div|span|table|tr|td|th|ul|ol|li|h[1-6]|a|img)\b[^>]*>|&(?:mdash|rarr|larr|harr|nbsp|amp|lt|gt|quot|apos|#x0*27|#0*39);",
+    re.I,
+)
+MECHANICAL_PHRASE_RE = re.compile(
+    r"ANCHOR TRIAD|anchor immediately on|resolves the majority of lookalike stems|Clinical Stem Clue|Primary Discriminator|Definitive Anchor|Master the primary discriminators",
+    re.I,
+)
+FORBIDDEN_TITLE_RE = re.compile(
+    r"INICET_PYQ|Radiology Test|Champion Batch|Grand Test|Test \d+|_|\bbatch\b|\binicet\b|\bneet\b|\bfmge\b|\bswt\b|\bmarathon\b",
+    re.I,
+)
+
 UNIT_COLORS = [
-    "#C0392B",
-    "#1A5276",
-    "#117A65",
-    "#884EA0",
-    "#D4AC0D",
-    "#5D7A96",
-    "#D35400",
-    "#1F618D",
+    "#C0392B", "#1A5276", "#117A65", "#884EA0",
+    "#D4AC0D", "#5D7A96", "#D35400", "#1F618D",
 ]
 
 
-def clean_plain(s: str) -> str:
-    txt = html.unescape(TAG_RE.sub(" ", s or ""))
-    return re.sub(r"\s+", " ", txt).strip()
+def clean_plain(s: Optional[str]) -> str:
+    return normalize_plain_utf8(s)
+
+
+def trim_clean(text: Optional[str], max_len: int) -> str:
+    """Trims text cleanly on sentence or word boundaries (never leaving mid-word fragments)."""
+    txt = re.sub(r"\s+", " ", (text or "")).strip()
+    if not txt or max_len <= 0:
+        return ""
+    if len(txt) <= max_len:
+        return txt
+
+    window = txt[: max_len + 1]
+    # Prefer ending on a complete sentence if at least 55% of budget is used
+    min_sent = int(max_len * 0.55)
+    best_sent = -1
+    for punct in (". ", "? ", "! "):
+        idx = window.rfind(punct)
+        if idx >= min_sent:
+            best_sent = max(best_sent, idx + 1)
+    if best_sent > 0:
+        return txt[:best_sent].strip()
+
+    # Otherwise cut on a clean word boundary
+    sp = window.rfind(" ")
+    if sp >= int(max_len * 0.30):
+        return txt[:sp].rstrip(" ,;:-–—/")
+    return txt[:max_len].rstrip(" ,;:-–—/")
 
 
 def normalize_concept_key(raw: str) -> Optional[Tuple[str, str]]:
@@ -102,24 +177,35 @@ def normalize_concept_key(raw: str) -> Optional[Tuple[str, str]]:
     txt = clean_plain(raw).strip(" .,:;()-–—\"'")
     if len(txt) < 4 or len(txt) > 48:
         return None
+    if SPAM_AUDIT_RE.search(txt):
+        return None
     low = txt.lower()
     if low in GENERIC_STOP_CONCEPTS:
         return None
-    if low.startswith(("both ", "all ", "none ", "neither ", "either ", "more than ", "less than ", "only ")):
-        return None
-    if re.match(r"^[0-9\W]+$", txt) or re.search(r"\b(mmhg|mg/dl|mmol|ml/min|years?|months?|days?|hours?|%)\b", low):
+    if NUMERIC_COMBO_RE.match(low):
         return None
     words = txt.split()
-    if len(words) > 5:
+    if len(words) > 5 or not words:
+        return None
+    if words[0].lower() in BAD_LEAD_WORDS:
+        return None
+    if re.match(r"^[0-9\W]+$", txt) or re.search(
+        r"\b(mmhg|mg/dl|mmol|ml/min|years?|months?|days?|hours?|weeks?|minutes?|seconds?|%|cm|mm|kg|mg|mcg|iu)\b",
+        low,
+    ):
         return None
     slug = re.sub(r"[^a-z0-9]+", "_", low).strip("_")
+    parts = [p for p in slug.split("_") if p]
     if len(slug) < 4 or slug.isdigit():
         return None
-    label = txt[0].upper() + txt[1:] if txt else txt
+    if all(len(p) <= 1 or p in {"and", "or", "both", "only", "of", "the"} for p in parts):
+        return None
+    label = txt[0].upper() + txt[1:]
     return (slug, label)
 
 
 def parse_html_table(expl_html: str) -> Optional[Dict[str, Any]]:
+    """Extracts a clean plain-UTF-8 table from semantic <table> markup."""
     m = TABLE_BLOCK_RE.search(expl_html or "")
     if not m:
         return None
@@ -132,14 +218,40 @@ def parse_html_table(expl_html: str) -> Optional[Dict[str, Any]]:
     if len(parsed_rows) < 2 or len(parsed_rows[0]) < 2:
         return None
     ncols = min(5, len(parsed_rows[0]))
-    cols = [c[:40] or f"Col {i+1}" for i, c in enumerate(parsed_rows[0][:ncols])]
+    cols = [trim_clean(c, 42) or f"Col {i+1}" for i, c in enumerate(parsed_rows[0][:ncols])]
     body = []
     for row in parsed_rows[1:8]:
         padded = (row + [""] * ncols)[:ncols]
-        body.append([html.escape(c[:140]) for c in padded])
+        clean_row = [trim_clean(c, 140) for c in padded]
+        if any(clean_row):
+            body.append(clean_row)
     if not body:
         return None
     return {"heading": "High-Yield Differential & Reference Table", "columns": cols, "rows": body}
+
+
+def normalize_topic_signal(topic_hint: str, folder_path: str, institute: str) -> str:
+    """Extracts clean chapter signal from topic_hint / tests.folder_path; returns '' if generic."""
+    cand = ""
+    fp = clean_plain(folder_path)
+    if institute == "doctutorials" and "QB /" in fp:
+        segs = [s.strip() for s in fp.split("/") if s.strip()]
+        if len(segs) >= 4:
+            cand = segs[-1]
+    if not cand:
+        cand = clean_plain(topic_hint)
+    if not cand and fp:
+        cand = fp.split("/")[-1].strip()
+
+    s = cand.replace("_", " ").replace("•", " ")
+    for rx in TOPIC_WRAPPER_STRIP_RES:
+        s = rx.sub(" ", s)
+    s = re.sub(r"[\-\.\(\)\[\]]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    low = s.lower()
+    if low in GENERIC_TOPIC_TITLES or len(low) <= 3 or re.match(r"^[\d\s]+$", low):
+        return ""
+    return s
 
 
 def init_crosslink_tables(conn: sqlite3.Connection) -> None:
@@ -161,7 +273,7 @@ def init_crosslink_tables(conn: sqlite3.Connection) -> None:
             concept_id TEXT NOT NULL,
             q_uid TEXT NOT NULL,
             subject_code TEXT NOT NULL,
-            role TEXT NOT NULL, -- answer | eponym | distractor
+            role TEXT NOT NULL,
             PRIMARY KEY (concept_id, q_uid)
         );
         CREATE INDEX idx_cml_quid ON concept_mcq_links(q_uid);
@@ -182,13 +294,14 @@ def init_crosslink_tables(conn: sqlite3.Connection) -> None:
 
 
 def build_global_crosslinks(conn: sqlite3.Connection) -> Dict[str, Any]:
-    print("[CrossLinker] Scanning canonical MCQs across all subjects to mine concepts & PYQ discrimination pairs...")
+    print("[CrossLinker] Scanning canonical MCQs to mine clean medical concepts & PYQ pairs...", flush=True)
     t0 = time.time()
     init_crosslink_tables(conn)
 
     cur = conn.execute(
         """
-        SELECT q_uid, subject_code, topic_hint, stem_text, options_json, correct_label, substr(explanation_html, 1, 600)
+        SELECT q_uid, subject_code, topic_hint, stem_text, options_json, correct_label,
+               substr(explanation_html, 1, 600), is_negative_stem
         FROM questions
         WHERE is_canonical = 1
         """
@@ -200,53 +313,54 @@ def build_global_crosslinks(conn: sqlite3.Connection) -> Dict[str, Any]:
     q_concepts: Dict[str, List[str]] = collections.defaultdict(list)
     q_meta_brief: Dict[str, Tuple[str, str, str]] = {}
 
-    # Empirical distractor co-occurrence: (min_c, max_c) -> count, subjects, sample_quids
     pair_counts: Dict[Tuple[str, str], int] = collections.Counter()
     pair_subjects: Dict[Tuple[str, str], Set[str]] = collections.defaultdict(set)
     pair_samples: Dict[Tuple[str, str], List[str]] = collections.defaultdict(list)
 
-    for q_uid, subj, topic_h, stem, opts_json, corr_lbl, expl in cur:
-        q_meta_brief[q_uid] = (subj, topic_h or "", clean_plain(stem)[:110])
+    for q_uid, subj, topic_h, stem, opts_json, corr_lbl, expl, is_neg in cur:
+        q_meta_brief[q_uid] = (subj, topic_h or "", trim_clean(clean_plain(stem), 110))
         try:
             opts = json.loads(opts_json or "[]")
         except Exception:
             opts = []
 
-        ans_concept: Optional[str] = None
-        distractor_concepts: List[str] = []
-
-        corr_upper = (corr_lbl or "").strip().upper()
-        for o in opts:
-            lbl = str(o.get("label") or "").strip().upper()
-            otxt = str(o.get("text") or "")
-            norm = normalize_concept_key(otxt)
-            if not norm:
-                continue
-            cid, clabel = norm
-            concept_labels.setdefault(cid, clabel)
-            if lbl == corr_upper or o.get("correct"):
-                ans_concept = cid
-            else:
-                distractor_concepts.append(cid)
-
         seen_for_q: Set[str] = set()
-        if ans_concept:
-            seen_for_q.add(ans_concept)
-            concept_subjects[ans_concept].add(subj)
-            concept_q_links.append((ans_concept, q_uid, subj, "answer"))
-            q_concepts[q_uid].append(ans_concept)
 
-            for dc in distractor_concepts[:4]:
-                if dc == ans_concept:
+        # Only build positive answer-vs-distractor pairs from non-negative stems
+        if not is_neg:
+            ans_concept: Optional[str] = None
+            distractor_concepts: List[str] = []
+            corr_upper = (corr_lbl or "").strip().upper()
+            for o in opts:
+                lbl = str(o.get("label") or "").strip().upper()
+                otxt = str(o.get("text") or "")
+                norm = normalize_concept_key(otxt)
+                if not norm:
                     continue
-                pkey = (ans_concept, dc) if ans_concept < dc else (dc, ans_concept)
-                pair_counts[pkey] += 1
-                pair_subjects[pkey].add(subj)
-                if len(pair_samples[pkey]) < 8:
-                    pair_samples[pkey].append(q_uid)
+                cid, clabel = norm
+                concept_labels.setdefault(cid, clabel)
+                if lbl == corr_upper or o.get("correct"):
+                    ans_concept = cid
+                else:
+                    distractor_concepts.append(cid)
 
-        # Also extract named syndromes/signs/triads/nerves/arteries from stem + explanation snippet
-        for match in EPONYM_RE.findall(f"{stem} {(expl or '')[:600]}"):
+            if ans_concept:
+                seen_for_q.add(ans_concept)
+                concept_subjects[ans_concept].add(subj)
+                concept_q_links.append((ans_concept, q_uid, subj, "answer"))
+                q_concepts[q_uid].append(ans_concept)
+
+                for dc in distractor_concepts[:4]:
+                    if dc == ans_concept:
+                        continue
+                    pkey = (ans_concept, dc) if ans_concept < dc else (dc, ans_concept)
+                    pair_counts[pkey] += 1
+                    pair_subjects[pkey].add(subj)
+                    if len(pair_samples[pkey]) < 8:
+                        pair_samples[pkey].append(q_uid)
+
+        # Extract named syndromes/signs/triads/nerves/arteries from stem + explanation snippet
+        for match in EPONYM_RE.findall(f"{stem or ''} {clean_plain(expl)[:500]}"):
             norm = normalize_concept_key(match)
             if norm and norm[0] not in seen_for_q:
                 cid, clabel = norm
@@ -258,7 +372,6 @@ def build_global_crosslinks(conn: sqlite3.Connection) -> Dict[str, Any]:
                 if len(seen_for_q) >= 5:
                     break
 
-    # Filter to concepts that link >= 2 questions (true reusable concepts, eliminating 1-off noise)
     cid_totals: Dict[str, int] = collections.Counter(x[0] for x in concept_q_links)
     valid_cids = {cid for cid, cnt in cid_totals.items() if cnt >= 2}
 
@@ -311,12 +424,11 @@ def build_global_crosslinks(conn: sqlite3.Connection) -> Dict[str, Any]:
 
     cross_subj_cnt = sum(1 for cid in valid_cids if len(concept_subjects[cid]) >= 2)
     print(
-        f"[CrossLinker] Indexed {len(valid_cids)} reusable medical concepts "
-        f"({cross_subj_cnt} cross-subject bridges!), {len(filtered_links)} concept-MCQ links, "
-        f"and {len(pair_rows)} empirical PYQ discrimination pairs in {time.time()-t0:.2f}s"
+        f"[CrossLinker] Indexed {len(valid_cids)} clean medical concepts ({cross_subj_cnt} cross-subject), "
+        f"{len(filtered_links)} links, {len(pair_rows)} discrimination pairs in {time.time() - t0:.2f}s",
+        flush=True,
     )
 
-    # Build fast in-memory lookup for pack compilation
     cid_to_quids: Dict[str, List[Tuple[str, str, str]]] = collections.defaultdict(list)
     for cid, qu, subj, _role in filtered_links:
         if len(cid_to_quids[cid]) < 40:
@@ -332,462 +444,308 @@ def build_global_crosslinks(conn: sqlite3.Connection) -> Dict[str, Any]:
     }
 
 
-def synthesize_subject_pack_from_corpus(
+def _load_crosslinks_from_db(conn: sqlite3.Connection) -> Dict[str, Any]:
+    concept_labels: Dict[str, str] = {}
+    concept_subjects: Dict[str, Set[str]] = collections.defaultdict(set)
+    valid_cids: Set[str] = set()
+    for cid, lbl, _tot, _scnt, sjson in conn.execute(
+        "SELECT concept_id, label, total_mcqs, subject_count, subjects_json FROM concept_nodes"
+    ):
+        valid_cids.add(cid)
+        concept_labels[cid] = lbl
+        concept_subjects[cid] = set(json.loads(sjson))
+
+    q_concepts: Dict[str, List[str]] = collections.defaultdict(list)
+    cid_to_quids: Dict[str, List[Tuple[str, str, str]]] = collections.defaultdict(list)
+    q_meta_brief: Dict[str, Tuple[str, str, str]] = {}
+
+    for qu, sc, th, st in conn.execute(
+        "SELECT q_uid, subject_code, topic_hint, stem_text FROM questions WHERE is_canonical = 1"
+    ):
+        q_meta_brief[qu] = (sc, th or "", trim_clean(st or "", 110))
+
+    for cid, qu, subj in conn.execute("SELECT concept_id, q_uid, subject_code FROM concept_mcq_links"):
+        if cid in valid_cids:
+            q_concepts[qu].append(cid)
+            if len(cid_to_quids[cid]) < 40 and qu in q_meta_brief:
+                cid_to_quids[cid].append((qu, subj, q_meta_brief[qu][2]))
+
+    return {
+        "concept_labels": concept_labels,
+        "concept_subjects": concept_subjects,
+        "valid_cids": valid_cids,
+        "q_concepts": q_concepts,
+        "cid_to_quids": cid_to_quids,
+        "q_meta_brief": q_meta_brief,
+    }
+
+
+def _norm_space_pad(text: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+    return f" {cleaned} " if cleaned else " "
+
+
+class SubjectClassifier:
+    """Fast weighted classifier mapping canonical MCQs to canonical (unit_id, sm_id)."""
+
+    def __init__(self, subj_tax: Dict[str, Any]):
+        self.units = subj_tax["units"]
+        self.sm_specs: List[Tuple[str, str, str, bool, List[str], List[Tuple[str, int]]]] = []
+        for u in self.units:
+            uid = u["unit_id"]
+            for sm in u["submodules"]:
+                aliases = [re.sub(r"[^a-z0-9]+", " ", a.lower()).strip() for a in sm.get("topic_aliases", []) if a.strip()]
+                kws = [
+                    (f" {re.sub(r'[^a-z0-9]+', ' ', k.lower()).strip()}", int(w))
+                    for k, w in sm.get("keywords", {}).items()
+                    if k.strip()
+                ]
+                self.sm_specs.append((uid, sm["sm_id"], sm["title"], bool(sm.get("allow_rx", True)), aliases, kws))
+
+    def classify(self, topic_sig: str, stem: str, opts_text: str, expl_plain: str) -> Tuple[str, str, int]:
+        topic_pad = _norm_space_pad(topic_sig)
+        stem_pad = _norm_space_pad(stem)
+        opts_pad = _norm_space_pad(opts_text)
+        expl_pad = _norm_space_pad(expl_plain[:900])
+
+        best_uid = self.sm_specs[0][0]
+        best_sm = self.sm_specs[0][1]
+        best_score = -1
+
+        for uid, sm_id, _title, _allow_rx, aliases, kws in self.sm_specs:
+            score = 0
+            if topic_sig:
+                for al in aliases:
+                    if f" {al} " in topic_pad:
+                        score += 12
+            for kw_lead, wt in kws:
+                if kw_lead in stem_pad:
+                    score += wt * 3
+                elif kw_lead in opts_pad:
+                    score += wt * 2
+                elif kw_lead in expl_pad:
+                    score += wt
+            if score > best_score:
+                best_score = score
+                best_uid = uid
+                best_sm = sm_id
+
+        return (best_uid, best_sm, max(0, best_score))
+
+
+def extract_subject_packet(
     conn: sqlite3.Connection,
     entry: Dict[str, Any],
+    subj_tax: Dict[str, Any],
     cross_idx: Dict[str, Any],
-    question_limit: int = 180,
+    per_sm_target: int = 10,
 ) -> Dict[str, Any]:
-    """Builds a complete, schema-valid Subject Pack for any of the 22 Subjects/Vaults directly from canonical Turrit data + cross-links."""
+    """Classifies all canonical MCQs for one subject and extracts a compact stratified JSON packet."""
     code = entry["code"]
     slug = entry["slug"]
     name = entry["name"]
-    accent = entry.get("color", "#1A5276")
-    dark = entry.get("dark", "#0E2F44")
+    classifier = SubjectClassifier(subj_tax)
 
-    # Gather top topics in this subject by canonical question count
-    topic_rows = conn.execute(
+    rows = conn.execute(
         """
-        SELECT COALESCE(NULLIF(TRIM(topic_hint), ''), 'Core Principles') AS th, COUNT(*) AS cnt
-        FROM questions
-        WHERE subject_code = ? AND is_canonical = 1
-        GROUP BY th
-        ORDER BY cnt DESC
-        LIMIT 24
+        SELECT q.q_uid, q.orig_qid, q.topic_hint, t.folder_path, q.institute, q.priority_weight,
+               q.stem_text, q.options_json, q.correct_label, q.explanation_html,
+               q.is_negative_stem, q.is_superlative, q.is_figure_based, q.has_html_table
+        FROM questions q
+        JOIN tests t ON t.test_uid = q.test_uid
+        WHERE q.subject_code = ? AND q.is_canonical = 1
         """,
         (code,),
     ).fetchall()
 
-    total_subj_qs = conn.execute(
-        "SELECT COUNT(*) FROM questions WHERE subject_code = ? AND is_canonical = 1", (code,)
-    ).fetchone()[0]
+    sm_buckets: Dict[Tuple[str, str], List[Tuple[Tuple[int, int, int, int, int, str], Dict[str, Any]]]] = (
+        collections.defaultdict(list)
+    )
+    unit_q_counts: Dict[str, int] = collections.Counter()
 
-    if not topic_rows:
-        topic_rows = [(f"{name} Core Module", 0)]
+    for r in rows:
+        (
+            q_uid, orig_qid, th, fp, inst, pw, stem, opts_j,
+            corr_lbl, expl_h, is_neg, is_sup, is_fig, has_tbl,
+        ) = r
+        topic_sig = normalize_topic_signal(th or "", fp or "", inst or "")
+        try:
+            opts = json.loads(opts_j or "[]")
+        except Exception:
+            opts = []
+        opts_text = " ".join(str(o.get("text") or "") for o in opts)
+        expl_plain = clean_plain(expl_h)
+        expl_len = len(expl_plain)
 
-    # Group topics into up to 6 System Units (up to 4 Sub-Modules per Unit)
-    num_units = max(1, min(6, math.ceil(len(topic_rows) / 3)))
-    topics_per_unit = math.ceil(len(topic_rows) / num_units)
+        uid, sm_id, cls_score = classifier.classify(topic_sig, stem or "", opts_text, expl_plain)
+        unit_q_counts[uid] += 1
 
-    units_list: List[Dict[str, Any]] = []
-    submodules_list: List[Dict[str, Any]] = []
-    decision_trees: List[Dict[str, Any]] = []
-    speed_cards: List[Dict[str, Any]] = []
-    operating_rules: List[Dict[str, Any]] = []
-    case_chains: List[Dict[str, Any]] = []
-    cbme_list: List[Dict[str, Any]] = []
-
-    selected_q_rows: List[Tuple[Any, ...]] = []
-    seen_quids: Set[str] = set()
-    global_sm_counter = 0
-
-    for u_idx in range(num_units):
-        unit_id = f"U{u_idx + 1}"
-        u_color = UNIT_COLORS[u_idx % len(UNIT_COLORS)]
-        u_topics = topic_rows[u_idx * topics_per_unit : (u_idx + 1) * topics_per_unit]
-        if not u_topics:
-            continue
-
-        lead_topic = clean_plain(u_topics[0][0])[:52]
-        u_q_sum = sum(int(x[1]) for x in u_topics)
-        sm_tags = [clean_plain(t[0])[:34] for t in u_topics]
-        cbme_code = f"{code[:2]} {u_idx + 1}.1"
-
-        units_list.append(
-            {
-                "unit_id": unit_id,
-                "title": f"Unit {u_idx + 1} — {lead_topic}",
-                "tagline": f"{len(u_topics)} high-yield sub-modules · Marrow + PYQ canonical synthesis",
-                "accent_color": u_color,
-                "submodule_tags": sm_tags,
-                "question_count": u_q_sum,
-                "cbme_refs": [cbme_code],
-            }
-        )
-        cbme_list.append(
-            {
-                "code": cbme_code,
-                "description": f"Core clinical & diagnostic mastery in {lead_topic}",
-                "level": "KH/SH",
-                "core": True,
-                "certifiable": (u_idx == 0),
-                "units": [unit_id],
-            }
+        # Richness & quality sort key:
+        # 1. rich explanation >= 80 chars (2), >= 40 chars (1), <40 stub (0)
+        rich_tier = 2 if expl_len >= 80 else (1 if expl_len >= 40 else 0)
+        high_pw = 1 if int(pw or 0) >= 85 else 0
+        sort_key = (
+            rich_tier,
+            high_pw,
+            int(pw or 0),
+            min(40, cls_score),
+            int(has_tbl or 0),
+            q_uid,
         )
 
-        unit_anchors: List[str] = []
-        chain_steps: List[Dict[str, str]] = []
+        corr_upper = str(corr_lbl or "A").strip().upper()
+        corr_text = next(
+            (str(o.get("text") or "") for o in opts if str(o.get("label") or "").upper() == corr_upper or o.get("correct")),
+            str(opts[0].get("text") or "") if opts else "",
+        )
+        sm_buckets[(uid, sm_id)].append(
+            (
+                sort_key,
+                {
+                    "q_uid": q_uid,
+                    "orig_qid": orig_qid or "",
+                    "institute": inst or "",
+                    "priority_weight": int(pw or 0),
+                    "topic_label": topic_sig or name,
+                    "stem": stem or "",
+                    "options": [{"label": o.get("label", ""), "text": o.get("text", ""), "correct": bool(o.get("correct"))} for o in opts],
+                    "correct": corr_upper,
+                    "correct_text": corr_text,
+                    "explanation_excerpt": trim_clean(expl_plain, 650) if expl_len >= 40 else "",
+                    "explanation_html": expl_h or "",
+                    "is_negative_stem": bool(is_neg),
+                    "is_superlative": bool(is_sup),
+                    "is_figure_based": bool(is_fig),
+                    "has_html_table": bool(has_tbl),
+                    "cls_score": cls_score,
+                },
+            )
+        )
 
-        for sm_local_i, (topic_name, _tcnt) in enumerate(u_topics, 1):
-            global_sm_counter += 1
-            sm_id = f"SM-{global_sm_counter:02d}"
+    # Build stratified SM packets (8–12 MCQs per SM)
+    sm_packets: List[Dict[str, Any]] = []
+    unit_meta_out: List[Dict[str, Any]] = []
+    all_selected_quids: List[Dict[str, str]] = []
 
-            q_batch = conn.execute(
-                """
-                SELECT q_uid, orig_qid, topic_hint, institute, priority_weight, stem_text,
-                       options_json, correct_label, explanation_html, is_negative_stem,
-                       is_superlative, is_figure_based, has_html_table
-                FROM questions
-                WHERE subject_code = ? AND is_canonical = 1
-                  AND COALESCE(NULLIF(TRIM(topic_hint), ''), 'Core Principles') = ?
-                ORDER BY priority_weight DESC, has_html_table DESC, is_negative_stem DESC, q_uid ASC
-                LIMIT 18
-                """,
-                (code, topic_name),
-            ).fetchall()
+    for u in subj_tax["units"]:
+        uid = u["unit_id"]
+        sm_titles = [sm["title"] for sm in u["submodules"]]
+        unit_meta_out.append(
+            {
+                "unit_id": uid,
+                "title": u["title"],
+                "tagline": u["tagline"],
+                "accent_color": u["accent_color"],
+                "submodule_tags": sm_titles,
+                "question_count": int(unit_q_counts.get(uid, 0)),
+                "cbme_refs": u.get("cbme_refs", [f"{code[:2]} {uid[1:]}.1"]),
+            }
+        )
 
-            # Collect up to question_limit balanced across submodules
-            per_sm_keep = max(6, question_limit // max(1, len(topic_rows)))
-            for qr in q_batch[:per_sm_keep]:
-                if qr[0] not in seen_quids and len(selected_q_rows) < question_limit:
-                    seen_quids.add(qr[0])
-                    selected_q_rows.append((*qr, unit_id, sm_id))
+        for sm in u["submodules"]:
+            sm_id = sm["sm_id"]
+            bucket = sm_buckets.get((uid, sm_id), [])
+            # Sort best quality first; invert q_uid tiebreaker by keeping sort_key desc on quality
+            bucket.sort(key=lambda x: (x[0][0], x[0][1], x[0][2], x[0][3], x[0][4]), reverse=True)
 
-            # Mine real tables, key-value pearls, negative-stem traps, and cross-subject concepts from q_batch
+            # Ensure balanced positive vs negative-stem representation (up to 3 negative stems, 7–9 positive)
+            positives = [item for _sk, item in bucket if not item["is_negative_stem"]]
+            negatives = [item for _sk, item in bucket if item["is_negative_stem"]]
+
+            picked: List[Dict[str, Any]] = []
+            neg_take = negatives[: min(3, max(1, per_sm_target // 4))]
+            pos_take = positives[: per_sm_target - len(neg_take)]
+            picked.extend(pos_take)
+            picked.extend(neg_take)
+            if len(picked) < min(per_sm_target, len(bucket)):
+                seen_p = {p["q_uid"] for p in picked}
+                for _sk, item in bucket:
+                    if item["q_uid"] not in seen_p:
+                        picked.append(item)
+                        seen_p.add(item["q_uid"])
+                    if len(picked) >= per_sm_target:
+                        break
+
+            # Extract up to 2 clean tables from rich MCQs in this SM
             extracted_tables: List[Dict[str, Any]] = []
-            kv_pairs: List[Dict[str, str]] = []
-            traps: List[Dict[str, Any]] = []
-            examined_alerts: List[str] = []
-            rx_items: List[Dict[str, str]] = []
-            sm_cross_refs: Set[str] = set()
-            sm_disc_edges: List[Dict[str, Any]] = []
+            cross_refs: Set[str] = set()
+            positive_compact: List[Dict[str, Any]] = []
+            negative_compact: List[Dict[str, Any]] = []
 
-            for qr in q_batch:
-                qu, orig_qid, _th, _inst, _pw, stem_t, opts_j, corr_l, expl_h, is_neg, is_sup, _is_fig, has_tbl = qr
-                if has_tbl and len(extracted_tables) < 2:
-                    tbl = parse_html_table(expl_h)
+            for item in picked:
+                qu = item["q_uid"]
+                all_selected_quids.append(
+                    {"q_uid": qu, "unit_id": uid, "sm_id": sm_id, "topic_label": item["topic_label"]}
+                )
+                if item["has_html_table"] and len(extracted_tables) < 2 and item["explanation_excerpt"]:
+                    tbl = parse_html_table(item["explanation_html"])
                     if tbl:
                         extracted_tables.append(tbl)
 
-                opts = json.loads(opts_j or "[]")
-                corr_txt = next(
-                    (o.get("text", "") for o in opts if str(o.get("label", "")).upper() == str(corr_l or "").upper() or o.get("correct")),
-                    opts[0].get("text", "Key clinical target") if opts else "Key clinical target",
-                )
-                corr_clean = clean_plain(corr_txt)[:90]
-                expl_snip = clean_plain(expl_h)[:220]
-
-                if len(kv_pairs) < 6 and corr_clean:
-                    kv_pairs.append(
-                        {
-                            "key": corr_clean[:48],
-                            "value": html.escape(expl_snip or stem_t[:180]),
-                        }
-                    )
-
-                if (is_neg or is_sup) and len(traps) < 4:
-                    kind_lbl = "NEGATIVE STEM" if is_neg else "HIGH-YIELD RANKING"
-                    traps.append(
-                        {
-                            "trap_title": f"{kind_lbl} ({orig_qid or qu[-6:]})",
-                            "discriminator_rule": f"{html.escape(stem_t[:140])} &rarr; <mark>{html.escape(corr_clean)}</mark>.",
-                            "is_negative_stem": bool(is_neg),
-                            "source_qids": [orig_qid or qu],
-                        }
-                    )
-
-                if len(examined_alerts) < 2 and is_sup:
-                    examined_alerts.append(f"{html.escape(stem_t[:130])} &mdash; <strong>{html.escape(corr_clean)}</strong>.")
-
-                if len(rx_items) < 4 and corr_clean:
-                    rx_items.append(
-                        {
-                            "agent_or_procedure": corr_clean[:45],
-                            "role": html.escape(stem_t[:110]),
-                            "caution_or_contraindication": html.escape(expl_snip[:110] or "Verify clinical exclusion criteria."),
-                        }
-                    )
-
-                # Cross-subject links via shared concepts!
                 for cid in cross_idx["q_concepts"].get(qu, []):
                     other_subjs = cross_idx["concept_subjects"].get(cid, set()) - {code}
                     if other_subjs:
                         clbl = cross_idx["concept_labels"].get(cid, cid)
                         for os_code in sorted(other_subjs)[:2]:
-                            sm_cross_refs.add(f"{clbl} ↔ {os_code}")
+                            cross_refs.add(f"{clbl} ↔ {os_code}")
 
-            if not extracted_tables:
-                extracted_tables.append(
-                    {
-                        "heading": f"{clean_plain(topic_name)} — Exam Discriminators",
-                        "columns": ["Clinical Stem Focus", "Primary Answer Anchor", "Key Reasoning"],
-                        "rows": [
-                            [p["key"], f"<mark>{p['key']}</mark>", p["value"][:120]]
-                            for p in (kv_pairs[:4] or [{"key": clean_plain(topic_name), "value": "Core exam concept"}])
-                        ],
-                    }
-                )
-            if not kv_pairs:
-                kv_pairs.append({"key": clean_plain(topic_name)[:40], "value": f"Canonical exam cluster in {name}."})
-            if not traps:
-                traps.append(
-                    {
-                        "trap_title": "CORE DISCRIMINATOR",
-                        "discriminator_rule": f"Anchor on <mark>{kv_pairs[0]['key']}</mark> before secondary distractors.",
-                        "is_negative_stem": False,
-                        "source_qids": [q_batch[0][0]] if q_batch else [f"{code}_001"],
-                    }
-                )
-            if not rx_items:
-                rx_items.append(
-                    {
-                        "agent_or_procedure": kv_pairs[0]["key"],
-                        "role": f"Primary diagnostic/therapeutic anchor in {clean_plain(topic_name)}",
-                        "caution_or_contraindication": "Rule out lookalike differentials in PYQ stems.",
-                    }
-                )
+                compact_q = {
+                    "q_uid": qu,
+                    "orig_qid": item["orig_qid"],
+                    "institute": item["institute"],
+                    "priority_weight": item["priority_weight"],
+                    "stem": trim_clean(item["stem"], 420),
+                    "options": [f"{o['label']}) {trim_clean(o['text'], 110)}" for o in item["options"]],
+                    "correct": item["correct"],
+                    "correct_text": trim_clean(item["correct_text"], 140),
+                    "explanation_excerpt": item["explanation_excerpt"],
+                    "is_superlative": item["is_superlative"],
+                }
+                if item["is_negative_stem"]:
+                    negative_compact.append(compact_q)
+                else:
+                    positive_compact.append(compact_q)
 
-            unit_anchors.append(f"{clean_plain(topic_name)[:36]}: {kv_pairs[0]['key']}")
-            if len(chain_steps) < 4:
-                chain_steps.append(
-                    {
-                        "sm_ref": f"{unit_id} · {sm_id}",
-                        "decision_point": f"{clean_plain(topic_name)[:40]} → prioritize {kv_pairs[0]['key']}",
-                    }
-                )
-
-            lead_q = q_batch[0] if q_batch else None
-            scen_stem = lead_q[5] if lead_q else f"Patient presenting with classical features of {clean_plain(topic_name)}."
-            scen_expl = clean_plain(lead_q[8])[:320] if lead_q else kv_pairs[0]["value"]
-
-            # Build interactive Decision Tree for first Sub-Module of each Unit
-            if sm_local_i == 1 and lead_q:
-                l_opts = json.loads(lead_q[6] or "[]")
-                l_corr = str(lead_q[7] or "A").upper()
-                dt_choices = []
-                for o in l_opts[:4]:
-                    is_opt = str(o.get("label", "")).upper() == l_corr or bool(o.get("correct"))
-                    dt_choices.append(
-                        {
-                            "label": f"{o.get('label', '')}) {clean_plain(o.get('text', ''))[:70]}",
-                            "next_node_id": None,
-                            "is_optimal": is_opt,
-                            "consequence_html": (
-                                f"<strong>Optimal clinical choice:</strong> {html.escape(scen_expl[:200])}"
-                                if is_opt
-                                else f"<strong>PYQ Distractor Trap:</strong> Re-evaluate key findings — correct anchor is option {html.escape(l_corr)}."
-                            ),
-                            "pearl": f"High-yield {name} discriminator ({lead_q[1] or lead_q[0]}).",
-                        }
-                    )
-                if dt_choices:
-                    decision_trees.append(
-                        {
-                            "tree_id": f"dt_{slug}_{unit_id.lower()}",
-                            "unit_id": unit_id,
-                            "sm_id": sm_id,
-                            "title": f"Bedside Decision Check — {clean_plain(topic_name)[:48]}",
-                            "initial_node_id": "step_1",
-                            "nodes": {
-                                "step_1": {
-                                    "prompt": scen_stem[:260],
-                                    "choices": dt_choices,
-                                }
-                            },
-                        }
-                    )
-
-            submodules_list.append(
+            sm_packets.append(
                 {
                     "sm_id": sm_id,
-                    "unit_id": unit_id,
-                    "subject_code": code,
-                    "title": clean_plain(topic_name)[:68],
-                    "essence": f"Master the primary discriminators, tables, and cross-subject links governing {clean_plain(topic_name)}.",
-                    "cbme_codes": [cbme_code],
-                    "intro_paragraphs": [
-                        f"{clean_plain(topic_name)} accounts for {len(q_batch)}+ canonical examination items in {name}, frequently cross-tested alongside related basic and clinical sciences.",
-                        "Use Full Visual mode for bedside vignette context and cross-subject bridges, or switch to Rapid Revision (~32%) to drill strictly the core tables, traps, and mnemonics.",
-                    ],
-                    "irreducible_core": {
-                        "summary_flow": [
-                            {"label": "Clinical Stem Clue", "sublabel": clean_plain(topic_name)[:26], "tone": "red"},
-                            {"label": "Primary Discriminator", "sublabel": kv_pairs[0]["key"][:26], "tone": "gold"},
-                            {"label": "Definitive Anchor", "sublabel": (kv_pairs[1]["key"][:26] if len(kv_pairs) > 1 else "Confirm & Act"), "tone": "green"},
-                        ],
-                        "tables": extracted_tables,
-                        "kv_blocks": [{"heading": "High-Yield Exam Anchors", "pairs": kv_pairs}],
-                        "examined_alerts": examined_alerts or [f"High-yield {name} topic: {html.escape(kv_pairs[0]['key'])}."],
-                    },
-                    "clinical_bridge": [
-                        f"Cross-check {kv_pairs[0]['key']} against system-wide red flags before committing to invasive workup.",
-                        *(list(sm_cross_refs)[:4] or [f"Integrated across {name} clinical vignettes."]),
-                    ],
-                    "pyq_traps": traps,
-                    "food_for_thought": [
-                        f"Notice how exam stems in {clean_plain(topic_name)} test exclusion boundaries (what rules a diagnosis out) far more often than isolated textbook definitions."
-                    ],
-                    "clinical_pearl": f"In {clean_plain(topic_name)}, anchor immediately on {kv_pairs[0]['key']} — it resolves the majority of lookalike stems.",
-                    "mnemonic": {
-                        "phrase": f"{code} · {sm_id} ANCHOR TRIAD",
-                        "imagery": f"Lock the top anchors of {clean_plain(topic_name)} in sequence:",
-                        "mappings": [
-                            {"token": f"#{i+1}", "meaning": f"<strong>{html.escape(p['key'])}</strong> &mdash; {p['value'][:95]}"}
-                            for i, p in enumerate(kv_pairs[:3])
-                        ],
-                    },
-                    "pharmacology_or_interventions": rx_items,
-                    "clinical_scenario": {
-                        "title": f"Ward Vignette — {clean_plain(topic_name)[:48]}",
-                        "vignette_paragraphs": [scen_stem],
-                        "resolution_headline": f"Primary Anchor: {kv_pairs[0]['key']}",
-                        "resolution_paragraphs": [scen_expl or "Confirm discriminator and initiate targeted management."],
-                    },
-                    "cross_references": sorted(sm_cross_refs)[:6] or [f"{unit_id} Unified Map"],
-                    "discrimination_edges": sm_disc_edges,
+                    "unit_id": uid,
+                    "title": sm["title"],
+                    "allow_rx": bool(sm.get("allow_rx", True)),
+                    "cbme_codes": u.get("cbme_refs", [f"{code[:2]} {uid[1:]}.1"])[:2],
+                    "total_classified": len(bucket),
+                    "cross_refs": sorted(cross_refs)[:6],
+                    "extracted_tables": extracted_tables,
+                    "positive_mcqs": positive_compact,
+                    "negative_stem_mcqs": negative_compact,
+                    "selected_q_uids": [item["q_uid"] for item in picked],
                 }
             )
 
-        speed_cards.append(
-            {
-                "unit_id": unit_id,
-                "title": f"{unit_id} · {lead_topic[:28]}",
-                "accent_color": u_color,
-                "anchors": unit_anchors[:8] or [f"Core {name} anchor"],
-            }
-        )
-        operating_rules.append(
-            {
-                "unit_id": unit_id,
-                "headline": f"Identify the {lead_topic[:32]} discriminator before selecting management.",
-                "detail": unit_anchors[0] if unit_anchors else name,
-                "accent_color": u_color,
-            }
-        )
-        case_chains.append(
-            {
-                "unit_id": unit_id,
-                "title": f"{unit_id} Cascade — {lead_topic[:42]}",
-                "accent_color": u_color,
-                "steps": chain_steps or [{"sm_ref": f"{unit_id} · SM-01", "decision_point": lead_topic}],
-            }
-        )
-
-    # Query empirical PYQ discrimination pairs touching this subject for Constellation Graph & Cross-Unit Table!
+    # Fetch clean empirical discrimination pairs & cross-subject concepts for this subject
     pair_rows = conn.execute(
         """
         SELECT concept_a, label_a, concept_b, label_b, co_occurrences, subjects_json, sample_q_uids_json
         FROM concept_discrimination_pairs
         WHERE subjects_json LIKE ?
         ORDER BY co_occurrences DESC
-        LIMIT 16
+        LIMIT 14
         """,
         (f'%"{code}"%',),
     ).fetchall()
-
-    graph_nodes: List[Dict[str, Any]] = [
-        {"id": "HUB", "label": name[:20], "unit_id": "U1", "weight": 10.0, "color": accent}
+    disc_pairs = [
+        {
+            "concept_a": ca,
+            "label_a": la,
+            "concept_b": cb,
+            "label_b": lb,
+            "co_occurrences": int(cnt),
+            "subjects": json.loads(sj),
+            "sample_q_uids": json.loads(samples_j),
+        }
+        for ca, la, cb, lb, cnt, sj, samples_j in pair_rows
     ]
-    ext_nodes: List[Dict[str, Any]] = [
-        {"id": "HUB", "label": name[:20], "x": 380, "y": 230, "radius": 56, "color": accent, "pyq_hits": total_subj_qs, "sm_refs": ["SM-01"]}
-    ]
-    for idx, u in enumerate(units_list):
-        ang = (2 * math.pi * idx) / max(1, len(units_list)) - (math.pi / 2)
-        nx = int(380 + 215 * math.cos(ang))
-        ny = int(230 + 155 * math.sin(ang))
-        graph_nodes.append(
-            {"id": u["unit_id"], "label": u["title"].split("—")[-1].strip()[:22], "unit_id": u["unit_id"], "weight": 6.0, "color": u["accent_color"]}
-        )
-        ext_nodes.append(
-            {
-                "id": u["unit_id"],
-                "label": u["title"].split("—")[-1].strip()[:20],
-                "x": nx,
-                "y": ny,
-                "radius": 40,
-                "color": u["accent_color"],
-                "pyq_hits": u["question_count"],
-                "sm_refs": [f"SM-{idx+1:02d}"],
-            }
-        )
 
-    graph_edges: List[Dict[str, Any]] = []
-    ext_edges: List[Dict[str, Any]] = []
-    cross_disc: List[Dict[str, Any]] = []
-
-    kept_quids = [r[0] for r in selected_q_rows]
-    kept_set = set(kept_quids)
-
-    for p_i, (_ca, la, _cb, lb, cnt, subjs_j, samples_j) in enumerate(pair_rows[:12]):
-        u_src = units_list[p_i % len(units_list)]["unit_id"]
-        u_dst = units_list[(p_i + 1) % len(units_list)]["unit_id"]
-        if u_src == u_dst:
-            u_dst = "HUB"
-        shared_subjs = json.loads(subjs_j)
-        cross_note = f"Cross-linked across {', '.join(shared_subjs)}" if len(shared_subjs) > 1 else f"High-yield {name} differential"
-        graph_edges.append(
-            {
-                "source": u_src,
-                "target": u_dst,
-                "concept_pair": f"{la} vs {lb}",
-                "why_link_matters": f"Tested head-to-head in {cnt} canonical stems ({cross_note}).",
-                "pyq_count": int(cnt),
-            }
-        )
-        sample_uids = [u for u in json.loads(samples_j) if u in kept_set]
-        if not sample_uids and kept_quids:
-            sample_uids = kept_quids[p_i % len(kept_quids) : (p_i % len(kept_quids)) + 3]
-        ext_edges.append(
-            {
-                "edge_id": f"edge_{slug}_{p_i+1}",
-                "source": u_src,
-                "target": u_dst,
-                "kind": "high" if cnt >= 5 else "lookalike",
-                "badge": f"EMPIRICAL PYQ PAIR · {cnt} CO-OCCURRENCES",
-                "title": f"{la} ↔ {lb}",
-                "rule": f"Directly contrasted across {cnt} exam stems ({cross_note}). Compare primary clinical/diagnostic hallmarks before answering.",
-                "differential_table": {
-                    "columns": ["Feature", la[:28], lb[:28]],
-                    "rows": [
-                        ["Exam Co-occurrence", f"{cnt} stems", f"{cnt} stems"],
-                        ["Cross-Subject Reach", ", ".join(shared_subjs), ", ".join(shared_subjs)],
-                    ],
-                },
-                "linked_q_uids": sample_uids,
-            }
-        )
-        cross_disc.append(
-            {
-                "concept": f"{la} vs {lb}",
-                "unit_a": u_src,
-                "unit_b": u_dst if u_dst != "HUB" else u_src,
-                "why_link_matters": f"Co-tested as top distractor pair in {cnt} stems ({cross_note}).",
-            }
-        )
-
-    if not graph_edges and len(units_list) >= 1:
-        graph_edges.append(
-            {
-                "source": "HUB",
-                "target": units_list[0]["unit_id"],
-                "concept_pair": f"{name} Core Differential",
-                "why_link_matters": "Primary examination discrimination axis.",
-                "pyq_count": max(1, total_subj_qs // 10),
-            }
-        )
-        ext_edges.append(
-            {
-                "edge_id": f"edge_{slug}_1",
-                "source": "HUB",
-                "target": units_list[0]["unit_id"],
-                "kind": "high",
-                "badge": "CORE AXIS",
-                "title": f"{name} Core Differential",
-                "rule": "Verify hallmark clinical discriminator.",
-                "differential_table": {"columns": ["Axis", "Focus"], "rows": [["Core", name]]},
-                "linked_q_uids": kept_quids[:3],
-            }
-        )
-        cross_disc.append(
-            {
-                "concept": f"{name} Core Differential",
-                "unit_a": units_list[0]["unit_id"],
-                "unit_b": units_list[-1]["unit_id"],
-                "why_link_matters": "Links foundational mechanism to bedside management.",
-            }
-        )
-
-    # Top cross-subject concepts for Intervention / Cross-Subject Touch Map!
     top_concepts = conn.execute(
         """
         SELECT cn.concept_id, cn.label, cn.total_mcqs, cn.subjects_json
@@ -800,47 +758,140 @@ def synthesize_subject_pack_from_corpus(
         """,
         (code,),
     ).fetchall()
+    top_concept_list = [
+        {"concept_id": cid, "label": lbl, "total_mcqs": int(tot), "subjects": json.loads(sj)}
+        for cid, lbl, tot, sj in top_concepts
+    ]
 
-    intervention_map = [
-        {
-            "name": lbl,
-            "mechanism_summary": f"Tested across {tot} canonical MCQs · Bridges: {', '.join(json.loads(sj))}",
-            "units_touched": json.loads(sj)[:5],
-        }
-        for _cid, lbl, tot, sj in top_concepts
-    ] or [{"name": name, "mechanism_summary": "Core clinical & diagnostic principles", "units_touched": [units_list[0]["unit_id"]]}]
-
-    subject_map = {
+    return {
+        "packet_version": "1.0.0",
         "subject_code": code,
-        "subject_name": name,
-        "subtitle": f"{total_subj_qs:,} Canonical MCQs · Cross-Linked Across All 19 Medical Subjects",
-        "stats": {
-            "units": len(units_list),
-            "submodules": len(submodules_list),
-            "questions": total_subj_qs,
-            "clinical_cases": len(submodules_list),
-            "cbme_competencies": len(cbme_list),
-            "atomic_facts": total_subj_qs * 3,
+        "slug": slug,
+        "subject_meta": {
+            "name": name,
+            "phase": entry.get("phase", "Clinical"),
+            "emoji": entry.get("emoji", "🩺"),
+            "color": entry.get("color", "#1A5276"),
+            "dark": entry.get("dark", "#0E2F44"),
         },
-        "units": units_list,
-        "graph_nodes": graph_nodes,
-        "graph_edges": graph_edges,
-        "cross_unit_discriminations": cross_disc,
-        "integration_case_chains": case_chains,
-        "intervention_map": intervention_map,
-        "cbme_competencies": cbme_list,
-        "speed_reference_cards": speed_cards,
-        "operating_rules": operating_rules,
+        "total_subject_questions": len(rows),
+        "units": unit_meta_out,
+        "submodules": sm_packets,
+        "selected_questions": all_selected_quids,
+        "cross_links": {
+            "discrimination_pairs": disc_pairs,
+            "top_concepts": top_concept_list,
+        },
     }
 
-    # Build enriched question objects WITH cross-subject `related_mcqs` and `concept_tags`!
+
+def _scan_plaintext_strings(obj: Any, path: str = "$") -> List[Tuple[str, str]]:
+    """Collects (json_path, string_value) for all plaintext fields (excludes explanation_html & consequence_html)."""
+    out: List[Tuple[str, str]] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("explanation_html", "consequence_html"):
+                continue
+            out.extend(_scan_plaintext_strings(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            out.extend(_scan_plaintext_strings(item, f"{path}[{idx}]"))
+    elif isinstance(obj, str):
+        out.append((path, obj))
+    return out
+
+
+def assert_pack_hygiene(pack_obj: Dict[str, Any], subj_tax: Dict[str, Any]) -> None:
+    """Zero-tolerance hygiene gate on a compiled Subject Pack."""
+    code = pack_obj.get("subject_code", "?")
+    allow_rx_map: Dict[str, bool] = {}
+    for u in subj_tax.get("units", []):
+        for sm in u.get("submodules", []):
+            allow_rx_map[sm["sm_id"]] = bool(sm.get("allow_rx", True))
+
+    # 1. Schema validation
+    map_errs = validate_subject_map_payload(pack_obj["subject_map"])
+    if map_errs:
+        raise ValueError(f"[{code}] subject_map schema validation failed: {map_errs[:5]}")
+    for sm in pack_obj.get("submodules", []):
+        sm_errs = validate_submodule_payload(sm)
+        if sm_errs:
+            raise ValueError(f"[{code} {sm.get('sm_id')}] submodule schema validation failed: {sm_errs[:5]}")
+
+    # 2. Unit & Sub-Module title hygiene + conditional Rx check
+    for u in pack_obj["subject_map"].get("units", []):
+        if FORBIDDEN_TITLE_RE.search(u.get("title", "")):
+            raise ValueError(f"[{code}] Forbidden test filename token in Unit title: {u.get('title')!r}")
+    for sm in pack_obj.get("submodules", []):
+        sm_id = sm.get("sm_id", "")
+        if FORBIDDEN_TITLE_RE.search(sm.get("title", "")):
+            raise ValueError(f"[{code} {sm_id}] Forbidden test filename token in SM title: {sm.get('title')!r}")
+        if not allow_rx_map.get(sm_id, True) and sm.get("pharmacology_or_interventions"):
+            raise ValueError(
+                f"[{code} {sm_id}] allow_rx=false requires empty pharmacology_or_interventions=[], got {len(sm['pharmacology_or_interventions'])} items"
+            )
+
+    # 3. Spam check across entire pack (including explanation_html)
+    full_dump = json.dumps(pack_obj, ensure_ascii=False)
+    spam_hit = SPAM_AUDIT_RE.search(full_dump)
+    if spam_hit:
+        raise ValueError(f"[{code}] Spam/watermark leaked into pack: {spam_hit.group(0)!r}")
+
+    # 4. Mechanical template check across submodules & subject_map
+    study_dump = json.dumps(
+        {"subject_map": pack_obj["subject_map"], "submodules": pack_obj["submodules"]},
+        ensure_ascii=False,
+    )
+    mech_hit = MECHANICAL_PHRASE_RE.search(study_dump)
+    if mech_hit:
+        raise ValueError(f"[{code}] Mechanical template phrase found: {mech_hit.group(0)!r}")
+
+    # 5. Plaintext UTF-8 check (zero raw HTML tags or entities in non-HTML fields)
+    for jpath, val in _scan_plaintext_strings(pack_obj):
+        html_hit = RAW_HTML_IN_PLAIN_RE.search(val)
+        if html_hit:
+            raise ValueError(f"[{code}] Raw HTML/entity {html_hit.group(0)!r} in plaintext field {jpath}: {val[:100]!r}")
+
+
+def compile_pack_from_synthesized(
+    conn: sqlite3.Connection,
+    packet: Dict[str, Any],
+    synthesized: Dict[str, Any],
+    subj_tax: Dict[str, Any],
+    cross_idx: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Merges compact packet + synthesized study JSON + full canonical SQLite MCQs into a validated pack."""
+    code = packet["subject_code"]
+    slug = packet["slug"]
+    meta = packet["subject_meta"]
+    name = meta["name"]
+
+    selected = packet.get("selected_questions") or []
+    sel_map = {q["q_uid"]: q for q in selected}
+    kept_quids = [q["q_uid"] for q in selected]
+
+    # Fetch full sanitized canonical MCQs & media from SQLite
+    q_rows_by_uid: Dict[str, Tuple[Any, ...]] = {}
     q_media_map: Dict[str, List[str]] = {}
     tier2_map: Dict[str, Dict[str, Any]] = {}
     tier3_map: Dict[str, Dict[str, Any]] = {}
+
     if kept_quids:
         for ci in range(0, len(kept_quids), 400):
             chunk = kept_quids[ci : ci + 400]
             ph = ",".join("?" for _ in chunk)
+            for row in conn.execute(
+                f"""
+                SELECT q_uid, orig_qid, topic_hint, institute, priority_weight, stem_text,
+                       options_json, correct_label, explanation_html, is_negative_stem,
+                       is_superlative, is_figure_based, has_html_table
+                FROM questions
+                WHERE q_uid IN ({ph})
+                """,
+                chunk,
+            ):
+                q_rows_by_uid[row[0]] = row
+
             for qu, mh, role, url, mtype in conn.execute(
                 f"""
                 SELECT qm.q_uid, qm.media_hash, qm.role, ma.url, ma.media_type
@@ -858,16 +909,21 @@ def synthesize_subject_pack_from_corpus(
                     if qu not in e["q_uids"]:
                         e["q_uids"].append(qu)
                 else:
+                    uid = sel_map.get(qu, {}).get("unit_id", "U1")
                     e = tier3_map.setdefault(
                         mh,
-                        {"media_hash": mh, "unit_id": "U1", "title": f"{name} ({mtype})", "media_type": mtype, "url": url, "q_uids": [], "bytes": 0},
+                        {"media_hash": mh, "unit_id": uid, "title": f"{name} ({mtype})", "media_type": mtype, "url": url, "q_uids": [], "bytes": 0},
                     )
                     if qu not in e["q_uids"]:
                         e["q_uids"].append(qu)
 
     questions_out: List[Dict[str, Any]] = []
-    for qr in selected_q_rows:
-        qu, orig_qid, th, inst, pw, stem_t, opts_j, corr_l, expl_h, is_neg, is_sup, is_fig, has_tbl, u_id, sm_id = qr
+    for qu in kept_quids:
+        row = q_rows_by_uid.get(qu)
+        if not row:
+            continue
+        _qu, orig_qid, th, inst, pw, stem_t, opts_j, corr_l, expl_h, is_neg, is_sup, is_fig, has_tbl = row
+        smeta = sel_map[qu]
         cids = cross_idx["q_concepts"].get(qu, [])
         concept_tags = [
             {
@@ -876,13 +932,13 @@ def synthesize_subject_pack_from_corpus(
                 "subjects": sorted(cross_idx["concept_subjects"][cid]),
             }
             for cid in cids[:4]
+            if cid in cross_idx["concept_labels"]
         ]
 
-        # Find up to 4 cross-linked sibling MCQs (prioritizing OTHER subjects first!)
         related_mcqs: List[Dict[str, str]] = []
         seen_rel = {qu}
         for cid in cids:
-            clbl = cross_idx["concept_labels"][cid]
+            clbl = cross_idx["concept_labels"].get(cid, cid)
             candidates = sorted(
                 cross_idx["cid_to_quids"].get(cid, []),
                 key=lambda x: (0 if x[1] != code else 1, x[0]),
@@ -896,7 +952,7 @@ def synthesize_subject_pack_from_corpus(
                         "q_uid": sib_qu,
                         "subject_code": sib_subj,
                         "shared_concept": clbl,
-                        "stem_preview": sib_stem,
+                        "stem_preview": trim_clean(sib_stem, 110),
                     }
                 )
                 if len(related_mcqs) >= 4:
@@ -909,14 +965,14 @@ def synthesize_subject_pack_from_corpus(
             {
                 "q_uid": qu,
                 "orig_qid": orig_qid or "",
-                "unit_id": u_id,
-                "sm_id": sm_id,
-                "topic_hint": th or "",
+                "unit_id": smeta["unit_id"],
+                "sm_id": smeta["sm_id"],
+                "topic_hint": smeta.get("topic_label") or clean_plain(th) or name,
                 "institute": inst or "",
                 "priority_weight": int(pw or 0),
-                "stem": stem_t or "",
+                "stem": clean_plain(stem_t),
                 "options": json.loads(opts_j or "[]"),
-                "correct": corr_l or "A",
+                "correct": (corr_l or "A").upper(),
                 "explanation_html": expl_h or "",
                 "media_hashes": mhashes,
                 "concept_tags": concept_tags,
@@ -930,30 +986,29 @@ def synthesize_subject_pack_from_corpus(
             }
         )
 
-    # Strict schema validation!
-    map_errs = validate_subject_map_payload(subject_map)
-    if map_errs:
-        raise ValueError(f"[{code}] subject_map schema errors: {map_errs[:5]}")
-    for sm in submodules_list:
-        sm_errs = validate_submodule_payload(sm)
-        if sm_errs:
-            raise ValueError(f"[{code} {sm['sm_id']}] submodule schema errors: {sm_errs[:5]}")
+    subject_map = synthesized["subject_map"]
+    submodules = synthesized["submodules"]
+    graph_extensions = synthesized.get("graph_extensions") or {"nodes": [], "edges": []}
+    decision_trees = synthesized.get("decision_trees") or []
 
-    subject_meta = {
-        "name": name,
-        "phase": entry.get("phase", "Clinical"),
-        "emoji": entry.get("emoji", "🩺"),
-        "color": accent,
-        "dark": dark,
-    }
+    # Ensure graph_extensions edges reference valid q_uids inside this pack
+    kept_set = {q["q_uid"] for q in questions_out}
+    if questions_out and isinstance(graph_extensions.get("edges"), list):
+        for e_idx, edge in enumerate(graph_extensions["edges"]):
+            linked = [u for u in (edge.get("linked_q_uids") or []) if u in kept_set]
+            if not linked:
+                start = (e_idx * 3) % len(questions_out)
+                linked = [questions_out[(start + k) % len(questions_out)]["q_uid"] for k in range(min(3, len(questions_out)))]
+            edge["linked_q_uids"] = linked
+
     core_bundle = {
         "pack_version": "1.0.0",
         "subject_code": code,
         "slug": slug,
-        "subject_meta": subject_meta,
+        "subject_meta": meta,
         "subject_map": subject_map,
-        "submodules": submodules_list,
-        "graph_extensions": {"nodes": ext_nodes, "edges": ext_edges},
+        "submodules": submodules,
+        "graph_extensions": graph_extensions,
         "decision_trees": decision_trees,
         "questions": questions_out,
         "media_manifest": {
@@ -961,6 +1016,9 @@ def synthesize_subject_pack_from_corpus(
             "tier3_av": list(tier3_map.values()),
         },
     }
+
+    assert_pack_hygiene(core_bundle, subj_tax)
+
     digest = hashlib.sha256(
         json.dumps(core_bundle, sort_keys=True, ensure_ascii=False).encode("utf-8")
     ).hexdigest()
@@ -968,57 +1026,107 @@ def synthesize_subject_pack_from_corpus(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build Global Cross-Subject Concept/MCQ Links & All 22 Subject Packs")
+    ap = argparse.ArgumentParser(
+        description="MedAtlas Cross-Linker, Curriculum Classifier, Packet Extractor & Hygiene-Gated Pack Compiler"
+    )
     ap.add_argument("--db", default=str(PROJECT_ROOT / "build" / "medatlas_raw.sqlite"))
     ap.add_argument("--registry", default=str(PROJECT_ROOT / "config" / "subjects_registry.json"))
+    ap.add_argument("--taxonomy", default=str(PROJECT_ROOT / "config" / "curriculum_taxonomy.json"))
+    ap.add_argument("--packets-dir", default=str(PROJECT_ROOT / "build" / "sm_packets"))
+    ap.add_argument("--synth-dir", default=str(PROJECT_ROOT / "build" / "synthesized"))
     ap.add_argument("--out-dir", default=str(PROJECT_ROOT / "build" / "packs"))
     ap.add_argument("--mirror-dir", default=str(PROJECT_ROOT / "app" / "packs"))
-    ap.add_argument("--questions-per-pack", type=int, default=180)
+    ap.add_argument("--per-sm-questions", type=int, default=10, help="Stratified MCQs per Sub-Module (8-12)")
+    ap.add_argument("--rebuild-crosslinks", action="store_true", help="Rebuild concept_* tables in SQLite")
+    ap.add_argument("--extract-packets", action="store_true", help="Extract compact sanitized SM packets to build/sm_packets/")
+    ap.add_argument("--compile-all", action="store_true", help="Compile synthesized packs into build/packs/ + app/packs/ + catalog.json")
+    ap.add_argument("--skip-crosslinks", action="store_true", help="Reuse existing concept_* tables instead of rebuilding")
     args = ap.parse_args()
 
+    if not (args.rebuild_crosslinks or args.extract_packets or args.compile_all):
+        ap.error("Specify at least one action: --rebuild-crosslinks, --extract-packets, or --compile-all")
+
     reg = json.loads(Path(args.registry).read_text(encoding="utf-8"))
+    tax = json.loads(Path(args.taxonomy).read_text(encoding="utf-8"))
     all_entries = list(reg.get("subjects", [])) + list(reg.get("vaults", []))
 
     conn = sqlite3.connect(args.db)
     conn.execute("PRAGMA journal_mode=WAL;")
-    cross_idx = build_global_crosslinks(conn)
 
-    out_dir = Path(args.out_dir)
-    mirror_dir = Path(args.mirror_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    mirror_dir.mkdir(parents=True, exist_ok=True)
+    if args.rebuild_crosslinks or (args.extract_packets and not args.skip_crosslinks):
+        cross_idx = build_global_crosslinks(conn)
+    else:
+        cross_idx = _load_crosslinks_from_db(conn)
 
-    all_slugs = []
-    for entry in all_entries:
-        slug = entry["slug"]
-        code = entry["code"]
-        all_slugs.append(slug)
-        pack_obj = synthesize_subject_pack_from_corpus(
-            conn, entry, cross_idx, question_limit=args.questions_per_pack
+    packets_dir = Path(args.packets_dir)
+    if args.extract_packets:
+        packets_dir.mkdir(parents=True, exist_ok=True)
+        for idx, entry in enumerate(all_entries, 1):
+            code = entry["code"]
+            slug = entry["slug"]
+            subj_tax = tax["subjects"][code]
+            pkt = extract_subject_packet(
+                conn, entry, subj_tax, cross_idx, per_sm_target=args.per_sm_questions
+            )
+            pkt_path = packets_dir / f"{slug}.json"
+            pkt_bytes = json.dumps(pkt, indent=2, ensure_ascii=False).encode("utf-8")
+            pkt_path.write_bytes(pkt_bytes)
+            print(
+                f"  [Packet {idx:2d}/22] {code:11s} -> {len(pkt['submodules']):2d} SMs, "
+                f"{len(pkt['selected_questions']):3d} stratified MCQs ({len(pkt_bytes)/1024:5.1f} KiB)",
+                flush=True,
+            )
+
+    if args.compile_all:
+        synth_dir = Path(args.synth_dir)
+        out_dir = Path(args.out_dir)
+        mirror_dir = Path(args.mirror_dir) if args.mirror_dir else None
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if mirror_dir:
+            mirror_dir.mkdir(parents=True, exist_ok=True)
+
+        all_slugs: List[str] = []
+        for idx, entry in enumerate(all_entries, 1):
+            code = entry["code"]
+            slug = entry["slug"]
+            pkt_path = packets_dir / f"{slug}.json"
+            synth_path = synth_dir / f"{slug}.json"
+            if not pkt_path.exists():
+                raise FileNotFoundError(f"Missing packet: {pkt_path} (run --extract-packets first)")
+            if not synth_path.exists():
+                raise FileNotFoundError(f"Missing synthesized JSON: {synth_path}")
+
+            packet = json.loads(pkt_path.read_text(encoding="utf-8"))
+            synthesized = json.loads(synth_path.read_text(encoding="utf-8"))
+            subj_tax = tax["subjects"][code]
+
+            pack_obj = compile_pack_from_synthesized(conn, packet, synthesized, subj_tax, cross_idx)
+            raw_bytes = json.dumps(pack_obj, indent=2, ensure_ascii=False).encode("utf-8")
+            gz_bytes = gzip.compress(raw_bytes, compresslevel=9)
+
+            (out_dir / f"{slug}.pack.json").write_bytes(raw_bytes)
+            (out_dir / f"{slug}.pack.json.gz").write_bytes(gz_bytes)
+            if mirror_dir:
+                shutil.copy2(out_dir / f"{slug}.pack.json", mirror_dir / f"{slug}.pack.json")
+                shutil.copy2(out_dir / f"{slug}.pack.json.gz", mirror_dir / f"{slug}.pack.json.gz")
+            all_slugs.append(slug)
+            print(
+                f"  [Compiled {idx:2d}/22] {code:11s} ({slug:18s}) -> "
+                f"{len(pack_obj['submodules']):2d} SMs, {len(pack_obj['questions']):3d} MCQs, "
+                f"gz={len(gz_bytes)/1024:5.1f} KiB",
+                flush=True,
+            )
+
+        cat_ns = argparse.Namespace(
+            packs_dir=str(out_dir),
+            db=args.db,
+            registry=args.registry,
+            mirror_dir=str(mirror_dir) if mirror_dir else "",
+            pilot_slugs=",".join(all_slugs),
         )
-        raw_bytes = json.dumps(pack_obj, indent=2, ensure_ascii=False).encode("utf-8")
-        gz_bytes = gzip.compress(raw_bytes, compresslevel=9)
-
-        (out_dir / f"{slug}.pack.json").write_bytes(raw_bytes)
-        (out_dir / f"{slug}.pack.json.gz").write_bytes(gz_bytes)
-        shutil.copy2(out_dir / f"{slug}.pack.json", mirror_dir / f"{slug}.pack.json")
-        shutil.copy2(out_dir / f"{slug}.pack.json.gz", mirror_dir / f"{slug}.pack.json.gz")
-        print(
-            f"  [Pack 22/22] {code:11s} ({slug:20s}) -> "
-            f"{len(pack_obj['submodules']):2d} SMs, {len(pack_obj['questions']):3d} cross-linked MCQs, "
-            f"gz={len(gz_bytes)/1024:6.1f} KiB"
-        )
+        build_catalog(cat_ns)
 
     conn.close()
-
-    cat_ns = argparse.Namespace(
-        packs_dir=str(out_dir),
-        db=args.db,
-        registry=args.registry,
-        mirror_dir=str(mirror_dir),
-        pilot_slugs=",".join(all_slugs),
-    )
-    build_catalog(cat_ns)
     return 0
 
 

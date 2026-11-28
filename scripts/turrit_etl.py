@@ -1060,7 +1060,7 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
     import gc
 
     t0 = time.time()
-    print("[SanitizeDB] Step 1/4: Checking & fixing subject_code routing collisions...", flush=True)
+    print("[SanitizeDB] Step 1/4: Checking subject_code routing collisions...", flush=True)
     rerouted_tests = 0
     rerouted_qs = 0
     test_rows = conn.execute(
@@ -1071,21 +1071,17 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
         """
     ).fetchall()
     test_updates: List[Tuple[str, str]] = []
+    test_remap: Dict[str, str] = {}
     for test_uid, old_subj, fn, fp, title in test_rows:
         new_subj = infer_subject(fn or "", fp or "", title or "", registry)
         if new_subj != old_subj:
             test_updates.append((new_subj, test_uid))
+            test_remap[test_uid] = new_subj
     if test_updates:
         conn.executemany("UPDATE tests SET subject_code = ? WHERE test_uid = ?", test_updates)
-        for new_subj, test_uid in test_updates:
-            cur = conn.execute(
-                "UPDATE questions SET subject_code = ? WHERE test_uid = ?",
-                (new_subj, test_uid),
-            )
-            rerouted_qs += cur.rowcount
         rerouted_tests = len(test_updates)
         conn.commit()
-    print(f"  -> Re-routed {rerouted_tests} tests ({rerouted_qs} questions)", flush=True)
+    print(f"  -> Found {rerouted_tests} tests to re-route (applying to questions during streaming pass)", flush=True)
 
     print("[SanitizeDB] Step 2/4: Streaming spam/watermark & plain UTF-8 normalization across all rows...", flush=True)
     last_rowid = 0
@@ -1095,7 +1091,7 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
     while True:
         chunk = conn.execute(
             """
-            SELECT rowid, q_uid, topic_hint, stem_text, options_json, explanation_html
+            SELECT rowid, test_uid, subject_code, topic_hint, stem_text, options_json, explanation_html
             FROM questions
             WHERE rowid > ?
             ORDER BY rowid
@@ -1106,9 +1102,12 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
         if not chunk:
             break
         last_rowid = chunk[-1][0]
-        updates: List[Tuple[str, str, str, str, str]] = []
-        for _rid, q_uid, th, stem, opts_j, expl_h in chunk:
+        updates: List[Tuple[str, str, str, str, str, int]] = []
+        for rid, t_uid, subj_code, th, stem, opts_j, expl_h in chunk:
             rows_scanned += 1
+            new_subj = test_remap.get(t_uid, subj_code)
+            if new_subj != subj_code:
+                rerouted_qs += 1
             new_th = normalize_plain_utf8(th)
             new_stem = normalize_plain_utf8(stem)
             new_expl = sanitize_html(expl_h)
@@ -1132,27 +1131,28 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
                     )
             new_opts_j = json.dumps(norm_opts, ensure_ascii=False)
             if (
-                new_th != (th or "")
+                new_subj != subj_code
+                or new_th != (th or "")
                 or new_stem != (stem or "")
                 or new_opts_j != (opts_j or "")
                 or new_expl != (expl_h or "")
             ):
-                updates.append((new_th, new_stem, new_opts_j, new_expl, q_uid))
+                updates.append((new_subj, new_th, new_stem, new_opts_j, new_expl, rid))
         if updates:
             conn.executemany(
                 """
                 UPDATE questions
-                SET topic_hint = ?, stem_text = ?, options_json = ?, explanation_html = ?
-                WHERE q_uid = ?
+                SET subject_code = ?, topic_hint = ?, stem_text = ?, options_json = ?, explanation_html = ?
+                WHERE rowid = ?
                 """,
                 updates,
             )
             conn.commit()
             rows_updated += len(updates)
         if rows_scanned % 100000 == 0:
-            print(f"  ... sanitized {rows_scanned} rows ({rows_updated} modified)", flush=True)
+            print(f"  ... sanitized {rows_scanned} rows ({rows_updated} modified, {rerouted_qs} rerouted)", flush=True)
             gc.collect()
-    print(f"  -> Scanned {rows_scanned} rows, updated {rows_updated} rows", flush=True)
+    print(f"  -> Scanned {rows_scanned} rows, updated {rows_updated} rows, rerouted {rerouted_qs} questions", flush=True)
 
     print("[SanitizeDB] Step 3/4: Rich Explanation Canonical Promotion (<40 clean char stubs -> >=40 char dupes)...", flush=True)
     canon_stubs: Dict[str, str] = {}
@@ -1201,20 +1201,19 @@ def sanitize_existing_db(conn: sqlite3.Connection, registry: Dict[str, Any]) -> 
                 if prev_best is None or (cand[0], cand[1]) > (prev_best[0], prev_best[1]):
                     best_rich[sh] = cand
 
-    promoted_count = 0
-    for sh, (_pw, _clen, rich_uid) in best_rich.items():
-        conn.execute(
+    promoted_count = len(best_rich)
+    if promoted_count:
+        demote_params = [(rich_uid, sh) for sh, (_pw, _clen, rich_uid) in best_rich.items()]
+        promote_params = [(rich_uid,) for _sh, (_pw, _clen, rich_uid) in best_rich.items()]
+        conn.executemany(
             "UPDATE questions SET is_canonical = 0, canonical_q_uid = ? WHERE stem_hash = ?",
-            (rich_uid, sh),
+            demote_params,
         )
-        conn.execute(
+        conn.executemany(
             "UPDATE questions SET is_canonical = 1, canonical_q_uid = NULL WHERE q_uid = ?",
-            (rich_uid,),
+            promote_params,
         )
-        promoted_count += 1
-        if promoted_count % 5000 == 0:
-            conn.commit()
-    conn.commit()
+        conn.commit()
     print(f"  -> Found {len(canon_stubs)} canonical stubs; promoted {promoted_count} rich duplicates!", flush=True)
 
     print("[SanitizeDB] Step 4/4: Rebuilding questions_fts from sanitized canonical rows...", flush=True)

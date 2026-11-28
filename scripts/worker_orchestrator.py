@@ -337,13 +337,13 @@ def render_unit_module_html(
         # Tables
         tables_html = []
         for tbl in sm["irreducible_core"].get("tables", []):
-            ths = "".join(f"<th>{html.escape(c)}</th>" for c in tbl.get("columns", []))
+            ths = "".join(f"<th>{html.escape(str(c))}</th>" for c in tbl.get("columns", []))
             trs = []
             for row in tbl.get("rows", []):
-                tds = "".join(f"<td>{cell}</td>" for cell in row)
+                tds = "".join(f"<td>{html.escape(str(cell))}</td>" for cell in row)
                 trs.append(f"<tr>{tds}</tr>")
             tables_html.append(
-                f'<h4>{html.escape(tbl.get("heading", ""))}</h4>'
+                f'<h4>{html.escape(str(tbl.get("heading", "")))}</h4>'
                 f'<table><thead><tr>{ths}</tr></thead><tbody>{"".join(trs)}</tbody></table>'
             )
 
@@ -351,24 +351,24 @@ def render_unit_module_html(
         kvs_html = []
         for kvb in sm["irreducible_core"].get("kv_blocks", []):
             pairs = "".join(
-                f'<div class="k">{html.escape(p["key"])}</div><div>{p["value"]}</div>'
+                f'<div class="k">{html.escape(str(p["key"]))}</div><div>{html.escape(str(p["value"]))}</div>'
                 for p in kvb.get("pairs", [])
             )
-            kvs_html.append(f'<h4>{html.escape(kvb.get("heading", ""))}</h4><div class="kv">{pairs}</div>')
+            kvs_html.append(f'<h4>{html.escape(str(kvb.get("heading", "")))}</h4><div class="kv">{pairs}</div>')
 
         alerts_html = "".join(
-            f'<div class="legacy">EXAMINED POINT &mdash; {a}</div>'
+            f'<div class="legacy">EXAMINED POINT &mdash; {html.escape(str(a))}</div>'
             for a in sm["irreducible_core"].get("examined_alerts", [])
         )
 
         intro_html = ""
         if not rapid_mode and sm.get("intro_paragraphs"):
-            ps = "".join(f"<p>{p}</p>" for p in sm["intro_paragraphs"])
+            ps = "".join(f"<p>{html.escape(str(p))}</p>" for p in sm["intro_paragraphs"])
             intro_html = f'<div class="sm-intro visual-only">{ps}</div>'
 
         bridge_html = ""
         if not rapid_mode and sm.get("clinical_bridge"):
-            lis = "".join(f"<li>{b}</li>" for b in sm["clinical_bridge"])
+            lis = "".join(f"<li>{html.escape(str(b))}</li>" for b in sm["clinical_bridge"])
             bridge_html = (
                 '<div class="box bridge visual-only"><div class="box-header">&#127973; The Clinical Bridge</div>'
                 f'<div class="box-body"><ul>{lis}</ul></div></div>'
@@ -378,8 +378,8 @@ def render_unit_module_html(
         rx_html = ""
         if rx_rows:
             rtrs = "".join(
-                f'<tr><td><strong>{html.escape(r["agent_or_procedure"])}</strong></td>'
-                f'<td>{r["role"]}</td><td>{r["caution_or_contraindication"]}</td></tr>'
+                f'<tr><td><strong>{html.escape(str(r["agent_or_procedure"]))}</strong></td>'
+                f'<td>{html.escape(str(r["role"]))}</td><td>{html.escape(str(r["caution_or_contraindication"]))}</td></tr>'
                 for r in rx_rows
             )
             rx_html = (
@@ -389,7 +389,7 @@ def render_unit_module_html(
             )
 
         traps_p = "".join(
-            f'<p><strong>{html.escape(t["trap_title"])}</strong> &mdash; {t["discriminator_rule"]}</p>'
+            f'<p><strong>{html.escape(str(t["trap_title"]))}</strong> &mdash; {html.escape(str(t["discriminator_rule"]))}</p>'
             for t in sm.get("pyq_traps", [])
         )
         traps_html = (
@@ -401,7 +401,7 @@ def render_unit_module_html(
 
         food_html = ""
         if not rapid_mode and sm.get("food_for_thought"):
-            fps = "".join(f"<p>{fp}</p>" for fp in sm["food_for_thought"])
+            fps = "".join(f"<p>{html.escape(str(fp))}</p>" for fp in sm["food_for_thought"])
             food_html = (
                 '<div class="box food visual-only"><div class="box-header">&#128161; First-Principles Insight</div>'
                 f'<div class="box-body">{fps}</div></div>'
@@ -409,34 +409,35 @@ def render_unit_module_html(
 
         pearl_html = (
             '<div class="box pearl"><div class="box-header">&#128142; Clinical Pearl</div>'
-            f'<div class="box-body"><p>{sm.get("clinical_pearl", "")}</p></div></div>'
+            f'<div class="box-body"><p>{html.escape(str(sm.get("clinical_pearl", "")))}</p></div></div>'
         )
 
         mn = sm.get("mnemonic", {})
         mn_kv = "".join(
-            f'<div class="k">{html.escape(m["token"])}</div><div>{m["meaning"]}</div>'
+            f'<div class="k">{html.escape(str(m["token"]))}</div><div>{html.escape(str(m["meaning"]))}</div>'
             for m in mn.get("mappings", [])
         )
         mnemonic_html = (
             '<div class="box mnemonic"><div class="box-header">&#129504; Mnemonic</div>'
-            f'<div class="box-body"><p><strong>&ldquo;{html.escape(mn.get("phrase", ""))}&rdquo;</strong></p>'
-            f'<p>{mn.get("imagery", "")}</p><div class="kv">{mn_kv}</div></div></div>'
+            f'<div class="box-body"><p><strong>&ldquo;{html.escape(str(mn.get("phrase", "")))}&rdquo;</strong></p>'
+            f'<p>{html.escape(str(mn.get("imagery", "")))}</p><div class="kv">{mn_kv}</div></div></div>'
         )
 
         scen_html = ""
         if not rapid_mode and sm.get("clinical_scenario"):
             sc = sm["clinical_scenario"]
-            vps = "".join(f"<p>{vp}</p>" for vp in sc.get("vignette_paragraphs", []))
-            rps = "".join(f"<p>{rp}</p>" for rp in sc.get("resolution_paragraphs", []))
+            vps = "".join(f"<p>{html.escape(str(vp))}</p>" for vp in sc.get("vignette_paragraphs", []))
+            rps = "".join(f"<p>{html.escape(str(rp))}</p>" for rp in sc.get("resolution_paragraphs", []))
             scen_html = (
                 f'<div class="scenario visual-only"><div class="scenario-badge">&#127973; Clinical Scenario &mdash; {sm_id}</div>'
-                f'<h3>{html.escape(sc.get("title", ""))}</h3>{vps}'
-                f'<div class="answer"><p><strong>{html.escape(sc.get("resolution_headline", ""))}</strong></p>{rps}</div></div>'
+                f'<h3>{html.escape(str(sc.get("title", "")))}</h3>{vps}'
+                f'<div class="answer"><p><strong>{html.escape(str(sc.get("resolution_headline", "")))}</strong></p>{rps}</div></div>'
             )
 
         xref_html = ""
         if not rapid_mode and sm.get("cross_references"):
-            xref_html = f'<div class="xref visual-only">CROSS-REFERENCE &rarr; {" &middot; ".join(sm["cross_references"])}</div>'
+            xref_items = " &middot; ".join(html.escape(str(x)) for x in sm["cross_references"])
+            xref_html = f'<div class="xref visual-only">CROSS-REFERENCE &rarr; {xref_items}</div>'
 
         sections_html.append(
             f'<section class="sm-section" id="{anchor}">'
@@ -588,35 +589,35 @@ def render_unified_map_html(
         )
 
     disc_rows = "".join(
-        f'<tr><td><strong>{html.escape(d["concept"])}</strong></td>'
-        f'<td><span class="pill" style="background:{accent}">{html.escape(d["unit_a"])}</span></td>'
-        f'<td><span class="pill" style="background:{dark}">{html.escape(d["unit_b"])}</span></td>'
-        f'<td>{d["why_link_matters"]}</td></tr>'
+        f'<tr><td><strong>{html.escape(str(d["concept"]))}</strong></td>'
+        f'<td><span class="pill" style="background:{accent}">{html.escape(str(d["unit_a"]))}</span></td>'
+        f'<td><span class="pill" style="background:{dark}">{html.escape(str(d["unit_b"]))}</span></td>'
+        f'<td>{html.escape(str(d["why_link_matters"]))}</td></tr>'
         for d in subject_map.get("cross_unit_discriminations", [])
     )
 
     chains = []
     for ch in subject_map.get("integration_case_chains", []):
         steps = "".join(
-            f'<div class="step"><b>{html.escape(s["sm_ref"])}</b>{s["decision_point"]}</div>'
+            f'<div class="step"><b>{html.escape(str(s["sm_ref"]))}</b>{html.escape(str(s["decision_point"]))}</div>'
             for s in ch.get("steps", [])
         )
         chains.append(
-            f'<div class="chain" style="border-left-color:{html.escape(ch.get("accent_color", accent))}">'
-            f'<h4>{html.escape(ch["unit_id"])}: {html.escape(ch["title"])}</h4>'
+            f'<div class="chain" style="border-left-color:{html.escape(str(ch.get("accent_color", accent)))}">'
+            f'<h4>{html.escape(str(ch["unit_id"]))}: {html.escape(str(ch["title"]))}</h4>'
             f'<div class="steps">{steps}</div></div>'
         )
 
     rx_cards = "".join(
-        f'<div class="rxc"><h4>{html.escape(r["name"])}</h4><p>{r["mechanism_summary"]}</p>'
-        f'<div class="touch">{"".join(f"<span class=pill style=background:{accent}>{html.escape(ut)}</span>" for ut in r.get("units_touched", []))}</div></div>'
+        f'<div class="rxc"><h4>{html.escape(str(r["name"]))}</h4><p>{html.escape(str(r["mechanism_summary"]))}</p>'
+        f'<div class="touch">{"".join(f"<span class=pill style=background:{accent}>{html.escape(str(ut))}</span>" for ut in r.get("units_touched", []))}</div></div>'
         for r in subject_map.get("intervention_map", [])
     )
 
     speed_cards = "".join(
-        f'<div class="spc" style="border-top-color:{html.escape(sp.get("accent_color", accent))}">'
-        f'<h4>{html.escape(sp["unit_id"])} &mdash; {html.escape(sp["title"])}</h4>'
-        f'<ol>{"".join(f"<li>{a}</li>" for a in sp.get("anchors", []))}</ol></div>'
+        f'<div class="spc" style="border-top-color:{html.escape(str(sp.get("accent_color", accent)))}">'
+        f'<h4>{html.escape(str(sp["unit_id"]))} &mdash; {html.escape(str(sp["title"]))}</h4>'
+        f'<ol>{"".join(f"<li>{html.escape(str(a))}</li>" for a in sp.get("anchors", []))}</ol></div>'
         for sp in subject_map.get("speed_reference_cards", [])
     )
 
