@@ -1,5 +1,8 @@
-# MedAtlas Engine Local Build & Corpus Artifacts (>100MB GitHub limit)
-build/
+# MedAtlas Engine Oversized Single-File Artifacts (>100MB GitHub limit)
+build/medatlas_raw.sqlite
+build/medatlas_raw.sqlite-shm
+build/medatlas_raw.sqlite-wal
+build/packs/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
