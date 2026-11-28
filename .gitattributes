@@ -1,0 +1,2 @@
+resources/**/*.html filter=lfs diff=lfs merge=lfs -text
+resources/**/*.apkg filter=lfs diff=lfs merge=lfs -text
