@@ -1,0 +1,9 @@
+# MedAtlas Engine Local Build & Corpus Artifacts (>100MB GitHub limit)
+build/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+__pycache__/
+*.pyc
+.DS_Store

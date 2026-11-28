@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1A5276">
+  <title>MedAtlas OS — Offline Medical Study Database</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="stylesheet" href="./css/medatlas_design_system.css">
+</head>
+<body>
+  <header class="os-topbar">
+    <div class="os-brand">
+      <b>MedAtlas OS</b>
+      <span class="os-status-badge" id="offlineStatusBadge">OFFLINE-FIRST · OPFS + IDB</span>
+    </div>
+    <div class="os-controls">
+      <select id="subjectPicker" class="os-select" aria-label="Select Subject or Exam Vault">
+        <option value="pharmacology">Loading subjects...</option>
+      </select>
+      <div class="os-search-wrap">
+        <input
+          type="search"
+          class="os-search"
+          id="globalSearchInput"
+          placeholder="Search MCQs, Pearls, Traps... (/)"
+          aria-label="Global Instant Search"
+          autocomplete="off"
+        />
+        <div id="searchResults" class="search-dropdown" hidden></div>
+      </div>
+      <div class="os-tabs" role="tablist" aria-label="Study Modes">
+        <button type="button" class="active" data-view="map">1 · Unified Map &amp; Graph</button>
+        <button type="button" data-view="visual">2 · Full Visual Study</button>
+        <button type="button" data-view="rapid">3 · Rapid (~32%)</button>
+        <button type="button" data-view="analytics">4 · Mastery &amp; Trap Lab</button>
+      </div>
+      <button type="button" class="os-rapid-btn" id="rapidToggleBtn" aria-pressed="false" title="Toggle Rapid Revision (~32% density)">
+        &#9889; Rapid Toggle
+      </button>
+      <button type="button" class="os-pack-btn" id="btnPackManager">
+        &#11015; Module Packs
+      </button>
+    </div>
+  </header>
+
+  <div id="view-map" class="map-surface"></div>
+  <div id="view-study" class="study-surface" hidden></div>
+  <div id="view-analytics" class="map-surface" hidden></div>
+
+  <dialog id="packModal" aria-label="Offline Module Pack Manager"></dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

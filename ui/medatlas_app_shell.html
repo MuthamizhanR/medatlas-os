@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedAtlas OS — Offline Medical Study Database & Interactive Graph Reference Shell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&family=Fira+Mono:wght@400;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./medatlas_design_system.css">
+<style>
+  /* App Top Command Bar + Graph Inspector + Offline Pack Drawer Extensions */
+  .os-topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10, 10, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #26263a;
+    padding: 10px 22px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    color: #e6eaf0; font-family: var(--sans);
+  }
+  .os-brand { display: flex; align-items: center; gap: 10px; }
+  .os-brand b { font-family: var(--serif); font-size: 19px; color: #fff; letter-spacing: .01em; }
+  .os-brand span { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 3px; background: rgba(17,122,101,.28); border: 1px solid #117A65; color: #76d7c4; }
+  .os-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .os-select, .os-search {
+    background: #14141f; color: #e6eaf0; border: 1px solid #2e2e46;
+    border-radius: 5px; padding: 6px 11px; font-family: var(--mono); font-size: 12px;
+  }
+  .os-tabs { display: inline-flex; background: #14141f; border: 1px solid #26263a; border-radius: 6px; overflow: hidden; }
+  .os-tabs button {
+    background: transparent; color: #9aa5b4; border: none; padding: 7px 13px;
+    font-family: var(--mono); font-size: 11.5px; cursor: pointer; font-weight: 700;
+  }
+  .os-tabs button.active { background: var(--subject-color); color: #fff; }
+  .os-pack-btn {
+    background: #1b263b; color: #fff; border: 1px solid #3a506b; border-radius: 5px;
+    padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; cursor: pointer; font-weight: 700;
+  }
+  .os-pack-btn:hover { border-color: #76d7c4; color: #76d7c4; }
+
+  /* Interactive Graph Workbench */
+  .graph-workbench {
+    display: grid; grid-template-columns: 1fr 350px; gap: 18px; align-items: start;
+  }
+  .graph-stage {
+    background: #10101a; border: 1px solid #26263a; border-radius: 10px; padding: 14px; position: relative;
+  }
+  .graph-toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-family: var(--mono); font-size: 11px;
+  }
+  .graph-toolbar button {
+    background: #191928; color: #c3ccd8; border: 1px solid #2c2c44; border-radius: 4px; padding: 4px 9px; cursor: pointer; font-family: var(--mono); font-size: 11px;
+  }
+  .graph-toolbar button.active { border-color: #D4AC0D; color: #ffe9a8; }
+  .graph-inspector {
+    background: #14141f; border: 1px solid #26263a; border-radius: 10px; padding: 18px;
+    border-top: 4px solid #D4AC0D;
+  }
+  .graph-inspector h3 { font-family: var(--serif); font-size: 20px; color: #fff; margin-bottom: 6px; }
+  .edge-hit { cursor: pointer; transition: stroke-width .15s, opacity .15s; }
+  .edge-hit:hover { stroke-width: 4px !important; opacity: 1 !important; }
+  .node-hit { cursor: pointer; }
+
+  /* FSRS Mastery Heatmap & Analytics Lab */
+  .heatmap-grid {
+    display: grid; grid-template-columns: 150px repeat(9, 1fr); gap: 6px; align-items: center;
+    font-family: var(--mono); font-size: 11px; margin-top: 14px;
+  }
+  .hm-cell {
+    height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff; border: 1px solid rgba(255,255,255,.08); cursor: pointer;
+  }
+  .decision-tree-box {
+    background: #14141f; border: 1px solid #26263a; border-radius: 9px; padding: 20px; margin: 18px 0; color: #e6eaf0;
+  }
+  .dt-btn {
+    background: #1f1f30; color: #e6eaf0; border: 1px solid #383854; border-radius: 5px;
+    padding: 8px 14px; margin: 6px 6px 0 0; cursor: pointer; font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+  }
+  .dt-btn:hover { border-color: var(--subject-color); background: #26263c; }
+
+  /* Offline Module Pack Modal */
+  dialog#packModal {
+    margin: auto; width: min(760px, 94vw); background: #14141f; color: #e6eaf0;
+    border: 1px solid #32324d; border-radius: 11px; padding: 0;
+  }
+  dialog#packModal::backdrop { background: rgba(0,0,0,.72); }
+  .pack-row {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 10px; align-items: center;
+    padding: 12px 18px; border-top: 1px solid #26263a; font-size: 13px;
+  }
+  .pack-chip {
+    font-family: var(--mono); font-size: 11px; padding: 5px 9px; border-radius: 4px;
+    border: 1px solid #2e2e46; background: #1b1b2a; color: #c3ccd8; cursor: pointer; text-align: center;
+  }
+  .pack-chip.installed { background: rgba(17,122,101,.25); border-color: #117A65; color: #76d7c4; }
+  @media (max-width: 920px) {
+    .graph-workbench { grid-template-columns: 1fr; }
+    .heatmap-grid { grid-template-columns: 110px repeat(5, 1fr); }
+    .pack-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP PERSISTENT COMMAND BAR -->
+<header class="os-topbar">
+  <div class="os-brand">
+    <b>MedAtlas OS</b>
+    <span>OFFLINE-FIRST · OPFS + SQLite FTS5</span>
+  </div>
+  <div class="os-controls">
+    <select id="subjectPicker" class="os-select" aria-label="Select Subject">
+      <option value="PHAR" data-color="#A04000" data-dark="#6E2C00">💊 Pharmacology (48 Units · 3,420 Qs)</option>
+      <option value="MEDI" data-color="#922B21" data-dark="#641E16">🩺 General Medicine (62 Units · 5,890 Qs)</option>
+      <option value="ANAT" data-color="#C0392B" data-dark="#7B241C">🦴 Anatomy (34 Units · 2,940 Qs)</option>
+      <option value="SURG" data-color="#1B4F72" data-dark="#0B2C42">🔪 General Surgery (44 Units · 4,110 Qs)</option>
+      <option value="PATH" data-color="#884EA0" data-dark="#512E5F">🔬 Pathology (38 Units · 3,680 Qs)</option>
+    </select>
+    <input type="search" class="os-search" placeholder="Search 94,000+ sanitized Qs & Pearls..." />
+    <div class="os-tabs" role="tablist">
+      <button class="active" data-view="map">1 · Unified Map &amp; Graph</button>
+      <button data-view="visual">2 · Full Visual Study</button>
+      <button data-view="rapid">3 · Rapid (~32%)</button>
+      <button data-view="analytics">4 · Mastery &amp; Trap Lab</button>
+    </div>
+    <button class="os-pack-btn" id="openPacksBtn">&#11015; Module Packs (Offline)</button>
+  </div>
+</header>
+
+<!-- =====================================================================
+     VIEW 1: DARK UNIFIED SUBJECT MAP + INTERACTIVE CONSTELLATION GRAPH
+     ===================================================================== -->
+<div id="view-map" class="map-surface">
+  <div class="map-hero">
+    <div class="map-wrap">
+      <div class="badge" style="display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.1);padding:6px 14px;border-radius:3px;margin-bottom:18px">
+        Subject Unified Map &nbsp;&middot;&nbsp; System Units &nbsp;&middot;&nbsp; Marrow + PYQ Canonical Synthesis
+      </div>
+      <h1>Autonomic, Cardiovascular &amp; Renal Pharmacology</h1>
+      <p style="font-size:17px;color:#c3ccd8;max-width:82ch">
+        Organized cleanly by physiological system units and Sub-Modules (<code>SM-01..NN</code>) &mdash; zero artificial "pillar" abstractions. Every graph edge below represents an actual INI-CET / NEET-PG discrimination trap extracted from your Turrit QBank archive.
+      </p>
+      <div class="stats">
+        <div><b>19</b><span>Medical Subjects</span></div>
+        <div><b>8</b><span>Pharmacology Units</span></div>
+        <div><b>64</b><span>Sub-Modules</span></div>
+        <div><b>3,420</b><span>Canonical Qs</span></div>
+        <div><b>184</b><span>Repaired Tables</span></div>
+        <div><b>100%</b><span>Offline Capable</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEM UNITS GRID -->
+  <section class="map-sec">
+    <div class="map-wrap">
+      <h2>System Units (Click any Unit to open Visual / Rapid Module)</h2>
+      <p class="sub">Each unit compiles deterministically from validated <code>GPT-OSS 120B</code> Sub-Module JSON into both Full Visual and Rapid Revision (~32% length) views.</p>
+      <div class="grid">
+        <div class="ucard" style="border-top-color:#C0392B;cursor:pointer" onclick="switchView('visual')">
+          <h3>Unit 1 &mdash; Autonomic Nervous System</h3>
+          <div class="mech">&ldquo;receptor tone &amp; second-messenger balance&rdquo;</div>
+          <div class="tags"><span>Cholinomimetics</span><span>Anticholinergics</span><span>Organophosphates</span><span>Sympathomimetics</span><span>&alpha;/&beta; Blockers</span><span>Glaucoma Rx</span></div>
+          <div class="meta"><span>412 Qs &middot; CBME PH 1.13&ndash;1.15</span><span style="color:#76d7c4">Pack Installed &#10003;</span></div>
+        </div>
+        <div class="ucard" style="border-top-color:#1A5276;cursor:pointer" onclick="switchView('visual')">
+          <h3>Unit 2 &mdash; Cardiovascular &amp; Renal Drugs</h3>
+          <div class="mech">&ldquo;preload, afterload, nephron segment&rdquo;</div>
+          <div class="tags"><span>RAAS Blockade</span><span>Heart Failure (ARNI/SGLT2i)</span><span>Antiarrhythmics</span><span>Antianginals</span><span>Diuretics by Nephron</span><span>Hypertensive Crisis</span></div>
+          <div class="meta"><span>538 Qs &middot; CBME PH 1.16&ndash;1.18</span><span style="color:#76d7c4">Pack Installed &#10003;</span></div>
+        </div>
+        <div class="ucard" style="border-top-color:#117A65;cursor:pointer" onclick="switchView('visual')">
+          <h3>Unit 3 &mdash; Antimicrobials &amp; Stewardship</h3>
+          <div class="mech">&ldquo;site of ribosomal, cell-wall &amp; DNA blockade&rdquo;</div>
+          <div class="tags"><span>&beta;-Lactams &amp; Carbapenems</span><span>MRSA/VRE Reserve</span><span>ATT &amp; NTEP</span><span>Antiretrovirals</span><span>Systemic Antifungals</span></div>
+          <div class="meta"><span>690 Qs &middot; CBME PH 1.42&ndash;1.48</span><span style="color:#ffe9a8">Text Only (4.1 MB)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SVG KNOWLEDGE CONSTELLATION & PYQ EDGE INSPECTOR -->
+  <section class="map-sec">
+    <div class="map-wrap">
+      <h2>Interactive Concept Constellation &amp; PYQ Discrimination Graph</h2>
+      <p class="sub">Click any glowing colored edge or node to inspect the exact differential table and PYQ trap connecting two clinical mechanisms.</p>
+      <div class="graph-workbench">
+        <div class="graph-stage">
+          <div class="graph-toolbar">
+            <button class="active" onclick="filterGraph('all', this)">All Discrimination Edges</button>
+            <button onclick="filterGraph('high', this)">High-Yield Traps (&ge;10 PYQs)</button>
+            <button onclick="filterGraph('contra', this)">Fatal Contraindications</button>
+          </div>
+          <svg id="constellationSvg" viewBox="0 0 760 460" style="width:100%;height:auto;display:block">
+            <defs>
+              <radialGradient id="hubGrad"><stop offset="0%" stop-color="#3a2618"/><stop offset="100%" stop-color="#14141f"/></radialGradient>
+            </defs>
+            <!-- Interactive Discrimination Edges -->
+            <line class="edge-hit" data-edge="cocaine_bb" data-kind="contra" x1="210" y1="110" x2="540" y2="115" stroke="#C0392B" stroke-width="2.6" opacity=".85"/>
+            <line class="edge-hit" data-edge="op_aging" data-kind="high" x1="210" y1="110" x2="155" y2="335" stroke="#D4AC0D" stroke-width="2.4" opacity=".8"/>
+            <line class="edge-hit" data-edge="hf_mortality" data-kind="high" x1="540" y1="115" x2="590" y2="335" stroke="#117A65" stroke-width="2.6" opacity=".85"/>
+            <line class="edge-hit" data-edge="lithium_diuretic" data-kind="contra" x1="590" y1="335" x2="380" y2="395" stroke="#884EA0" stroke-width="2.4" opacity=".85"/>
+            <line x1="380" y1="230" x2="210" y2="110" stroke="#3a3a58" stroke-width="1.4"/>
+            <line x1="380" y1="230" x2="540" y2="115" stroke="#3a3a58" stroke-width="1.4"/>
+            <line x1="380" y1="230" x2="155" y2="335" stroke="#3a3a58" stroke-width="1.4"/>
+            <line x1="380" y1="230" x2="590" y2="335" stroke="#3a3a58" stroke-width="1.4"/>
+            <line x1="380" y1="230" x2="380" y2="395" stroke="#3a3a58" stroke-width="1.4"/>
+
+            <!-- Hub -->
+            <circle cx="380" cy="230" r="62" fill="url(#hubGrad)" stroke="#A04000" stroke-width="2"/>
+            <text x="380" y="225" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif" font-size="16" font-weight="700">ANS &amp; CVS</text>
+            <text x="380" y="244" text-anchor="middle" fill="#9aa5b4" font-family="Fira Mono,monospace" font-size="10">950 PYQs</text>
+
+            <!-- Nodes -->
+            <g class="node-hit" onclick="selectEdge('cocaine_bb')">
+              <circle cx="210" cy="110" r="42" fill="#14141f" stroke="#C0392B" stroke-width="2.5"/>
+              <text x="210" y="107" text-anchor="middle" fill="#ff9b90" font-family="Fira Mono,monospace" font-size="11" font-weight="700">&alpha; / &beta;</text>
+              <text x="210" y="122" text-anchor="middle" fill="#c3ccd8" font-family="Inter,sans-serif" font-size="10">Adrenergics</text>
+            </g>
+            <g class="node-hit" onclick="selectEdge('cocaine_bb')">
+              <circle cx="540" cy="115" r="42" fill="#14141f" stroke="#1A5276" stroke-width="2.5"/>
+              <text x="540" y="112" text-anchor="middle" fill="#8fb6d9" font-family="Fira Mono,monospace" font-size="11" font-weight="700">HTN / IHD</text>
+              <text x="540" y="127" text-anchor="middle" fill="#c3ccd8" font-family="Inter,sans-serif" font-size="10">&beta;-Blockers</text>
+            </g>
+            <g class="node-hit" onclick="selectEdge('op_aging')">
+              <circle cx="155" cy="335" r="42" fill="#14141f" stroke="#D4AC0D" stroke-width="2.5"/>
+              <text x="155" y="332" text-anchor="middle" fill="#ffe9a8" font-family="Fira Mono,monospace" font-size="11" font-weight="700">AChE</text>
+              <text x="155" y="347" text-anchor="middle" fill="#c3ccd8" font-family="Inter,sans-serif" font-size="10">Toxidromes</text>
+            </g>
+            <g class="node-hit" onclick="selectEdge('hf_mortality')">
+              <circle cx="590" cy="335" r="42" fill="#14141f" stroke="#117A65" stroke-width="2.5"/>
+              <text x="590" y="332" text-anchor="middle" fill="#76d7c4" font-family="Fira Mono,monospace" font-size="11" font-weight="700">HFrEF</text>
+              <text x="590" y="347" text-anchor="middle" fill="#c3ccd8" font-family="Inter,sans-serif" font-size="10">Nephron Rx</text>
+            </g>
+            <g class="node-hit" onclick="selectEdge('lithium_diuretic')">
+              <circle cx="380" cy="395" r="40" fill="#14141f" stroke="#884EA0" stroke-width="2.5"/>
+              <text x="380" y="392" text-anchor="middle" fill="#d7bde2" font-family="Fira Mono,monospace" font-size="11" font-weight="700">Renal Na+</text>
+              <text x="380" y="407" text-anchor="middle" fill="#c3ccd8" font-family="Inter,sans-serif" font-size="10">Interactions</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Live Edge Discrimination Inspector -->
+        <aside class="graph-inspector" id="edgeInspector">
+          <div style="font-family:var(--mono);font-size:10.5px;color:#ffe9a8;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px" id="eiBadge">
+            EDGE SELECTED &middot; 19 PYQ HITS
+          </div>
+          <h3 id="eiTitle">Unopposed &alpha;-Stimulation Trap</h3>
+          <p style="font-size:13.5px;color:#cfd7e2;margin-bottom:12px" id="eiBody">
+            In <strong>cocaine intoxication</strong> or <strong>pheochromocytoma</strong>, giving a pure &beta;-blocker (propranolol/metoprolol) BEFORE &alpha;-blockade removes &beta;<sub>2</sub>-vasodilation and triggers lethal hypertensive crisis &amp; coronary vasospasm.
+          </p>
+          <div style="font-family:var(--mono);font-size:11.5px;background:#1c1c2c;padding:10px 12px;border-radius:6px;color:#76d7c4" id="eiRule">
+            RULE &rarr; Pheo: Phenoxybenzamine FIRST, &beta;-blocker SECOND.<br>Cocaine chest pain: Benzodiazepines + Nitrates/Phentolamine.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATION CASE CHAINS & SPEED REFERENCE -->
+  <section class="map-sec">
+    <div class="map-wrap">
+      <h2>Integration Case Chains</h2>
+      <p class="sub">Four-step ward cascades extracted across Marrow + INI-CET clinical vignettes.</p>
+      <div class="chain" style="border-left-color:#A04000">
+        <h4>Unit 2 Cascade &mdash; The Decompensated Heart Failure Admission</h4>
+        <div class="steps">
+          <div class="step"><b style="color:#ff9b90">U2 &middot; SM-03</b>Acute pulmonary edema &rarr; IV furosemide relieves congestion (venodilation + loop natriuresis) but gives <mark>ZERO mortality benefit</mark></div>
+          <div class="step"><b style="color:#ff9b90">U2 &middot; SM-01</b>Transition to sacubitril/valsartan requires a <mark>36-hour washout</mark> after enalapril to prevent bradykinin angioedema</div>
+          <div class="step"><b style="color:#ff9b90">U2 &middot; SM-04</b>Wait until euvolemic/stabilized before initiating metoprolol succinate, carvedilol, or bisoprolol (<em>not</em> atenolol)</div>
+          <div class="step"><b style="color:#ff9b90">U2 &middot; SM-05</b>Digoxin added later for persistent AF + symptoms &rarr; loop-induced hypokalemia precipitates bidirectional VT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     VIEW 2 & 3: LIGHT STUDY SURFACE (LIVE VISUAL <-> RAPID TOGGLE)
+     ===================================================================== -->
+<div id="view-study" style="display:none">
+  <div class="study-surface" style="--subject-color:#A04000;--subject-dark:#6E2C00">
+    <aside id="sidebar">
+      <div class="subject-title">
+        <span id="studyModeLabel">Pharmacology &middot; Full Visual</span>
+        <strong>Unit 1 &mdash; Autonomic Pharmacology</strong>
+      </div>
+      <nav>
+        <div class="navsec">Sub-Modules</div>
+        <a href="#sm01" class="active"><span class="sm-num">SM-01</span><span>Cholinergic Crisis &amp; Organophosphates</span></a>
+        <a href="#sm02"><span class="sm-num">SM-02</span><span>Sympathomimetics &amp; Shock Selection</span></a>
+        <div class="navsec">Assessment</div>
+        <a href="#selftest-demo"><span class="sm-num">TEST</span><span>Canonical Self-Test Bank</span></a>
+      </nav>
+    </aside>
+    <main>
+      <div class="hero">
+        <div class="badge" id="heroModeBadge">Unit 1 of 8 &nbsp;&middot;&nbsp; Full Visual Study</div>
+        <div class="hero-emoji">💊</div>
+        <h1 id="heroTitle">Autonomic Nervous System</h1>
+        <div class="mech">"receptor localization dictates every clinical sign and antidote"</div>
+        <p>Synthesized from 412 canonical questions (Marrow Edition 8 weighted primary, cross-checked against PrepLadder, DAMS DQB, and INI-CET PYQs) with zero-width watermarks stripped and differential tables reconstructed.</p>
+        <div class="meta">
+          <span id="densityMeta">100% Full Narrative + Scenarios</span>
+          <span>CBME PH 1.13, 1.14</span>
+          <span>Offline Text Pack: 1.8 MB</span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <section class="sm-section" id="sm01">
+          <div class="sm-header">
+            <div class="sm-num-big">SM-01</div>
+            <div class="sm-title">Cholinesterase Poisoning &amp; Oxime Aging</div>
+          </div>
+          <div class="sm-essence">Atropine dries the lungs and saves the life at muscarinic receptors; pralidioxime rescues the nicotinic neuromuscular junction only before the phosphate bond ages.</div>
+
+          <div class="sm-intro visual-only">
+            <p>A farmer arrives soaked in sweat with pinpoint pupils, bronchorrhoea and fasciculations. Students routinely ask whether to give atropine or pralidoxime first. Atropine wins every race because patients die of muscarinic bronchorrhoea and bradycardia, and atropine crosses the blood&ndash;brain barrier while quaternary oximes poorly penetrate CNS.</p>
+          </div>
+
+          <div class="box core">
+            <div class="box-header">&#128300; The Irreducible Core &mdash; OP vs Carbamate Discrimination</div>
+            <div class="box-body">
+              <div class="flow">
+                <div class="flow-step red">AChE Phosphorylation<br><small>OP exposure</small></div>
+                <div class="flow-arrow">&rarr;</div>
+                <div class="flow-step gold">Muscarinic Flood<br><small>DUMBBELLS + killer lungs</small></div>
+                <div class="flow-arrow">+</div>
+                <div class="flow-step purple">Nicotinic Flood<br><small>fasciculations &rarr; paralysis</small></div>
+                <div class="flow-arrow">&rarr;</div>
+                <div class="flow-step green">Atropine (titrate to dry lungs)<br>+ Early Oxime (OP only)</div>
+              </div>
+
+              <h4>Organophosphate vs Carbamate Poisoning (Reconstructed Differential Table)</h4>
+              <table>
+                <thead><tr><th>Parameter</th><th>Organophosphates (Parathion, Malathion)</th><th>Carbamates (Physostigmine, Carbaryl)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Enzyme bond</strong></td><td>Covalent phosphorylation; undergoes irreversible <mark>aging</mark></td><td>Reversible carbamylation; spontaneous hydrolysis in hours</td></tr>
+                  <tr><td><strong>CNS penetration</strong></td><td>High (lipid-soluble) &rarr; seizures, coma</td><td>Minimal (except physostigmine, which is tertiary)</td></tr>
+                  <tr><td><strong>Pralidoxime (2-PAM)</strong></td><td><mark>Indicated BEFORE aging</mark> to restore NMJ nicotinic strength</td><td><strong>Contraindicated / Not indicated</strong> (may worsen carbaryl inhibition)</td></tr>
+                  <tr><td><strong>Endpoint of Atropinization</strong></td><td><mark>Clear chest (drying of bronchial secretions)</mark>, NOT pupil size!</td><td>Same &mdash; clear lungs &amp; HR &gt; 80/min</td></tr>
+                </tbody>
+              </table>
+              <div class="legacy">EXAMINED POINT &mdash; Mydriasis is <strong>NOT</strong> the endpoint of atropinization in OP poisoning; tracheobronchial drying ("clear chest on auscultation") is the life-saving endpoint.</div>
+            </div>
+          </div>
+
+          <!-- Interactive Algorithmic Decision Widget -->
+          <div class="decision-tree-box visual-only">
+            <div style="font-family:var(--mono);font-size:10.5px;color:#76d7c4;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px">
+              INTERACTIVE BEDSIDE ALGORITHM &middot; CLICK TO STEP THROUGH
+            </div>
+            <div id="dtPrompt" style="font-size:15.5px;font-weight:600;margin-bottom:8px">
+              Step 1: Patient with pinpoint pupils, coarse crepitations, HR 44/min, and calf fasciculations. What is your primary titration endpoint for IV atropine doubling every 5 minutes?
+            </div>
+            <div id="dtChoices">
+              <button class="dt-btn" onclick="stepDT(false)">Pupillary dilatation (&gt;4 mm)</button>
+              <button class="dt-btn" onclick="stepDT(true)">Clear lungs / drying of bronchorrhoea + SBP &gt;80, HR &gt;80</button>
+            </div>
+          </div>
+
+          <div class="box rx">
+            <div class="box-header">&#128138; Antidotes &amp; Cholinergic Pharmacology</div>
+            <div class="box-body">
+              <table>
+                <thead><tr><th>Agent</th><th>Role</th><th>Critical Exam Trap</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Atropine</strong></td><td>Competitive muscarinic blocker (CNS + peripheral)</td><td>Zero effect on nicotinic muscle paralysis/fasciculations</td></tr>
+                  <tr><td><strong>Pralidoxime</strong></td><td>Reactivates phosphorylated AChE at NMJ</td><td>Ineffective after aging; avoid in carbamate poisoning</td></tr>
+                  <tr><td><strong>Physostigmine</strong></td><td>Tertiary carbamate; antidote for anticholinergic delirium</td><td>Rapid IV push or TCA overdose &rarr; fatal asystole/seizures</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="box bridge visual-only">
+            <div class="box-header">&#127973; The Clinical Bridge</div>
+            <div class="box-body">
+              <ul>
+                <li><strong>Intermediate Syndrome (24&ndash;96 hours post-OP):</strong> Proximal limb, neck-flexor, and respiratory paralysis after cholinergic crisis resolves &mdash; treated with <mark>mechanical ventilation</mark>, not escalating atropine.</li>
+                <li><strong>OP-Induced Delayed Neuropathy (OPIDN, 1&ndash;3 weeks):</strong> Inhibition of <em>neuropathy target esterase (NTE)</em> causing distal stocking-glove sensorimotor axonopathy.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="box pyq">
+            <div class="box-header">&#9888; The PYQ Trap</div>
+            <div class="box-body">
+              <p><strong>TRAP 1 (Negative Stem) &mdash; "All are muscarinic features of OP poisoning EXCEPT:"</strong> Answer: <mark>Muscle fasciculations / weakness</mark> (nicotinic NMJ receptor).</p>
+              <p><strong>TRAP 2 &mdash; Tricyclic antidepressant overdose with anticholinergic features:</strong> Never give physostigmine &mdash; precipitates intractable bradyarrhythmia/asystole; use <mark>sodium bicarbonate</mark> for QRS widening.</p>
+            </div>
+          </div>
+
+          <div class="box food visual-only">
+            <div class="box-header">&#128161; First-Principles Insight</div>
+            <div class="box-body">
+              <p>Why do sweat glands respond to muscarinic blockers during sympathetic fight-or-flight? Eccrine sweat glands are anatomically innervated by postganglionic <em>sympathetic</em> fibres that uniquely release <strong>acetylcholine</strong> onto M<sub>3</sub> receptors &mdash; which is why atropine causes "hot as a hare, dry as a bone" hyperthermia in children.</p>
+            </div>
+          </div>
+
+          <div class="box pearl">
+            <div class="box-header">&#128142; Clinical Pearl</div>
+            <div class="box-body">
+              <p><strong>Listen to the chest, don't stare at the pupils.</strong> Local ocular splash of organophosphate vapor can keep pupils miotic even when systemic atropinization is already toxic.</p>
+            </div>
+          </div>
+
+          <div class="box mnemonic">
+            <div class="box-header">&#129504; Mnemonic</div>
+            <div class="box-body">
+              <p><strong>&ldquo;DRY THE LUNGS BEFORE THE GLUE HARDENS&rdquo;</strong></p>
+              <div class="kv">
+                <div class="k">Dry the lungs</div><div><strong>Atropine</strong> titrated strictly to clear auscultation (muscarinic rescue)</div>
+                <div class="k">Wet glue</div><div>Fresh OP&ndash;AChE bond &rarr; <strong>Pralidoxime</strong> pries it off (nicotinic rescue)</div>
+                <div class="k">Hardened glue</div><div><strong>Aged</strong> dealkylated phosphate bond &rarr; oximes bounce off; ventilate until new AChE is synthesized</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scenario visual-only">
+            <div class="scenario-badge">&#127973; Clinical Scenario &mdash; SM-01</div>
+            <h3>Day Three on the Medical Ward: Dry Lungs, Falling Breath</h3>
+            <p>A 34-year-old agricultural worker treated successfully for monocrotophos poisoning with an atropine infusion has clear lungs and HR 96/min on Day 3. That afternoon, the intern notes he cannot lift his head off the pillow, his voice is nasal, and SpO<sub>2</sub> drops to 86%.</p>
+            <div class="answer">
+              <p><strong>Intermediate syndrome &mdash; intubate and ventilate immediately; do NOT double the atropine.</strong></p>
+              <p>Neck-flexor weakness ("cannot lift head off pillow") with cranial nerve palsies and respiratory failure at 24&ndash;96 hours post-OP exposure is classic nicotinic NMJ receptor downregulation. Escalating atropine here causes atropine delirium and paralytic ileus while doing nothing for the diaphragm.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Self-Test Demo -->
+        <section class="sm-section" id="selftest-demo" style="border-bottom:none">
+          <div class="quiz-wrap">
+            <div class="quiz-head">
+              <h2>&#128221; Canonical Self-Test Bank (Sample)</h2>
+              <p>Watermark-cleaned items mapped directly from Turrit SQLite FTS5 store.</p>
+            </div>
+            <div class="quiz-bar">
+              <span class="quiz-score" id="demoScore">Click an option to test</span>
+            </div>
+            <div class="q" data-key="c">
+              <div class="q-top"><div class="q-n">Q1</div><div class="q-stem">Which parameter is the most reliable clinical endpoint for titrating IV atropine in acute organophosphate poisoning?</div></div>
+              <div class="q-tags"><span class="tag cbme">PH 1.13</span><span class="tag" style="background:#FEF9E7;border-color:#D4AC0D;color:#7D6608">SUPERLATIVE</span></div>
+              <ul class="q-opts">
+                <li onclick="gradeDemo(this,'a','c')"><span class="lt">a)</span>Dilatation of pupils (&gt;5 mm)</li>
+                <li onclick="gradeDemo(this,'b','c')"><span class="lt">b)</span>Disappearance of muscle fasciculations</li>
+                <li onclick="gradeDemo(this,'c','c')"><span class="lt">c)</span>Drying of tracheobronchial secretions (clear chest)</li>
+                <li onclick="gradeDemo(this,'d','c')"><span class="lt">d)</span>Heart rate &gt; 130 beats/min</li>
+              </ul>
+              <div class="q-ans"><b>Answer: c) Drying of tracheobronchial secretions</b><div class="expl">Bronchorrhoea and bronchospasm are the primary muscarinic causes of early mortality; clearing pulmonary secretions with SBP &gt;80 mmHg and HR &gt;80/min is the target endpoint of atropinization.</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- =====================================================================
+     VIEW 4: MASTERY HEATMAP, TRAP RADAR & CONFUSION MATRIX LAB
+     ===================================================================== -->
+<div id="view-analytics" class="map-surface" style="display:none">
+  <section class="map-sec">
+    <div class="map-wrap">
+      <h2>FSRS v5 Spaced-Repetition Mastery Heatmap &amp; PYQ Trap Lab</h2>
+      <p class="sub">Real-time cognitive telemetry stored locally in IndexedDB/SQLite &mdash; tracks Sub-Module retention stability and highlights lookalike syndromes you swap under time pressure.</p>
+      <div class="heatmap-grid">
+        <div style="color:#9aa5b4">SUBJECT / SM</div>
+        <div style="text-align:center;color:#9aa5b4">SM-01</div><div style="text-align:center;color:#9aa5b4">SM-02</div>
+        <div style="text-align:center;color:#9aa5b4">SM-03</div><div style="text-align:center;color:#9aa5b4">SM-04</div>
+        <div style="text-align:center;color:#9aa5b4">SM-05</div><div style="text-align:center;color:#9aa5b4">SM-06</div>
+        <div style="text-align:center;color:#9aa5b4">SM-07</div><div style="text-align:center;color:#9aa5b4">SM-08</div>
+        <div style="text-align:center;color:#9aa5b4">SM-09</div>
+
+        <div>Pharmacology</div>
+        <div class="hm-cell" style="background:#117A65">94%</div><div class="hm-cell" style="background:#1E8449">88%</div>
+        <div class="hm-cell" style="background:#D4AC0D;color:#14141f">68%</div><div class="hm-cell" style="background:#117A65">91%</div>
+        <div class="hm-cell" style="background:#922B21">42%</div><div class="hm-cell" style="background:#1E8449">84%</div>
+        <div class="hm-cell" style="background:#117A65">90%</div><div class="hm-cell" style="background:#D4AC0D;color:#14141f">71%</div>
+        <div class="hm-cell" style="background:#26263a;color:#9aa5b4">--</div>
+
+        <div>Medicine</div>
+        <div class="hm-cell" style="background:#1E8449">85%</div><div class="hm-cell" style="background:#922B21">49%</div>
+        <div class="hm-cell" style="background:#117A65">92%</div><div class="hm-cell" style="background:#D4AC0D;color:#14141f">64%</div>
+        <div class="hm-cell" style="background:#1E8449">82%</div><div class="hm-cell" style="background:#117A65">95%</div>
+        <div class="hm-cell" style="background:#922B21">38%</div><div class="hm-cell" style="background:#1E8449">87%</div>
+        <div class="hm-cell" style="background:#117A65">91%</div>
+      </div>
+
+      <div style="margin-top:34px" class="grid">
+        <div class="ucard" style="border-top-color:#922B21">
+          <h3>Top Confusion Pair #1</h3>
+          <div class="mech">Serotonin Syndrome &harr; Neuroleptic Malignant Syndrome</div>
+          <p style="font-size:13.5px;color:#cfd7e2">Swapped 3 times in timed GTs. Anchor: <strong>Hyperreflexia + ankle clonus + hyperactive bowel sounds (&lt;24h)</strong> = Serotonin (Cyproheptadine); <strong>Lead-pipe rigidity + hyporeflexia (days)</strong> = NMS (Dantrolene).</p>
+        </div>
+        <div class="ucard" style="border-top-color:#D4AC0D">
+          <h3>Negative-Stem Vulnerability</h3>
+          <div class="mech">Accuracy: 62% on "EXCEPT / FALSE / LEAST LIKELY" vs 86% on positive stems</div>
+          <p style="font-size:13.5px;color:#cfd7e2">Click to launch a custom 25-Q <strong>Exclusion-Criterion Sprint</strong> drawn from Marrow + INI-CET PYQ negative stems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
+     MODAL: GRANULAR OFFLINE MODULE PACK DOWNLOADER
+     ===================================================================== -->
+<dialog id="packModal">
+  <div style="padding:18px 20px;background:#1c1c2c;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <strong style="font-family:var(--serif);font-size:20px;color:#fff">Offline Module Pack Manager (OPFS / SQLite)</strong>
+      <div style="font-family:var(--mono);font-size:11px;color:#9aa5b4">Download only the subjects &amp; media tiers you need &mdash; zero 2.9 GB bloat in RAM</div>
+    </div>
+    <button onclick="document.getElementById('packModal').close()" style="background:none;border:1px solid #444;color:#fff;padding:5px 10px;border-radius:4px;cursor:pointer">Close &times;</button>
+  </div>
+  <div class="pack-row" style="font-family:var(--mono);font-size:11px;color:#9aa5b4;background:#10101a">
+    <div>SUBJECT MODULE</div><div>TIER 1: TEXT + SVG + MCQs</div><div>TIER 2: CLINICAL IMAGES</div><div>TIER 3: VIDEO / AUDIO</div>
+  </div>
+  <div class="pack-row">
+    <div><strong style="color:#fff">💊 Pharmacology</strong><br><small style="color:#9aa5b4">64 Sub-Modules &middot; 3,420 Qs</small></div>
+    <div class="pack-chip installed" onclick="togglePack(this)">&#10003; Installed (4.2 MB)</div>
+    <div class="pack-chip installed" onclick="togglePack(this)">&#10003; Installed (38 MB WebP)</div>
+    <div class="pack-chip" onclick="togglePack(this)">&#11015; Cache Audio (62 MB)</div>
+  </div>
+  <div class="pack-row">
+    <div><strong style="color:#fff">🦴 Anatomy</strong><br><small style="color:#9aa5b4">42 Sub-Modules &middot; 2,940 Qs</small></div>
+    <div class="pack-chip installed" onclick="togglePack(this)">&#10003; Installed (3.6 MB)</div>
+    <div class="pack-chip" onclick="togglePack(this)">&#11015; Download Images (114 MB)</div>
+    <div class="pack-chip" onclick="togglePack(this)">&#11015; Stream / Pin HLS</div>
+  </div>
+  <div class="pack-row">
+    <div><strong style="color:#fff">🩺 General Medicine</strong><br><small style="color:#9aa5b4">88 Sub-Modules &middot; 5,890 Qs</small></div>
+    <div class="pack-chip installed" onclick="togglePack(this)">&#10003; Installed (7.9 MB)</div>
+    <div class="pack-chip" onclick="togglePack(this)">&#11015; Download ECG/CXR (168 MB)</div>
+    <div class="pack-chip" onclick="togglePack(this)">&#11015; Stream / Pin HLS</div>
+  </div>
+</dialog>
+
+<script>
+const EDGE_DATA = {
+  cocaine_bb: {
+    badge: 'FATAL CONTRAINDICATION · 19 PYQ HITS',
+    title: 'Unopposed α-Stimulation Trap (Cocaine & Pheochromocytoma)',
+    body: 'Giving a pure β-blocker (propranolol/metoprolol) in cocaine toxicity or pheochromocytoma blocks β2-mediated skeletal muscle vasodilation while leaving α1 vasoconstriction unopposed — spiking blood pressure and coronary spasm.',
+    rule: 'RULE → Pheochromocytoma: α-blocker (phenoxybenzamine) BEFORE β-blocker. Cocaine chest pain: Benzodiazepines + Nitrates / Phentolamine.'
+  },
+  op_aging: {
+    badge: 'TIME-SENSITIVE MECHANISM · 24 PYQ HITS',
+    title: 'Organophosphate Aging vs Carbamate Spontaneous Hydrolysis',
+    body: 'Atropine blocks only muscarinic receptors (bronchorrhoea, bradycardia). Nicotinic NMJ paralysis requires pralidoxime (2-PAM) BEFORE dealkylation ("aging") locks the phosphate bond permanently.',
+    rule: 'RULE → Endpoint of atropine = CLEAR CHEST (dry lungs), never pupil size. Oximes are useless after aging and avoided in carbamates.'
+  },
+  hf_mortality: {
+    badge: 'HIGH-YIELD RANKING · 31 PYQ HITS',
+    title: 'Symptom Relief vs Proven Mortality Reduction in HFrEF',
+    body: 'Loop diuretics (furosemide) and digoxin rapidly improve dyspnea and reduce hospitalizations, whereas ONLY the 4 pillars of GDMT reduce all-cause mortality.',
+    rule: 'RULE → Mortality reducers: ARNI/ACEi + Evidence β-blocker (Carvedilol/Metoprolol succ/Bisoprolol) + MRA (Spironolactone) + SGLT2i (Dapagliflozin).'
+  },
+  lithium_diuretic: {
+    badge: 'NEPHRON INTERACTION · 16 PYQ HITS',
+    title: 'Thiazide-Induced Lithium Toxicity vs Amiloride Rescue',
+    body: 'Thiazides deplete Na+ in the DCT, triggering compensatory proximal tubular reabsorption of both Na+ and Li+ — precipitating coarse tremor, ataxia, and toxicity (>1.5 mEq/L).',
+    rule: 'RULE → Thiazides, ACEi, and NSAIDs ↑ serum Lithium (remember "LITHIUM-TAN"). Lithium-induced nephrogenic DI is treated safely with ENaC blocker AMILORIDE.'
+  }
+};
+
+function selectEdge(id) {
+  const d = EDGE_DATA[id];
+  if (!d) return;
+  document.getElementById('eiBadge').textContent = d.badge;
+  document.getElementById('eiTitle').textContent = d.title;
+  document.getElementById('eiBody').textContent = d.body;
+  document.getElementById('eiRule').textContent = d.rule;
+}
+document.querySelectorAll('.edge-hit').forEach(el => {
+  el.addEventListener('click', () => selectEdge(el.dataset.edge));
+});
+
+function filterGraph(kind, btn) {
+  document.querySelectorAll('.graph-toolbar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.edge-hit').forEach(line => {
+    line.style.opacity = (kind === 'all' || line.dataset.kind === kind) ? '0.9' : '0.15';
+  });
+}
+
+function switchView(mode) {
+  document.querySelectorAll('.os-tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === mode));
+  document.getElementById('view-map').style.display = (mode === 'map') ? 'block' : 'none';
+  document.getElementById('view-study').style.display = (mode === 'visual' || mode === 'rapid') ? 'block' : 'none';
+  document.getElementById('view-analytics').style.display = (mode === 'analytics') ? 'block' : 'none';
+  if (mode === 'visual' || mode === 'rapid') {
+    const isRapid = (mode === 'rapid');
+    document.querySelectorAll('.visual-only').forEach(el => el.style.display = isRapid ? 'none' : '');
+    document.getElementById('studyModeLabel').textContent = isRapid ? 'Pharmacology · Rapid Revision' : 'Pharmacology · Full Visual';
+    document.getElementById('heroModeBadge').textContent = isRapid ? 'Unit 1 of 8 · RAPID REVISION (~32%)' : 'Unit 1 of 8 · Full Visual Study';
+    document.getElementById('heroTitle').textContent = isRapid ? 'Autonomic Nervous System — Rapid Revision' : 'Autonomic Nervous System';
+    document.getElementById('densityMeta').textContent = isRapid ? '~32% Exam-Sprint Density' : '100% Full Narrative + Scenarios';
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.querySelectorAll('.os-tabs button').forEach(b => {
+  b.addEventListener('click', () => switchView(b.dataset.view));
+});
+
+document.getElementById('subjectPicker').addEventListener('change', e => {
+  const opt = e.target.selectedOptions[0];
+  document.documentElement.style.setProperty('--subject-color', opt.dataset.color);
+  document.documentElement.style.setProperty('--subject-dark', opt.dataset.dark);
+});
+
+document.getElementById('openPacksBtn').addEventListener('click', () => {
+  document.getElementById('packModal').showModal();
+});
+function togglePack(el) {
+  el.classList.toggle('installed');
+  if (el.classList.contains('installed')) {
+    el.textContent = '✓ Cached Offline';
+  } else {
+    el.textContent = '⬇ Download Pack';
+  }
+}
+function stepDT(ok) {
+  const p = document.getElementById('dtPrompt');
+  p.innerHTML = ok
+    ? '<span style="color:#76d7c4">✓ Correct!</span> Clear auscultation (drying of bronchorrhoea) is achieved. Next: 6 hours post-ingestion of parathion, fasciculations persist — add IV Pralidoxime 30 mg/kg bolus + infusion BEFORE aging.'
+    : '<span style="color:#ff9b90">✗PYQ Trap!</span> Pupils may remain pinpoint from local ocular vapor exposure even during lethal systemic atropine toxicity. Always titrate to clear lungs!';
+}
+function gradeDemo(li, pick, key) {
+  const q = li.closest('.q');
+  q.querySelectorAll('.q-opts li').forEach(x => x.classList.remove('correct','wrong'));
+  if (pick === key) li.classList.add('correct');
+  else {
+    li.classList.add('wrong');
+    q.querySelectorAll('.q-opts li')[2].classList.add('correct');
+  }
+  q.querySelector('.q-ans').classList.add('show');
+  document.getElementById('demoScore').textContent = (pick === key) ? 'Answered 1 · Correct 1 · 100%' : 'Answered 1 · Correct 0 · Review Explanation';
+}
+</script>
+</body>
+</html>

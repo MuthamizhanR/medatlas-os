@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "design_philosophy": "Standard 19-Subject Medical Curriculum + Exam Vaults (Zero Pillar Jargon), styled with exact jewel-tone editorial tokens.",
+  "institute_weights": {
+    "marrow": 100,
+    "pyq_official": 95,
+    "uworld": 92,
+    "prepladder": 90,
+    "osmosis": 90,
+    "prepladder_rr": 88,
+    "cerebellum_ed": 86,
+    "cerebellum_qb": 85,
+    "dams": 85,
+    "egurukul": 80,
+    "doctutorials": 78
+  },
+  "subjects": [
+    {"code": "ANAT", "slug": "anatomy", "name": "Anatomy", "phase": "Pre-Clinical", "emoji": "🦴", "color": "#C0392B", "dark": "#7B241C", "keywords": ["anatomy", "anant", "embryology", "histology", "neuroanatomy", "osteology"]},
+    {"code": "PHYS", "slug": "physiology", "name": "Physiology", "phase": "Pre-Clinical", "emoji": "⚡", "color": "#1A5276", "dark": "#0E2F44", "keywords": ["physiology", "physio"]},
+    {"code": "BIOC", "slug": "biochemistry", "name": "Biochemistry", "phase": "Pre-Clinical", "emoji": "🧬", "color": "#117A65", "dark": "#0B5345", "keywords": ["biochemistry", "biochem"]},
+    {"code": "PATH", "slug": "pathology", "name": "Pathology", "phase": "Para-Clinical", "emoji": "🔬", "color": "#884EA0", "dark": "#512E5F", "keywords": ["pathology", "patho"], "secondary_keywords": ["hematology"]},
+    {"code": "PHAR", "slug": "pharmacology", "name": "Pharmacology", "phase": "Para-Clinical", "emoji": "💊", "color": "#A04000", "dark": "#6E2C00", "keywords": ["pharmacology", "pharma"]},
+    {"code": "MICR", "slug": "microbiology", "name": "Microbiology", "phase": "Para-Clinical", "emoji": "🦠", "color": "#1E8449", "dark": "#145A32", "keywords": ["microbiology", "micro"], "secondary_keywords": ["immunology"]},
+    {"code": "FMT",  "slug": "forensic_medicine", "name": "Forensic Medicine & Toxicology", "phase": "Para-Clinical", "emoji": "⚖️", "color": "#2C3E50", "dark": "#1A252F", "keywords": ["forensic", "fmt"], "secondary_keywords": ["toxicology"]},
+    {"code": "PSM",  "slug": "community_medicine", "name": "Community Medicine (PSM)", "phase": "Clinical", "emoji": "🌍", "color": "#0E6655", "dark": "#083D33", "keywords": ["community medicine", "preventive", "psm"], "secondary_keywords": ["epidemiology", "biostatistics"]},
+    {"code": "ENT",  "slug": "ent", "name": "Otorhinolaryngology (ENT)", "phase": "Clinical", "emoji": "👂", "color": "#6C3483", "dark": "#4A235A", "keywords": ["ent", "otorhinolaryngology"]},
+    {"code": "OPHT", "slug": "ophthalmology", "name": "Ophthalmology", "phase": "Clinical", "emoji": "👁️", "color": "#1F618D", "dark": "#154360", "keywords": ["ophthalmology", "ophth", "opthalmology"]},
+    {"code": "MEDI", "slug": "medicine", "name": "General Medicine", "phase": "Clinical", "emoji": "🩺", "color": "#922B21", "dark": "#641E16", "keywords": ["medicine"], "secondary_keywords": ["cardiology", "pulmonology", "nephrology", "neurology", "gastroenterology", "endocrinology", "rheumatology"]},
+    {"code": "SURG", "slug": "surgery", "name": "General Surgery", "phase": "Clinical", "emoji": "🔪", "color": "#1B4F72", "dark": "#0B2C42", "keywords": ["surgery", "surgical"], "secondary_keywords": ["urology", "plastic", "neurosurgery", "cardiothoracic"]},
+    {"code": "OBGY", "slug": "obgyn", "name": "Obstetrics & Gynaecology", "phase": "Clinical", "emoji": "🤰", "color": "#AD1457", "dark": "#6A0B35", "keywords": ["obstetrics", "gynaecology", "gynecology", "gyne", "obs", "obg"]},
+    {"code": "PEDI", "slug": "pediatrics", "name": "Paediatrics", "phase": "Clinical", "emoji": "👶", "color": "#D4AC0D", "dark": "#7D6608", "keywords": ["pediatrics", "paediatrics", "pedia", "neonatology"]},
+    {"code": "ORTH", "slug": "orthopaedics", "name": "Orthopaedics", "phase": "Clinical", "emoji": "🦿", "color": "#5D7A96", "dark": "#34495E", "keywords": ["orthopaedics", "orthopedics", "ortho"]},
+    {"code": "PSYC", "slug": "psychiatry", "name": "Psychiatry", "phase": "Clinical", "emoji": "🧠", "color": "#7D3C98", "dark": "#4A235A", "keywords": ["psychiatry", "psyc"]},
+    {"code": "DERM", "slug": "dermatology", "name": "Dermatology & Venereology", "phase": "Clinical", "emoji": "🩹", "color": "#BA4A00", "dark": "#7E3300", "keywords": ["dermatology", "derma", "skin"]},
+    {"code": "RADI", "slug": "radiology", "name": "Radiology & Nuclear Medicine", "phase": "Clinical", "emoji": "☢️", "color": "#283747", "dark": "#17202A", "keywords": ["radiology", "radio"]},
+    {"code": "ANES", "slug": "anaesthesia", "name": "Anaesthesia & Critical Care", "phase": "Clinical", "emoji": "🫁", "color": "#148F77", "dark": "#0B5345", "keywords": ["anaesthesia", "anesthesia"]}
+  ],
+  "vaults": [
+    {"code": "GT_MOCK", "slug": "grand_tests", "name": "Grand Tests, SWTs & CBT Mocks", "emoji": "🏆", "color": "#D35400", "dark": "#873600"},
+    {"code": "PYQ_VAULT", "slug": "exam_pyqs", "name": "INI-CET · NEET-PG · FMGE PYQ Vault", "emoji": "🎯", "color": "#C0392B", "dark": "#7B241C"},
+    {"code": "USMLE_VAULT", "slug": "usmle_step1_2", "name": "USMLE Step 1 & Step 2 Mechanistic Vault", "emoji": "🌐", "color": "#1A5276", "dark": "#0E2F44"}
+  ]
+}

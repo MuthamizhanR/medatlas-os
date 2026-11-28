@@ -1,0 +1,836 @@
+{
+  "version": "1.0.0",
+  "description": "Canonical 22-Subject Medical Curriculum Taxonomy (19 Standard Subjects + 3 Exam Vaults)",
+  "subjects": {
+    "ANAT": {
+      "subject_name": "Anatomy",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "General Anatomy, Histology & Embryology",
+          "tagline": "Osteology, joints, epithelia, gametogenesis & pharyngeal arch organogenesis",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["AN1.1", "AN65.1", "AN76.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "General Anatomy, Bones & Joints", "allow_rx": false, "topic_aliases": ["general anatomy", "osteology", "joints", "bones"], "keywords": {"epiphysis": 3, "metaphysis": 3, "diaphysis": 3, "synovial": 3, "pivot joint": 3, "saddle joint": 3, "hinge joint": 3, "symphysis": 3, "syndesmosis": 3, "gomphosis": 3, "sesamoid": 3, "ossification": 3, "end artery": 3, "periosteum": 3, "cartilage": 2, "ligament": 2, "hilton": 3}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "General Histology & Epithelia/Connective Tissue", "allow_rx": false, "topic_aliases": ["general histology", "histology", "epithelium", "connective tissue", "microscopic anatomy"], "keywords": {"epithelium": 3, "transitional": 3, "pseudostratified": 3, "stratified squamous": 3, "goblet": 3, "hassall": 3, "paneth": 3, "brunner": 3, "peyer": 3, "portal triad": 3, "space of disse": 3, "podocyte": 3, "juxtaglomerular": 3, "sertoli": 3, "leydig": 3, "osteon": 3, "haversian": 3, "sarcomere": 2, "intercalated disc": 3, "schwann": 2, "purkinje": 2}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Gametogenesis, Placenta & Early Embryology", "allow_rx": false, "topic_aliases": ["general embryology", "embryology", "placenta", "gametogenesis"], "keywords": {"spermatogenesis": 3, "oogenesis": 3, "morula": 3, "blastocyst": 3, "trophoblast": 3, "syncytiotrophoblast": 3, "primitive streak": 3, "notochord": 3, "neural tube": 3, "neural crest": 3, "somite": 3, "vitelline": 3, "allantois": 3, "chorion": 3, "decidua": 3, "umbilical": 3, "whartons jelly": 3, "sacrococcygeal teratoma": 3}},
+            {"sm_id": "SM-04", "unit_id": "U1", "title": "Pharyngeal Arches, Heart & GI Organogenesis", "allow_rx": false, "topic_aliases": ["systemic embryology", "pharyngeal arches", "branchial", "organogenesis"], "keywords": {"pharyngeal arch": 4, "pharyngeal pouch": 4, "meckel": 3, "reichert": 3, "ultimobranchial": 3, "truncus arteriosus": 3, "bulbus cordis": 3, "septum primum": 3, "septum secundum": 3, "foramen ovale": 3, "ductus venosus": 3, "ductus arteriosus": 3, "aortic arch": 3, "midgut rotation": 3, "mesonephric": 3, "paramesonephric": 3, "mullerian": 3, "wolffian": 3, "diaphragm development": 3, "thyroglossal": 3}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Upper Limb & Thorax",
+          "tagline": "Brachial plexus, hand spaces, mediastinum, heart & great vessels",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["AN10.1", "AN21.1", "AN22.1"],
+          "submodules": [
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Brachial Plexus, Axilla & Upper Limb Nerves", "allow_rx": false, "topic_aliases": ["upper limb", "brachial plexus", "axilla", "upper extremity"], "keywords": {"brachial plexus": 4, "erb": 3, "klumpke": 3, "axillary nerve": 3, "radial nerve": 3, "median nerve": 3, "ulnar nerve": 3, "long thoracic": 3, "winging of scapula": 3, "carpal tunnel": 3, "guyon": 3, "wrist drop": 3, "claw hand": 3, "ape thumb": 3, "musculocutaneous": 3, "suprascapular": 3, "rotator cuff": 3, "quadrangular space": 3, "clavipectoral": 3}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Arm, Forearm, Hand Spaces & Vascular Supply", "allow_rx": false, "topic_aliases": ["hand", "forearm", "arm", "cubital fossa", "mammary gland"], "keywords": {"cubital fossa": 3, "anatomical snuffbox": 3, "scaphoid": 2, "palmar arch": 3, "thenar": 3, "hypothenar": 3, "lumbrical": 3, "interossei": 3, "space of parona": 3, "midpalmar space": 3, "biceps": 2, "coracobrachialis": 3, "pronator teres": 3, "flexor digitorum": 3, "extensor retinaculum": 3, "subclavian": 2, "axillary artery": 3, "brachial artery": 3, "cephalic vein": 3}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Thoracic Wall, Mediastinum, Heart & Great Vessels", "allow_rx": false, "topic_aliases": ["thorax", "mediastinum", "heart", "lungs", "pleura", "thoracic wall"], "keywords": {"mediastinum": 4, "intercostal": 3, "internal thoracic": 3, "azygos": 3, "thoracic duct": 4, "pericardium": 3, "coronary sinus": 3, "coronary artery": 3, "left anterior descending": 3, "sinuatrial": 3, "koch": 3, "bronchopulmonary segment": 4, "hilum": 3, "carina": 3, "diaphragm": 2, "esophageal opening": 3, "aortic hiatus": 3, "phrenic": 3, "vagus": 2, "recurrent laryngeal": 3}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Lower Limb & Back",
+          "tagline": "Gluteal region, lumbosacral plexus, thigh compartments, knee & foot arches",
+          "accent_color": "#117A65",
+          "cbme_refs": ["AN15.1", "AN18.1", "AN20.1"],
+          "submodules": [
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Gluteal Region, Lumbar/Sacral Plexus & Hip", "allow_rx": false, "topic_aliases": ["lower limb", "gluteal region", "hip", "lumbar plexus", "sacral plexus"], "keywords": {"gluteus medius": 3, "trendelenburg": 3, "sciatic nerve": 4, "piriformis": 3, "pudendal": 2, "obturator": 3, "femoral nerve": 3, "femoral sheath": 3, "femoral canal": 3, "femoral triangle": 3, "adductor canal": 3, "hunter": 3, "saphenous": 3, "profunda femoris": 3, "cruciate anastomosis": 3, "trochanteric": 3, "iliopsoas": 3, "iliofemoral": 3, "meralgia paresthetica": 3}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Thigh, Knee, Leg Compartments & Foot Arches", "allow_rx": false, "topic_aliases": ["knee", "leg", "foot", "popliteal fossa", "arches of foot"], "keywords": {"popliteal fossa": 3, "anterior cruciate": 3, "posterior cruciate": 3, "meniscus": 3, "locking of knee": 3, "popliteus": 3, "common peroneal": 4, "foot drop": 3, "tarsal tunnel": 3, "plantar arch": 3, "spring ligament": 3, "deltoid ligament": 3, "medial longitudinal arch": 3, "soleus": 3, "gastrocnemius": 3, "tibialis": 3, "fibularis": 3, "dorsalis pedis": 3, "great saphenous": 3}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Abdomen, Pelvis & Perineum",
+          "tagline": "Inguinal canal, peritoneum, portal system, retroperitoneum & pelvic floor",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["AN44.1", "AN47.1", "AN49.1"],
+          "submodules": [
+            {"sm_id": "SM-10", "unit_id": "U4", "title": "Anterior Abdominal Wall, Inguinal Canal & Peritoneum", "allow_rx": false, "topic_aliases": ["abdomen", "inguinal canal", "peritoneum", "abdominal wall"], "keywords": {"inguinal canal": 4, "hasselbach": 4, "rectus sheath": 4, "arcuate line": 3, "inferior epigastric": 3, "cremaster": 3, "lesser sac": 3, "epiploic foramen": 4, "winslow": 3, "transpyloric plane": 3, "mcburney": 3, "greater omentum": 3, "mesentery": 3, "falciform": 3, "morison": 3, "douglas": 3, "rectouterine": 3}},
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "GI Viscera, Portal System, Retroperitoneum & Kidneys", "allow_rx": false, "topic_aliases": ["gastrointestinal", "liver", "portal", "kidney", "retroperitoneum", "pancreas"], "keywords": {"celiac trunk": 4, "superior mesenteric": 4, "inferior mesenteric": 3, "portal vein": 4, "portocaval": 4, "calot": 4, "cystic artery": 3, "duodenum": 3, "ligament of treitz": 3, "meckel diverticulum": 3, "pancreas": 3, "spleen": 3, "renal artery": 3, "nutcracker": 3, "ureter": 3, "suprarenal": 3, "abdominal aorta": 3, "inferior vena cava": 3}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Pelvic Viscera, Pelvic Floor & Perineal Pouches", "allow_rx": false, "topic_aliases": ["pelvis", "perineum", "pelvic floor", "uterus", "prostate", "rectum"], "keywords": {"pelvic diaphragm": 3, "levator ani": 4, "perineal body": 3, "perineal membrane": 3, "ischiorectal fossa": 3, "alcock": 3, "pudendal canal": 3, "anal canal": 3, "dentate line": 4, "pectinate line": 4, "prostate": 3, "seminal vesicle": 3, "uterine artery": 4, "water under the bridge": 3, "broad ligament": 3, "cardinal ligament": 3, "ischioanal": 3, "urethra": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Head & Neck",
+          "tagline": "Neck triangles, deep fascia, cranial cavity, orbit, larynx & cranial nerves",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["AN28.1", "AN35.1", "AN38.1"],
+          "submodules": [
+            {"sm_id": "SM-13", "unit_id": "U5", "title": "Triangles of Neck, Thyroid & Deep Fascia", "allow_rx": false, "topic_aliases": ["head and neck", "neck", "triangles of neck", "thyroid", "salivary"], "keywords": {"posterior triangle": 4, "anterior triangle": 3, "carotid triangle": 3, "carotid sheath": 4, "deep cervical fascia": 4, "pretracheal": 3, "retropharyngeal": 3, "sternocleidomastoid": 3, "ansa cervicalis": 3, "thyroid": 3, "superior thyroid": 3, "parathyroid": 3, "parotid": 3, "submandibular": 3, "external carotid": 3, "scalene": 3}},
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Cranial Cavity, Orbit, Ear, Larynx & Pharynx", "allow_rx": false, "topic_aliases": ["skull", "larynx", "pharynx", "orbit", "nasal cavity", "ear anatomy"], "keywords": {"foramen ovale": 3, "foramen spinosum": 3, "foramen rotundum": 3, "cavernous sinus": 4, "dural venous sinus": 3, "pterion": 3, "middle meningeal": 3, "larynx": 4, "posterior cricoarytenoid": 4, "cricothyroid": 3, "vocal fold": 3, "pyriform fossa": 3, "waldeyer": 3, "pharyngeal constrictor": 3, "killian": 3, "nasal septum": 3, "little area": 3, "tympanic membrane": 3, "extraocular": 3}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Cranial Nerves & Autonomic Ganglia of Head/Neck", "allow_rx": false, "topic_aliases": ["cranial nerves", "autonomic ganglia", "facial nerve", "trigeminal"], "keywords": {"trigeminal": 4, "facial nerve": 4, "chorda tympani": 3, "glossopharyngeal": 3, "hypoglossal": 3, "oculomotor": 3, "trochlear": 3, "abducent": 3, "ciliary ganglion": 4, "pterygopalatine": 4, "otic ganglion": 4, "submandibular ganglion": 4, "edinger westphal": 3, "frey syndrome": 3, "horner": 3, "tongue": 3, "genioglossus": 3}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Neuroanatomy & Genetics",
+          "tagline": "Spinal tracts, brainstem, basal ganglia, cortex, ventricles & cytogenetics",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["AN56.1", "AN60.1", "AN73.1"],
+          "submodules": [
+            {"sm_id": "SM-16", "unit_id": "U6", "title": "Spinal Cord Tracts & Brainstem Syndromes", "allow_rx": false, "topic_aliases": ["neuroanatomy", "spinal cord", "brainstem", "medulla", "pons", "midbrain"], "keywords": {"corticospinal": 4, "spinothalamic": 4, "dorsal column": 4, "medial lemniscus": 4, "brown sequard": 3, "wallenberg": 4, "lateral medullary": 4, "medial medullary": 4, "weber syndrome": 3, "benedikt": 3, "millard gubler": 3, "cauda equina": 3, "conus medullaris": 3, "facial colliculus": 3, "olive": 3, "nucleus ambiguus": 3, "solitarius": 3}},
+            {"sm_id": "SM-17", "unit_id": "U6", "title": "Cerebellum, Basal Ganglia & Thalamus", "allow_rx": false, "topic_aliases": ["cerebellum", "basal ganglia", "thalamus", "diencephalon"], "keywords": {"cerebellum": 4, "dentate nucleus": 3, "fastigial": 3, "flocculonodular": 3, "climbing fiber": 3, "mossy fiber": 3, "basal ganglia": 4, "caudate": 3, "putamen": 3, "globus pallidus": 3, "substantia nigra": 3, "subthalamic": 3, "thalamus": 4, "ventral posterolateral": 3, "medial geniculate": 3, "lateral geniculate": 3, "internal capsule": 4}},
+            {"sm_id": "SM-18", "unit_id": "U6", "title": "Cerebral Cortex, Limbic System, Ventricles & Blood Supply", "allow_rx": false, "topic_aliases": ["cerebrum", "ventricles", "circle of willis", "limbic system", "meninges"], "keywords": {"broca": 3, "wernicke": 3, "brodmann": 3, "corpus callosum": 3, "hippocampus": 3, "amygdala": 3, "papez": 3, "fornix": 3, "lateral ventricle": 3, "foramen of monro": 3, "aqueduct": 3, "fourth ventricle": 3, "circle of willis": 4, "middle cerebral artery": 4, "anterior cerebral": 3, "posterior cerebral": 3, "charcot bouchard": 3, "choroid plexus": 3}},
+            {"sm_id": "SM-19", "unit_id": "U6", "title": "Cytogenetics & Chromosomal Structural Anomalies", "allow_rx": false, "topic_aliases": ["genetics", "cytogenetics", "chromosomes", "barr body"], "keywords": {"karyotype": 4, "robertsonian": 4, "translocation": 3, "trisomy": 3, "monosomy": 3, "nondisjunction": 3, "barr body": 4, "lyonization": 3, "turner": 3, "klinefelter": 3, "down syndrome": 3, "edwards": 3, "patau": 3, "cri du chat": 3, "isochromosome": 3, "ring chromosome": 3, "fish": 2}},
+            {"sm_id": "SM-20", "unit_id": "U6", "title": "Surface Landmarks & Radiological Anatomy", "allow_rx": false, "topic_aliases": ["surface anatomy", "radiological anatomy", "cross sectional anatomy"], "keywords": {"vertebral level": 4, "sternal angle": 4, "louis": 3, "supracristal": 3, "lumbar puncture": 3, "tuffier": 3, "hilum": 2, "aortic knuckle": 3, "mri anatomy": 3, "angiography": 3, "ct anatomy": 3, "surface marking": 4, "traube": 3, "triangle of auscultation": 3, "haselbach": 2}}
+          ]
+        }
+      ]
+    },
+    "PHYS": {
+      "subject_name": "Physiology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "General & Nerve-Muscle Physiology",
+          "tagline": "Membrane transport, body fluids, action potentials, NMJ & autonomic physiology",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["PY1.1", "PY2.1", "PY3.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Cell Membrane Transport, Osmosis & Body Fluids", "allow_rx": false, "topic_aliases": ["general physiology", "cell physiology", "body fluids", "membrane transport"], "keywords": {"osmolarity": 4, "tonicity": 3, "gibbs donnan": 4, "nernst": 4, "goldman": 4, "sodium potassium pump": 4, "aquaporin": 3, "active transport": 3, "facilitated diffusion": 3, "total body water": 4, "intracellular fluid": 3, "extracellular fluid": 3, "darrow yannet": 4, "resting membrane potential": 3, "endocytosis": 2}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Action Potential, NMJ & Skeletal/Smooth Muscle", "allow_rx": false, "topic_aliases": ["nerve muscle physiology", "nerve and muscle", "neuromuscular junction", "muscle"], "keywords": {"action potential": 4, "depolarization": 3, "repolarization": 3, "refractory period": 3, "saltatory": 3, "erlinger gasser": 3, "neuromuscular junction": 4, "end plate potential": 4, "ryanodine": 3, "dihydropyridine": 3, "sarcoplasmic reticulum": 3, "troponin": 3, "actin": 3, "myosin": 3, "cross bridge": 3, "calmodulin": 3, "smooth muscle": 3, "latch bridge": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Autonomic Nervous System Physiology", "allow_rx": false, "topic_aliases": ["autonomic nervous system", "ans physiology"], "keywords": {"sympathetic": 4, "parasympathetic": 4, "baroreceptor": 3, "carotid sinus": 3, "acetylcholine": 3, "norepinephrine": 3, "muscarinic": 3, "nicotinic": 3, "alpha receptor": 3, "beta receptor": 3, "cushing reflex": 3, "valsalva": 3, "orthostatic": 3, "pupillary": 2}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Hematology & Immunology",
+          "tagline": "Erythropoiesis, iron kinetics, coagulation cascade, blood groups & immunity",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["PY2.1", "PY2.6", "PY2.10"],
+          "submodules": [
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Erythropoiesis, Hemoglobin & Iron Kinetics", "allow_rx": false, "topic_aliases": ["hematology", "blood", "rbc", "erythropoiesis", "hemoglobin"], "keywords": {"erythropoiesis": 4, "erythropoietin": 4, "reticulocyte": 3, "hepcidin": 4, "ferritin": 3, "transferrin": 3, "ferroportin": 3, "hemoglobin": 3, "bohr effect": 3, "fetal hemoglobin": 3, "osmotic fragility": 3, "esr": 3, "rouleaux": 3}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Hemostasis, Coagulation Cascade & Blood Groups", "allow_rx": false, "topic_aliases": ["coagulation", "hemostasis", "blood groups", "platelets"], "keywords": {"coagulation": 4, "intrinsic pathway": 3, "extrinsic pathway": 3, "factor viii": 3, "von willebrand": 3, "platelet": 3, "thromboxane": 3, "prostacyclin": 3, "fibrinolysis": 3, "plasmin": 3, "abo": 4, "bombay blood": 4, "rh incompatibility": 3, "landsteiner": 3, "antithrombin": 3}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Innate/Adaptive Immunity & Complement", "allow_rx": false, "topic_aliases": ["immunology", "immunity", "wbc"], "keywords": {"neutrophil": 3, "macrophage": 3, "natural killer": 3, "t cell": 3, "b cell": 3, "mhc": 3, "complement": 3, "interleukin": 3, "cytokine": 3, "immunoglobulin": 3, "chemotaxis": 3, "opsonization": 3}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Cardiovascular & Respiratory Physiology",
+          "tagline": "Cardiac cycle, pressure-volume loops, hemodynamics, spirometry & O2-Hb curve",
+          "accent_color": "#117A65",
+          "cbme_refs": ["PY5.1", "PY6.1"],
+          "submodules": [
+            {"sm_id": "SM-07", "unit_id": "U3", "title": "Cardiac Action Potential, ECG & Cardiac Cycle", "allow_rx": false, "topic_aliases": ["cardiovascular physiology", "cvs", "cardiac cycle", "ecg"], "keywords": {"cardiac cycle": 4, "wigger": 4, "isovolumetric": 4, "jvp": 4, "y descent": 3, "c wave": 3, "pacemaker potential": 4, "funny current": 4, "frank starling": 4, "pressure volume loop": 4, "ejection fraction": 3, "preload": 3, "afterload": 3, "einthoven": 3, "pr interval": 3}},
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Hemodynamics, Microcirculation & Shock Compensation", "allow_rx": false, "topic_aliases": ["hemodynamics", "microcirculation", "blood pressure", "shock physiology"], "keywords": {"poiseuille": 4, "laplace": 4, "reynolds number": 3, "starling forces": 4, "capillary": 3, "oncotic pressure": 3, "windkessel": 4, "pulse pressure": 3, "korotkoff": 3, "cardiac output": 4, "fick principle": 4, "venous return": 4, "guyton": 3, "autoregulation": 3, "coronary blood flow": 3}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Pulmonary Mechanics, Spirometry & Dead Space", "allow_rx": false, "topic_aliases": ["respiratory physiology", "respiratory system", "spirometry", "lung volumes"], "keywords": {"surfactant": 4, "compliance": 4, "hysteresis": 3, "functional residual capacity": 4, "residual volume": 4, "helium dilution": 3, "body plethysmography": 3, "dead space": 4, "bohr equation": 4, "fowler": 3, "fev1": 3, "flow volume loop": 4, "west zone": 4, "v/q ratio": 4}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "Gas Exchange, O2-Hb Curve & Control of Breathing", "allow_rx": false, "topic_aliases": ["gas exchange", "oxygen transport", "control of respiration", "hypoxia"], "keywords": {"oxygen hemoglobin": 4, "p50": 4, "haldane": 4, "bohr": 3, "chloride shift": 4, "hamburger": 3, "chemoreceptor": 4, "pre botzinger": 3, "hering breuer": 4, "hypoxia": 3, "high altitude": 3, "acclimatization": 3, "decompression": 3, "dlco": 3}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Renal & Gastrointestinal Physiology",
+          "tagline": "GFR, renal clearance, countercurrent multiplier, acid-base & GI secretions",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["PY4.1", "PY7.1"],
+          "submodules": [
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "GFR, Renal Clearance & Countercurrent Multiplier", "allow_rx": false, "topic_aliases": ["renal physiology", "kidney", "gfr", "clearance", "excretory"], "keywords": {"gfr": 4, "inulin": 4, "pah": 4, "filtration fraction": 4, "renal blood flow": 3, "tubuloglomerular feedback": 4, "macula densa": 4, "countercurrent": 4, "vasa recta": 3, "glucose titration": 3, "splay": 3, "transport maximum": 3, "adh": 3, "aquaporin 2": 3, "free water clearance": 4}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Acid-Base Balance & Tubular Electrolyte Handling", "allow_rx": false, "topic_aliases": ["acid base", "electrolyte", "tubular"], "keywords": {"proximal convoluted tubule": 4, "loop of henle": 4, "nkcc2": 4, "ncc": 3, "enac": 4, "aldosterone": 3, "davenport": 4, "henderson hasselbalch": 4, "anion gap": 3, "bicarbonate": 3, "ammoniagenesis": 3, "potassium secretion": 3}},
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "GI Motility, Gastric/Pancreatic Secretions & Bile", "allow_rx": false, "topic_aliases": ["gastrointestinal physiology", "git", "gi physiology", "digestion"], "keywords": {"migrating motor complex": 4, "motilin": 4, "slow wave": 4, "cajal": 4, "parietal cell": 4, "gastrin": 4, "secretin": 4, "cholecystokinin": 4, "gip": 3, "somatostatin": 3, "intrinsic factor": 3, "enterohepatic": 3, "bile salts": 3, "micelle": 3, "defecation": 3, "haustration": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Endocrine & Reproductive Physiology",
+          "tagline": "Hypothalamic-pituitary axes, thyroid, adrenal, calcium, insulin & reproduction",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["PY8.1", "PY9.1"],
+          "submodules": [
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Hypothalamic-Pituitary, Thyroid & Adrenal Axes", "allow_rx": false, "topic_aliases": ["endocrine physiology", "endocrine", "thyroid", "adrenal", "pituitary"], "keywords": {"growth hormone": 4, "igf 1": 3, "prolactin": 3, "oxytocin": 3, "ferguson reflex": 3, "thyroid": 3, "wolff chaikoff": 4, "pendrin": 3, "nis": 3, "cortisol": 4, "zona glomerulosa": 3, "renin angiotensin": 3, "acth": 3, "second messenger": 3, "jak stat": 3}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Calcium Homeostasis, Insulin & Metabolic Regulation", "allow_rx": false, "topic_aliases": ["calcium", "pancreas", "insulin", "metabolism"], "keywords": {"parathyroid hormone": 4, "calcitonin": 3, "calcitriol": 3, "insulin": 4, "glut4": 4, "sglt": 3, "glucagon": 3, "c peptide": 3, "leptin": 3, "ghrelin": 3, "thermogenesis": 3, "sweating": 2, "hypothalamus": 3}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Male/Female Reproductive Cycles & Pregnancy", "allow_rx": false, "topic_aliases": ["reproductive physiology", "reproduction", "menstrual cycle"], "keywords": {"lh surge": 4, "fsh": 3, "inhibin": 3, "activin": 3, "estrogen": 3, "progesterone": 3, "corpus luteum": 3, "spinnbarkeit": 3, "blood testis barrier": 3, "capacitation": 3, "acrosome": 3, "hcg": 3, "human placental lactogen": 3, "fetal circulation": 3}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Central Nervous System & Special Senses",
+          "tagline": "Sensory receptors, pain gate, basal ganglia/cerebellum, sleep EEG, vision & hearing",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["PY10.1", "PY10.13", "PY10.17"],
+          "submodules": [
+            {"sm_id": "SM-17", "unit_id": "U6", "title": "Somatosensory Pathways, Pain Gate & Motor Control", "allow_rx": false, "topic_aliases": ["central nervous system", "cns", "sensory", "motor", "reflexes"], "keywords": {"pacinian": 4, "meissner": 3, "merkel": 3, "ruffini": 3, "muscle spindle": 4, "golgi tendon": 4, "gamma motor": 3, "renshaw": 3, "babinski": 3, "decerebrate": 4, "decorticate": 4, "gate control": 4, "periaqueductal": 3, "weber fechner": 3, "stretch reflex": 3}},
+            {"sm_id": "SM-18", "unit_id": "U6", "title": "Sleep, EEG, Memory, Vision, Hearing & Vestibular", "allow_rx": false, "topic_aliases": ["special senses", "eeg", "sleep", "vision", "hearing", "vestibular"], "keywords": {"rem sleep": 4, "pgo spike": 3, "alpha wave": 3, "sleep spindle": 3, "k complex": 3, "suprachiasmatic": 4, "hippocampus": 3, "long term potentiation": 3, "rhodopsin": 4, "transducin": 3, "dark current": 4, "organ of corti": 4, "endocochlear": 4, "semicircular canal": 3, "utricle": 3, "taste": 2, "olfaction": 2}}
+          ]
+        }
+      ]
+    },
+    "BIOC": {
+      "subject_name": "Biochemistry",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Enzymes, Bioenergetics & Carbohydrates",
+          "tagline": "Enzyme kinetics, ETC complexes, glycolysis, gluconeogenesis & storage disorders",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["BI2.1", "BI3.1", "BI6.6"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Enzyme Kinetics, Inhibition & Clinical Enzymology", "allow_rx": false, "topic_aliases": ["enzymes", "enzymology", "enzyme kinetics"], "keywords": {"michaelis menten": 4, "lineweaver burk": 4, "km": 3, "vmax": 3, "competitive inhibition": 4, "noncompetitive": 4, "uncompetitive": 4, "allosteric": 3, "isoenzyme": 3, "creatine kinase": 3, "alkaline phosphatase": 3, "coenzyme": 2, "ribozyme": 3, "suicide inhibition": 4}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Electron Transport Chain, Oxidative Phosphorylation & ROS", "allow_rx": false, "topic_aliases": ["bioenergetics", "electron transport chain", "etc", "oxidative phosphorylation"], "keywords": {"electron transport": 4, "cytochrome": 4, "complex i": 3, "complex iv": 3, "rotenone": 4, "cyanide": 3, "oligomycin": 4, "uncoupler": 4, "thermogenin": 3, "atp synthase": 3, "malate aspartate": 3, "glycerol 3 phosphate": 3, "superoxide dismutase": 3, "glutathione peroxidase": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Glycolysis, TCA, Gluconeogenesis & Glycogen Storage", "allow_rx": true, "topic_aliases": ["carbohydrates", "carbohydrate metabolism", "glycolysis", "glycogen"], "keywords": {"glycolysis": 4, "hexokinase": 3, "glucokinase": 3, "phosphofructokinase": 4, "pyruvate dehydrogenase": 4, "pyruvate kinase": 3, "rapoport luebering": 3, "tca cycle": 3, "citrate synthase": 3, "gluconeogenesis": 4, "cori cycle": 3, "von gierke": 4, "pompe": 4, "cori disease": 3, "mcardle": 4, "hers": 3, "glycogen": 3}},
+            {"sm_id": "SM-04", "unit_id": "U1", "title": "HMP Shunt, Galactose/Fructose & Mucopolysaccharidoses", "allow_rx": false, "topic_aliases": ["hmp shunt", "mucopolysaccharidoses", "galactosemia", "fructose"], "keywords": {"hmp shunt": 4, "pentose phosphate": 4, "g6pd": 4, "transketolase": 4, "galactosemia": 4, "aldolase b": 4, "hereditary fructose": 4, "fructokinase": 3, "sorbitol": 3, "hurler": 4, "hunter": 4, "sanfilippo": 3, "glycosaminoglycan": 3, "heparan sulfate": 3}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Lipids & Amino Acids",
+          "tagline": "Beta-oxidation, sphingolipidoses, lipoproteins, urea cycle, PKU & porphyrins",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["BI4.1", "BI5.1", "BI6.11"],
+          "submodules": [
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Fatty Acid Oxidation, Ketogenesis & Sphingolipidoses", "allow_rx": false, "topic_aliases": ["lipids", "lipid metabolism", "fatty acid", "sphingolipidoses", "lysosomal storage"], "keywords": {"carnitine": 4, "beta oxidation": 4, "zellweger": 4, "refsum": 4, "jamaican vomiting": 3, "ketogenesis": 4, "hmg coa": 3, "gaucher": 4, "niemann pick": 4, "tay sachs": 4, "fabry": 4, "krabbe": 4, "metachromatic": 4, "prostaglandin": 2}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Cholesterol, Lipoproteins & Dyslipidemias", "allow_rx": true, "topic_aliases": ["lipoproteins", "cholesterol", "dyslipidemia"], "keywords": {"chylomicron": 4, "vldl": 4, "ldl": 4, "hdl": 4, "apolipoprotein": 4, "lcat": 4, "lipoprotein lipase": 4, "abetalipoproteinemia": 4, "tangier": 4, "familial hypercholesterolemia": 4, "fredrickson": 3, "statin": 3, "ezetimibe": 3, "pcsk9": 3}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Urea Cycle, Phenylalanine/Tyrosine & Maple Syrup Urine", "allow_rx": false, "topic_aliases": ["amino acids", "proteins", "urea cycle", "inborn errors"], "keywords": {"urea cycle": 4, "ornithine transcarbamylase": 4, "carbamoyl phosphate": 3, "orotic acid": 3, "phenylketonuria": 4, "tetrahydrobiopterin": 4, "alkaptonuria": 4, "tyrosinemia": 4, "albinism": 3, "maple syrup urine": 4, "branched chain": 3, "hartnup": 4, "biotinidase": 3}},
+            {"sm_id": "SM-08", "unit_id": "U2", "title": "Sulfur Amino Acids, Homocystinuria & Porphyrins/Heme", "allow_rx": false, "topic_aliases": ["heme", "porphyria", "homocystinuria", "bilirubin"], "keywords": {"homocystinuria": 4, "cystathionine": 4, "methionine": 3, "porphyria": 4, "ala synthase": 4, "porphobilinogen": 4, "acute intermittent": 4, "porphyria cutanea tarda": 4, "ferrochelatase": 3, "lead poisoning": 3, "bilirubin": 3, "crigler najjar": 3, "dubin johnson": 3}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Vitamins, Minerals & Nutrition",
+          "tagline": "Fat-soluble vitamins, water-soluble coenzymes, trace elements & nutrition",
+          "accent_color": "#117A65",
+          "cbme_refs": ["BI6.5", "BI8.1"],
+          "submodules": [
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Fat-Soluble Vitamins (A, D, E, K)", "allow_rx": true, "topic_aliases": ["vitamins", "fat soluble vitamins"], "keywords": {"vitamin a": 4, "retinol": 4, "rhodopsin": 3, "bitot": 3, "vitamin d": 4, "cholecalciferol": 3, "calcitriol": 3, "vitamin e": 4, "tocopherol": 4, "vitamin k": 4, "gamma carboxylation": 4, "warfarin": 3, "osteocalcin": 3}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "Water-Soluble Vitamins & Coenzyme Deficiencies", "allow_rx": true, "topic_aliases": ["water soluble vitamins", "b complex", "vitamin c"], "keywords": {"thiamine": 4, "beriberi": 4, "wernicke": 3, "riboflavin": 4, "niacin": 4, "pellagra": 4, "pyridoxine": 4, "biotin": 4, "folate": 4, "figlu": 4, "vitamin b12": 4, "methylmalonic": 4, "homocysteine": 3, "vitamin c": 4, "scurvy": 4, "pantothenic": 3}},
+            {"sm_id": "SM-11", "unit_id": "U3", "title": "Trace Elements, Iron/Copper & BMR/Nutrition", "allow_rx": false, "topic_aliases": ["minerals", "nutrition", "trace elements"], "keywords": {"zinc": 4, "acrodermatitis enteropathica": 4, "copper": 4, "menkes": 4, "wilson": 3, "ceruloplasmin": 3, "selenium": 4, "keshan": 3, "molybdenum": 3, "chromium": 3, "fluoride": 3, "kwashiorkor": 3, "marasmus": 3, "bmr": 3, "specific dynamic action": 3, "respiratory quotient": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Molecular Biology & Genetics",
+          "tagline": "Purines/pyrimidines, DNA repair, transcription, translation & recombinant DNA",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["BI6.2", "BI7.1", "BI7.4"],
+          "submodules": [
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Purine/Pyrimidine Metabolism & Gout/SCID", "allow_rx": true, "topic_aliases": ["nucleotide metabolism", "purine", "pyrimidine", "gout"], "keywords": {"purine": 4, "pyrimidine": 4, "hgprt": 4, "lesch nyhan": 4, "adenosine deaminase": 4, "scid": 3, "xanthine oxidase": 4, "allopurinol": 4, "febuxostat": 3, "rasburicase": 3, "uric acid": 3, "orotic aciduria": 4, "prpp": 4, "ribonucleotide reductase": 3}},
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "DNA Replication, Damage & Repair Syndromes", "allow_rx": false, "topic_aliases": ["molecular biology", "dna replication", "dna repair"], "keywords": {"dna polymerase": 4, "helicase": 3, "topoisomerase": 4, "telomerase": 4, "okazaki": 3, "mismatch repair": 4, "lynch": 3, "nucleotide excision": 4, "xeroderma pigmentosum": 4, "base excision": 3, "nonhomologous end joining": 3, "ataxia telangiectasia": 3, "bloom": 3}},
+            {"sm_id": "SM-14", "unit_id": "U4", "title": "Transcription, Translation & Post-Translational Modification", "allow_rx": false, "topic_aliases": ["transcription", "translation", "protein synthesis", "lac operon"], "keywords": {"rna polymerase": 4, "tata box": 3, "splicing": 4, "spliceosome": 3, "snrna": 3, "trna": 4, "wobble": 3, "ribosome": 3, "shine dalgarno": 4, "kozak": 3, "lac operon": 4, "ubiquitin": 3, "chaperone": 3, "signal peptide": 3}},
+            {"sm_id": "SM-15", "unit_id": "U4", "title": "Recombinant DNA, PCR, CRISPR & Epigenetics", "allow_rx": false, "topic_aliases": ["genetics", "recombinant dna", "biotechnology", "pcr"], "keywords": {"pcr": 4, "rt pcr": 3, "southern blot": 4, "northern blot": 4, "western blot": 4, "elisa": 2, "crispr": 4, "restriction endonuclease": 4, "rflp": 3, "microarray": 3, "histone acetylation": 4, "dna methylation": 4, "imprinting": 3, "sirna": 3, "mirna": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Organ Function Tests & Xenobiotics",
+          "tagline": "LFT/RFT/tumor markers, acid-base, collagen disorders & fasting-fed shifts",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["BI6.13", "BI7.6", "BI10.1"],
+          "submodules": [
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "LFT, RFT, Tumor Markers & Serum Electrophoresis", "allow_rx": false, "topic_aliases": ["organ function tests", "clinical biochemistry", "lft", "tumor markers"], "keywords": {"electrophoresis": 4, "m spike": 3, "alpha fetoprotein": 3, "cea": 3, "ca 125": 3, "psa": 3, "creatinine clearance": 3, "alkaline phosphatase": 3, "ggt": 3, "van den bergh": 4, "albumin": 2}},
+            {"sm_id": "SM-17", "unit_id": "U5", "title": "Acid-Base Biochemistry & Collagen/Elastin Disorders", "allow_rx": false, "topic_aliases": ["acid base", "collagen", "extracellular matrix"], "keywords": {"collagen": 4, "lysyl oxidase": 4, "prolyl hydroxylase": 3, "ehlers danlos": 4, "osteogenesis imperfecta": 4, "marfan": 3, "fibrillin": 4, "elastin": 3, "alport": 3, "anion gap": 3, "winters formula": 3, "metabolic acidosis": 3}},
+            {"sm_id": "SM-18", "unit_id": "U5", "title": "Xenobiotic Detoxification & Fasting-Fed Metabolic Shifts", "allow_rx": false, "topic_aliases": ["xenobiotics", "starvation", "fasting"], "keywords": {"cytochrome p450": 4, "glucuronidation": 4, "phase ii": 3, "glutathione": 3, "starvation": 4, "well fed": 3, "ketone bodies": 3, "alcohol metabolism": 4, "acetaldehyde": 3, "free radicals": 3}}
+          ]
+        }
+      ]
+    },
+    "PATH": {
+      "subject_name": "Pathology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "General Pathology: Cell Injury, Inflammation & Healing",
+          "tagline": "Cell adaptation, necrosis vs apoptosis, inflammatory mediators & amyloidosis",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["PA2.1", "PA4.1", "PA5.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Cell Adaptation, Reversible/Irreversible Injury & Necrosis/Apoptosis", "allow_rx": false, "topic_aliases": ["cell injury", "general pathology", "necrosis", "apoptosis"], "keywords": {"hypertrophy": 3, "hyperplasia": 3, "metaplasia": 3, "coagulative necrosis": 4, "liquefactive": 4, "caseous": 4, "fat necrosis": 4, "fibrinoid": 4, "apoptosis": 4, "caspase": 4, "bcl 2": 4, "cytochrome c": 3, "autophagy": 3, "necroptosis": 3, "pyroptosis": 3, "ferroptosis": 3, "lipofuscin": 3, "free radical": 3}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Acute & Chronic Inflammation, Mediators & Granulomas", "allow_rx": false, "topic_aliases": ["inflammation", "acute inflammation", "chronic inflammation", "granuloma"], "keywords": {"selectin": 4, "integrin": 4, "diapedesis": 3, "neutrophil extracellular": 3, "respiratory burst": 4, "nadph oxidase": 4, "chronic granulomatous": 3, "arachidonic": 3, "leukotriene": 3, "bradykinin": 3, "epithelioid": 4, "langhans": 3, "granuloma": 4, "interleukin 1": 3, "tnf": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Tissue Repair, Wound Healing & Amyloidosis", "allow_rx": false, "topic_aliases": ["healing", "wound healing", "repair", "amyloidosis"], "keywords": {"wound healing": 4, "granulation tissue": 4, "myofibroblast": 4, "tgf beta": 3, "keloid": 4, "hypertrophic scar": 3, "amyloidosis": 4, "congo red": 4, "apple green": 4, "sago spleen": 3, "lardaceous": 3, "transthyretin": 3}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Hemodynamics, Genetics & Immunology",
+          "tagline": "Thrombosis, embolism, shock, hypersensitivity, transplant rejection & genetics",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["PA6.1", "PA9.1", "PA11.1"],
+          "submodules": [
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Edema, Thrombosis, Embolism, Infarction & Shock", "allow_rx": false, "topic_aliases": ["hemodynamics", "thrombosis", "embolism", "shock"], "keywords": {"virchow": 4, "lines of zahn": 4, "fat embolism": 4, "amniotic fluid": 4, "air embolism": 3, "red infarct": 4, "white infarct": 4, "nutmeg liver": 4, "heart failure cells": 3, "shock": 3, "dic": 3}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Immunopathology, Hypersensitivity & Autoimmunity", "allow_rx": false, "topic_aliases": ["immunopathology", "hypersensitivity", "autoimmunity", "immunity"], "keywords": {"type i hypersensitivity": 4, "type ii": 3, "type iii": 3, "type iv": 3, "arthus": 3, "serum sickness": 3, "sle": 4, "antinuclear": 3, "anti ds dna": 3, "sjogren": 3, "scleroderma": 3, "aire": 3, "foxp3": 3}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Immunodeficiencies & Transplant Rejection", "allow_rx": true, "topic_aliases": ["immunodeficiency", "transplant rejection"], "keywords": {"hyperacute rejection": 4, "acute rejection": 4, "chronic rejection": 4, "graft versus host": 4, "digeorge": 4, "bruton": 4, "wiskott aldrich": 4, "chediak higashi": 4, "job syndrome": 3, "tacrolimus": 3, "basiliximab": 3, "cyclosporine": 3}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Mendelian, Mitochondrial & Cytogenetic Disorders", "allow_rx": false, "topic_aliases": ["genetics", "genetic disorders", "mendelian"], "keywords": {"autosomal dominant": 4, "autosomal recessive": 4, "x linked": 4, "trinucleotide repeat": 4, "anticipation": 4, "fragile x": 4, "prader willi": 4, "angelman": 4, "mitochondrial inheritance": 4, "leber": 3, "marfan": 3, "neurofibromatosis": 3}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Neoplasia",
+          "tagline": "Oncogenes, tumor suppressors, hallmarks of cancer, paraneoplastic & lab diagnosis",
+          "accent_color": "#117A65",
+          "cbme_refs": ["PA10.1", "PA10.2"],
+          "submodules": [
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Oncogenes, Tumor Suppressors & Hallmarks of Cancer", "allow_rx": false, "topic_aliases": ["neoplasia", "oncogenes", "tumor suppressor"], "keywords": {"p53": 4, "retinoblastoma": 4, "knudson": 4, "brca": 4, "apc": 4, "ras": 4, "myc": 4, "warburg effect": 4, "metastasis": 3, "e cadherin": 4, "angiogenesis": 3, "vegf": 3, "dysplasia": 3, "carcinoma in situ": 3}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Carcinogenesis, Paraneoplastic Syndromes & Lab Diagnosis", "allow_rx": false, "topic_aliases": ["carcinogenesis", "paraneoplastic", "immunohistochemistry"], "keywords": {"paraneoplastic": 4, "immunohistochemistry": 4, "cytokeratin": 3, "vimentin": 3, "desmin": 3, "s100": 3, "hmb 45": 3, "cd99": 3, "ki 67": 3, "aflatoxin": 4, "asbestos": 3, "vinyl chloride": 4, "ebv": 3, "hpv": 3, "e6 e7": 3, "flow cytometry": 3}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Hematopathology",
+          "tagline": "Anemias, leukemias, MPNs, lymphomas, myeloma & bleeding disorders",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["PA13.1", "PA16.1", "PA19.1"],
+          "submodules": [
+            {"sm_id": "SM-10", "unit_id": "U4", "title": "RBC Disorders: Microcytic, Megaloblastic & Hemolytic Anemias", "allow_rx": true, "topic_aliases": ["rbc", "anemia", "hematology", "red blood cells", "hemolytic anemia"], "keywords": {"iron deficiency": 4, "sideroblastic": 4, "ringed sideroblast": 4, "thalassemia": 4, "sickle cell": 4, "hereditary spherocytosis": 4, "g6pd": 4, "heinz body": 4, "bite cell": 3, "paroxysmal nocturnal hemoglobinuria": 4, "cd55": 3, "megaloblastic": 4, "hypersegmented": 3, "schistocyte": 3, "coombs": 3}},
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "WBC Disorders, Leukemias & Myeloproliferative Neoplasms", "allow_rx": true, "topic_aliases": ["wbc", "leukemia", "myeloproliferative", "aml", "cml", "all", "cll"], "keywords": {"auer rod": 4, "myeloperoxidase": 4, "t(15;17)": 4, "pml rara": 4, "atra": 3, "philadelphia chromosome": 4, "bcr abl": 4, "imatinib": 3, "polycythemia vera": 4, "jak2": 4, "myelofibrosis": 3, "smudge cell": 4, "hairy cell": 4, "trap": 3, "braf": 3, "sepsis leukemoid": 3}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Lymphomas, Multiple Myeloma & Bleeding/Platelet Disorders", "allow_rx": true, "topic_aliases": ["lymphoma", "multiple myeloma", "platelets", "bleeding disorders", "blood banking"], "keywords": {"reed sternberg": 4, "hodgkin": 4, "burkitt": 4, "starry sky": 4, "t(8;14)": 4, "follicular lymphoma": 4, "bcl 2": 3, "mantle cell": 4, "cyclin d1": 3, "multiple myeloma": 4, "bence jones": 4, "rouleaux": 3, "waldenstrom": 3, "itp": 3, "ttp": 4, "hemophilia": 4, "bernard soulier": 4, "glanzmann": 4, "transfusion": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Cardiovascular, Respiratory & Renal Pathology",
+          "tagline": "Vasculitis, atherosclerosis, IHD, lung pathology & glomerular/tubular diseases",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["PA26.1", "PA27.1", "PA28.1"],
+          "submodules": [
+            {"sm_id": "SM-13", "unit_id": "U5", "title": "Vasculitis, Atherosclerosis, IHD & Cardiomyopathies", "allow_rx": false, "topic_aliases": ["cvs", "cardiovascular pathology", "vasculitis"], "keywords": {"atherosclerosis": 4, "foam cell": 3, "myocardial infarction": 4, "contraction band": 4, "aschoff": 4, "anitschkow": 4, "libman sacks": 4, "takayasu": 4, "giant cell arteritis": 4, "polyarteritis nodosa": 4, "kawasaki": 3, "granulomatosis with polyangiitis": 4, "churg strauss": 4, "hypertrophic cardiomyopathy": 3, "tetralogy": 2}},
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Obstructive, Restrictive & Neoplastic Lung Pathology", "allow_rx": false, "topic_aliases": ["respiratory pathology", "lung", "pulmonary"], "keywords": {"emphysema": 4, "centriacinar": 4, "panacinar": 4, "reid index": 4, "curschmann": 4, "charcot leyden": 4, "bronchiectasis": 3, "silicosis": 4, "asbestosis": 4, "ferruginous": 3, "mesothelioma": 4, "small cell": 4, "squamous cell": 3, "adenocarcinoma": 3, "hyaline membrane": 3}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Glomerular Diseases (Nephritic/Nephrotic) & Tubulointerstitial", "allow_rx": false, "topic_aliases": ["renal pathology", "kidney", "glomerular", "nephrotic", "nephritic"], "keywords": {"minimal change": 4, "fsgs": 4, "membranous nephropathy": 4, "spike and dome": 4, "membranoproliferative": 4, "tram track": 4, "psgn": 4, "subepithelial humps": 4, "goodpasture": 4, "iga nephropathy": 4, "crescent": 4, "alport": 3, "polycystic kidney": 4, "renal cell carcinoma": 4, "wilms": 3}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "GI, Hepatobiliary, Endocrine, CNS & Bone Pathology",
+          "tagline": "GI polyps, IBD, cirrhosis, thyroid/adrenal tumors, CNS tumors & bone neoplasms",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["PA24.1", "PA25.1", "PA32.1", "PA33.1"],
+          "submodules": [
+            {"sm_id": "SM-16", "unit_id": "U6", "title": "GI Polyps, IBD & Hepatobiliary/Pancreatic Pathology", "allow_rx": false, "topic_aliases": ["git", "gi pathology", "liver", "hepatobiliary"], "keywords": {"barrett": 4, "signet ring": 4, "krukenberg": 4, "celiac": 3, "whipple": 4, "crohn": 4, "ulcerative colitis": 4, "familial adenomatous": 4, "peutz jeghers": 4, "hirschsprung": 3, "mallory denk": 4, "councilman": 4, "ground glass hepatocyte": 4, "primary biliary": 4, "primary sclerosing": 4, "hemochromatosis": 4}},
+            {"sm_id": "SM-17", "unit_id": "U6", "title": "Thyroid, Adrenal, Pituitary & Diabetes Pathology", "allow_rx": false, "topic_aliases": ["endocrine pathology", "thyroid", "adrenal", "diabetes"], "keywords": {"hashimoto": 4, "hurthle": 4, "papillary thyroid": 4, "orphan annie": 4, "psammoma": 4, "medullary thyroid": 4, "follicular": 3, "pheochromocytoma": 4, "zellballen": 4, "men 1": 3, "men 2": 3, "kimmelstiel wilson": 4, "amylin": 3}},
+            {"sm_id": "SM-18", "unit_id": "U6", "title": "Breast, Female & Male Genital Tract Pathology", "allow_rx": false, "topic_aliases": ["breast", "female genital", "male genital", "reproductive pathology"], "keywords": {"fibroadenoma": 4, "phyllodes": 4, "invasive ductal": 4, "comedocarcinoma": 4, "paget disease": 3, "lobular carcinoma": 4, "brenner": 4, "krukenberg": 3, "granulosa cell": 4, "call exner": 4, "seminoma": 4, "schiller duval": 4, "yolk sac": 4, "prostate": 3, "gleason": 3, "koilocyte": 4}},
+            {"sm_id": "SM-19", "unit_id": "U6", "title": "CNS Tumors, Neurodegeneration & Demyelination", "allow_rx": false, "topic_aliases": ["cns pathology", "neuropathology", "brain tumors"], "keywords": {"glioblastoma": 4, "pseudopalisading": 4, "meningioma": 4, "schwannoma": 4, "antoni": 4, "verocay": 4, "oligodendroglioma": 4, "fried egg": 4, "pilocytic astrocytoma": 4, "rosenthal": 4, "medulloblastoma": 4, "homer wright": 4, "lewy body": 4, "neurofibrillary tangle": 4, "pick body": 4}},
+            {"sm_id": "SM-20", "unit_id": "U6", "title": "Bone/Soft-Tissue Tumors & Dermatopathology", "allow_rx": false, "topic_aliases": ["bone pathology", "musculoskeletal", "skin pathology", "soft tissue"], "keywords": {"osteosarcoma": 4, "codman": 4, "ewing sarcoma": 4, "giant cell tumor": 4, "chondrosarcoma": 3, "osteoid osteoma": 3, "rhabdomyosarcoma": 4, "melanoma": 4, "basal cell": 4, "pemphigus": 3, "birbeck": 4, "langerhans cell": 4}}
+          ]
+        }
+      ]
+    },
+    "PHAR": {
+      "subject_name": "Pharmacology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "General & Autonomic Pharmacology",
+          "tagline": "Pharmacokinetics, receptor dynamics, cholinergic & adrenergic drugs",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["PH1.1", "PH1.13", "PH1.14"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Pharmacokinetics, Clearance & Dose-Response Curves", "allow_rx": true, "topic_aliases": ["general pharmacology", "pharmacokinetics", "absorption", "clearance"], "keywords": {"bioavailability": 4, "volume of distribution": 4, "first order": 4, "zero order": 4, "phenytoin": 3, "half life": 4, "steady state": 4, "loading dose": 4, "maintenance dose": 4, "first pass": 4, "prodrug": 3, "cytochrome": 3, "enzyme inducer": 4, "enzyme inhibitor": 4, "therapeutic index": 3}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Pharmacodynamics, Receptors & Clinical Trials", "allow_rx": true, "topic_aliases": ["pharmacodynamics", "clinical trials", "receptors", "drug development"], "keywords": {"agonist": 4, "partial agonist": 4, "inverse agonist": 4, "antagonist": 4, "potency": 4, "efficacy": 4, "spare receptor": 4, "g protein": 3, "phase i": 4, "phase ii": 4, "phase iii": 4, "phase iv": 4, "orphan drug": 4, "teratogenic": 3, "tachyphylaxis": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Cholinergic & Anticholinergic Agents", "allow_rx": true, "topic_aliases": ["autonomic nervous system", "cholinergic", "anticholinergic", "muscarinic"], "keywords": {"acetylcholine": 4, "pilocarpine": 4, "bethanechol": 4, "neostigmine": 4, "physostigmine": 4, "edrophonium": 4, "pyridostigmine": 4, "donepezil": 3, "pralidoxime": 4, "atropine": 4, "scopolamine": 4, "glycopyrrolate": 4, "ipratropium": 3, "tiotropium": 3, "tropicamide": 3, "oxybutynin": 3}},
+            {"sm_id": "SM-04", "unit_id": "U1", "title": "Adrenergic Agonists, Alpha/Beta Blockers & Glaucoma Drugs", "allow_rx": true, "topic_aliases": ["adrenergic", "beta blockers", "alpha blockers", "glaucoma"], "keywords": {"epinephrine": 4, "norepinephrine": 4, "dopamine": 4, "dobutamine": 4, "dale vasomotor": 4, "clonidine": 4, "prazosin": 4, "tamsulosin": 4, "phenoxybenzamine": 4, "phentolamine": 4, "propranolol": 4, "metoprolol": 4, "carvedilol": 4, "esmolol": 4, "timolol": 4, "latanoprost": 4, "acetazolamide": 3, "brimonidine": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Cardiovascular & Renal Pharmacology",
+          "tagline": "Diuretics, antihypertensives, RAAS blockade, heart failure, antiarrhythmics & anticoagulants",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["PH1.24", "PH1.25", "PH1.26", "PH1.31"],
+          "submodules": [
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Diuretics & Electrolyte Pharmacology", "allow_rx": true, "topic_aliases": ["diuretics", "renal pharmacology", "renal"], "keywords": {"furosemide": 4, "torsemide": 4, "ethacrynic acid": 4, "hydrochlorothiazide": 4, "chlorthalidone": 4, "indapamide": 4, "spironolactone": 4, "eplerenone": 4, "amiloride": 4, "triamterene": 4, "mannitol": 4, "acetazolamide": 4, "tolvaptan": 4, "conivaptan": 4, "loop diuretic": 4}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Antihypertensives, RAAS Inhibitors & Pulmonary HTN", "allow_rx": true, "topic_aliases": ["antihypertensives", "hypertension", "raas", "pulmonary hypertension"], "keywords": {"enalapril": 4, "ramipril": 4, "losartan": 4, "telmisartan": 4, "aliskiren": 4, "amlodipine": 4, "nifedipine": 4, "hydralazine": 4, "sodium nitroprusside": 4, "minoxidil": 4, "diazoxide": 4, "methyldopa": 4, "labetalol": 4, "bosentan": 4, "sildenafil": 4, "epoprostenol": 4, "riociguat": 4}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Antianginals, Heart Failure & Antiarrhythmics", "allow_rx": true, "topic_aliases": ["cardiovascular", "cvs", "heart failure", "antiarrhythmics", "antianginals"], "keywords": {"nitroglycerin": 4, "isosorbide": 4, "ranolazine": 4, "ivabradine": 4, "trimetazidine": 4, "digoxin": 4, "sacubitril": 4, "milrinone": 4, "amiodarone": 4, "lidocaine": 4, "flecainide": 4, "procainamide": 4, "sotalol": 4, "verapamil": 4, "diltiazem": 4, "adenosine": 4, "ibutilide": 4}},
+            {"sm_id": "SM-08", "unit_id": "U2", "title": "Anticoagulants, Antiplatelets, Fibrinolytics & Hypolipidemics", "allow_rx": true, "topic_aliases": ["hematology", "anticoagulants", "antiplatelets", "hypolipidemics", "blood"], "keywords": {"heparin": 4, "enoxaparin": 4, "fondaparinux": 4, "warfarin": 4, "dabigatran": 4, "rivaroxaban": 4, "apixaban": 4, "idarucizumab": 4, "clopidogrel": 4, "prasugrel": 4, "ticagrelor": 4, "abciximab": 4, "alteplase": 4, "streptokinase": 4, "tranexamic": 4, "atorvastatin": 4, "fenofibrate": 4, "evolocumab": 4, "ezetimibe": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "CNS & Autacoid Pharmacology",
+          "tagline": "Antiepileptics, antipsychotics, antidepressants, opioids, anesthetics, NSAIDs & DMARDs",
+          "accent_color": "#117A65",
+          "cbme_refs": ["PH1.15", "PH1.17", "PH1.19"],
+          "submodules": [
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Sedative-Hypnotics, Antiepileptics & Alcohol Pharmacology", "allow_rx": true, "topic_aliases": ["cns", "antiepileptics", "sedative hypnotics", "alcohol"], "keywords": {"diazepam": 4, "lorazepam": 4, "zolpidem": 4, "flumazenil": 4, "suvorexant": 4, "phenytoin": 4, "valproate": 4, "carbamazepine": 4, "lamotrigine": 4, "levetiracetam": 4, "ethosuximide": 4, "vigabatrin": 4, "topiramate": 4, "disulfiram": 4, "fomepizole": 4}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "Antipsychotics, Antidepressants & Mood Stabilizers", "allow_rx": true, "topic_aliases": ["psychopharmacology", "antipsychotics", "antidepressants", "lithium"], "keywords": {"haloperidol": 4, "chlorpromazine": 4, "clozapine": 4, "risperidone": 4, "olanzapine": 4, "aripiprazole": 4, "quetiapine": 4, "fluoxetine": 4, "sertraline": 4, "venlafaxine": 4, "amitriptyline": 4, "bupropion": 4, "mirtazapine": 4, "trazodone": 4, "lithium": 4, "esketamine": 4}},
+            {"sm_id": "SM-11", "unit_id": "U3", "title": "Opioids, General/Local Anesthetics & Parkinsonism Drugs", "allow_rx": true, "topic_aliases": ["opioids", "anesthetics", "parkinsonism", "analgesics"], "keywords": {"morphine": 4, "fentanyl": 4, "tramadol": 4, "methadone": 4, "buprenorphine": 4, "naloxone": 4, "naltrexone": 4, "propofol": 4, "ketamine": 4, "sevoflurane": 4, "succinylcholine": 4, "levodopa": 4, "carbidopa": 4, "pramipexole": 4, "selegiline": 4, "entacapone": 4, "amantadine": 4}},
+            {"sm_id": "SM-12", "unit_id": "U3", "title": "NSAIDs, Histamine, Serotonin & Gout/RA DMARDs", "allow_rx": true, "topic_aliases": ["autocoids", "autacoids", "nsaids", "gout", "dmards", "migraine"], "keywords": {"aspirin": 4, "celecoxib": 4, "indomethacin": 4, "paracetamol": 4, "n acetylcysteine": 4, "sumatriptan": 4, "erenumab": 4, "ondansetron": 3, "cetirizine": 3, "colchicine": 4, "allopurinol": 4, "probenecid": 4, "methotrexate": 4, "leflunomide": 4, "infliximab": 4, "tofacitinib": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Endocrine & Respiratory/GI Pharmacology",
+          "tagline": "Insulin/oral hypoglycemics, thyroid/steroids/bone drugs, asthma/COPD & GI pharmacology",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["PH1.32", "PH1.34", "PH1.36"],
+          "submodules": [
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "Diabetes Mellitus: Insulin & Oral Hypoglycemics", "allow_rx": true, "topic_aliases": ["diabetes", "insulin", "oral hypoglycemics"], "keywords": {"insulin": 4, "lispro": 4, "glargine": 4, "metformin": 4, "glimepiride": 4, "pioglitazone": 4, "sitagliptin": 4, "liraglutide": 4, "semaglutide": 4, "empagliflozin": 4, "dapagliflozin": 4, "canagliflozin": 4, "acarbose": 4, "pramlintide": 4}},
+            {"sm_id": "SM-14", "unit_id": "U4", "title": "Thyroid, Corticosteroids, Sex Hormones & Bone/Calcium Drugs", "allow_rx": true, "topic_aliases": ["endocrine pharmacology", "thyroid", "corticosteroids", "osteoporosis", "contraceptives"], "keywords": {"levothyroxine": 4, "propylthiouracil": 4, "methimazole": 4, "carbimazole": 4, "dexamethasone": 4, "hydrocortisone": 4, "fludrocortisone": 4, "tamoxifen": 4, "letrozole": 4, "clomiphene": 4, "mifepristone": 4, "finasteride": 4, "alendronate": 4, "teriparatide": 4, "denosumab": 4, "cinacalcet": 4}},
+            {"sm_id": "SM-15", "unit_id": "U4", "title": "Asthma/COPD & Peptic Ulcer/Antiemetic/IBD Pharmacology", "allow_rx": true, "topic_aliases": ["respiratory", "gastrointestinal", "asthma", "peptic ulcer", "antiemetics"], "keywords": {"salbutamol": 4, "formoterol": 4, "budesonide": 4, "montelukast": 4, "omalizumab": 4, "theophylline": 4, "roflumilast": 4, "omeprazole": 4, "pantoprazole": 4, "sucralfate": 4, "misoprostol": 4, "ondansetron": 4, "metoclopramide": 4, "aprepitant": 4, "loperamide": 4, "sulfasalazine": 4}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Antimicrobial Chemotherapy",
+          "tagline": "Beta-lactams, protein synthesis inhibitors, ATT/leprosy, antivirals & antifungals",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["PH1.42", "PH1.44", "PH1.46"],
+          "submodules": [
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Cell Wall Inhibitors (Beta-Lactams, Glycopeptides)", "allow_rx": true, "topic_aliases": ["antimicrobials", "beta lactams", "penicillins", "cephalosporins"], "keywords": {"penicillin": 4, "amoxicillin": 4, "piperacillin": 4, "ceftriaxone": 4, "cefepime": 4, "ceftaroline": 4, "meropenem": 4, "imipenem": 4, "cilastatin": 4, "aztreonam": 4, "vancomycin": 4, "teicoplanin": 4, "daptomycin": 4, "fosfomycin": 4, "red man": 3}},
+            {"sm_id": "SM-17", "unit_id": "U5", "title": "Protein Synthesis Inhibitors & Fluoroquinolones/Sulfonamides", "allow_rx": true, "topic_aliases": ["protein synthesis inhibitors", "aminoglycosides", "macrolides", "fluoroquinolones"], "keywords": {"gentamicin": 4, "amikacin": 4, "doxycycline": 4, "tigecycline": 4, "azithromycin": 4, "clarithromycin": 4, "clindamycin": 4, "linezolid": 4, "chloramphenicol": 4, "ciprofloxacin": 4, "levofloxacin": 4, "moxifloxacin": 4, "cotrimoxazole": 4, "sulfamethoxazole": 4, "metronidazole": 4}},
+            {"sm_id": "SM-18", "unit_id": "U5", "title": "Antitubercular (ATT) & Antileprosy Regimens", "allow_rx": true, "topic_aliases": ["antitubercular", "tuberculosis", "leprosy", "att"], "keywords": {"isoniazid": 4, "rifampicin": 4, "pyrazinamide": 4, "ethambutol": 4, "streptomycin": 4, "bedaquiline": 4, "delamanid": 4, "pretomanid": 4, "dapsone": 4, "clofazimine": 4, "thalidomide": 4, "optic neuritis": 3, "peripheral neuropathy": 2}},
+            {"sm_id": "SM-19", "unit_id": "U5", "title": "Antivirals (HIV/Hepatitis/Herpes), Antifungals & Antiparasitics", "allow_rx": true, "topic_aliases": ["antivirals", "antifungals", "antimalarials", "hiv drugs"], "keywords": {"acyclovir": 4, "ganciclovir": 4, "oseltamivir": 4, "tenofovir": 4, "dolutegravir": 4, "efavirenz": 4, "sofosbuvir": 4, "amphotericin b": 4, "voriconazole": 4, "fluconazole": 4, "caspofungin": 4, "terbinafine": 4, "chloroquine": 4, "artesunate": 4, "ivermectin": 4, "albendazole": 4}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Oncology, Immunomodulators & Toxicology",
+          "tagline": "Cytotoxic chemotherapy, targeted mAbs/TKIs, immunosuppressants & antidotes",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["PH1.49", "PH1.50", "PH1.52"],
+          "submodules": [
+            {"sm_id": "SM-20", "unit_id": "U6", "title": "Cytotoxic Chemotherapy & Targeted Monoclonal Antibodies/TKIs", "allow_rx": true, "topic_aliases": ["anticancer", "chemotherapy", "monoclonal antibodies"], "keywords": {"cyclophosphamide": 4, "mesna": 4, "cisplatin": 4, "amifostine": 4, "doxorubicin": 4, "dexrazoxane": 4, "bleomycin": 4, "vincristine": 4, "paclitaxel": 4, "fluorouracil": 4, "irinotecan": 4, "imatinib": 4, "trastuzumab": 4, "rituximab": 4, "bevacizumab": 4, "pembrolizumab": 4}},
+            {"sm_id": "SM-21", "unit_id": "U6", "title": "Immunosuppressants, Chelating Agents & Specific Antidotes", "allow_rx": true, "topic_aliases": ["immunosuppressants", "chelating agents", "antidotes", "toxicology"], "keywords": {"cyclosporine": 4, "tacrolimus": 4, "sirolimus": 4, "mycophenolate": 4, "azathioprine": 4, "basiliximab": 4, "dimercaprol": 4, "penicillamine": 4, "deferoxamine": 4, "deferasirox": 4, "edta": 4, "prussian blue": 4, "digibind": 4, "protamine": 4, "sugammadex": 4}}
+          ]
+        }
+      ]
+    },
+    "MICR": {
+      "subject_name": "Microbiology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "General Microbiology & Sterilization",
+          "tagline": "Bacterial anatomy, culture media, staining, sterilization & AMR mechanisms",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["MI1.1", "MI1.4", "MI1.6"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Bacterial Structure, Spores, Culture Media & Staining", "allow_rx": false, "topic_aliases": ["general microbiology", "culture media", "staining", "microscopy"], "keywords": {"peptidoglycan": 4, "teichoic acid": 4, "lipopolysaccharide": 4, "endospore": 4, "flagella": 3, "gram stain": 4, "ziehl neelsen": 4, "albert stain": 4, "dark field": 3, "macconkey": 4, "chocolate agar": 4, "tcbs": 4, "lowenstein jensen": 4, "robertson cooked meat": 4}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Sterilization, Disinfection & Biomedical Waste", "allow_rx": false, "topic_aliases": ["sterilization", "disinfection", "biomedical waste"], "keywords": {"autoclave": 4, "hot air oven": 4, "ethylene oxide": 4, "glutaraldehyde": 4, "plasma sterilization": 4, "geobacillus": 4, "bacillus atrophaeus": 4, "spaulding": 4, "phenol coefficient": 4, "biomedical waste": 4, "yellow bag": 4, "red bag": 4}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Bacterial Genetics & Antimicrobial Resistance Mechanisms", "allow_rx": false, "topic_aliases": ["bacterial genetics", "antimicrobial resistance"], "keywords": {"transformation": 4, "transduction": 4, "conjugation": 4, "lysogenic": 4, "transposon": 4, "meca": 4, "mrsa": 4, "esbl": 4, "carbapenemase": 4, "ndm 1": 4, "vana": 4, "efflux pump": 3, "disc diffusion": 4, "kirby bauer": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Immunology",
+          "tagline": "Antigens, immunoglobulins, MHC, serological assays, hypersensitivity & vaccines",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["MI1.7", "MI1.8", "MI1.10"],
+          "submodules": [
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Antigens, Antibodies, MHC & Serological Assays", "allow_rx": false, "topic_aliases": ["immunology", "serology", "antigen", "antibody"], "keywords": {"immunoglobulin": 4, "iga": 3, "igm": 3, "ige": 3, "igg": 3, "superantigen": 4, "mhc class i": 4, "mhc class ii": 4, "elisa": 4, "immunofluorescence": 4, "agglutination": 4, "prozone": 4, "paul bunnell": 4, "widal": 4, "complement fixation": 4}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Hypersensitivity, Autoimmunity & Vaccines", "allow_rx": true, "topic_aliases": ["hypersensitivity", "vaccines", "transplant immunology"], "keywords": {"type i": 4, "type ii": 4, "type iii": 4, "type iv": 4, "anaphylaxis": 3, "schick test": 3, "tuberculin": 3, "live attenuated": 4, "toxoid": 4, "conjugate vaccine": 4, "adjuvant": 3, "toll like receptor": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Systemic Bacteriology",
+          "tagline": "Gram-positive/negative cocci and bacilli, Enterobacteriaceae, Mycobacteria & spirochetes",
+          "accent_color": "#117A65",
+          "cbme_refs": ["MI2.1", "MI3.1", "MI6.1"],
+          "submodules": [
+            {"sm_id": "SM-06", "unit_id": "U3", "title": "Gram-Positive Cocci (Staphylococcus, Streptococcus, Enterococcus)", "allow_rx": true, "topic_aliases": ["gram positive cocci", "staphylococcus", "streptococcus"], "keywords": {"staphylococcus aureus": 4, "catalase": 4, "coagulase": 4, "protein a": 4, "streptococcus pyogenes": 4, "bacitracin": 4, "aso": 3, "streptococcus agalactiae": 4, "camp test": 4, "pneumococcus": 4, "optochin": 4, "quellung": 4, "enterococcus": 4, "vancomycin": 3}},
+            {"sm_id": "SM-07", "unit_id": "U3", "title": "Gram-Positive Bacilli (Bacillus, Clostridium, Corynebacterium, Listeria)", "allow_rx": true, "topic_aliases": ["gram positive bacilli", "anaerobes", "clostridium", "diphtheria"], "keywords": {"bacillus anthracis": 4, "medusa head": 4, "bacillus cereus": 4, "corynebacterium diphtheriae": 4, "elek": 4, "metachromatic granules": 4, "listeria": 4, "tumbling motility": 4, "clostridium tetani": 4, "clostridium botulinum": 4, "clostridium perfringens": 4, "nagler": 4, "clostridioides difficile": 4}},
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Gram-Negative Cocci & Enterobacteriaceae/Vibrio/Campylobacter", "allow_rx": true, "topic_aliases": ["gram negative", "enterobacteriaceae", "vibrio", "neisseria"], "keywords": {"neisseria meningitidis": 4, "neisseria gonorrhoeae": 4, "thayer martin": 4, "escherichia coli": 4, "salmonella": 4, "shigella": 4, "klebsiella": 4, "proteus": 4, "vibrio cholerae": 4, "darting motility": 4, "campylobacter": 4, "helicobacter pylori": 4, "urease": 4}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Non-Fermenters, Fastidious Bacilli & Zoonoses (Brucella, Yersinia)", "allow_rx": true, "topic_aliases": ["pseudomonas", "zoonoses", "fastidious", "haemophilus"], "keywords": {"pseudomonas aeruginosa": 4, "pyocyanin": 4, "burkholderia": 4, "acinetobacter": 4, "haemophilus influenzae": 4, "satellitism": 4, "bordetella pertussis": 4, "brucella": 4, "yersinia pestis": 4, "wayson": 4, "francisella": 4, "legionella": 4, "pasteurella": 4}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "Mycobacteria (TB, NTM, Leprosy) & Spirochetes/Rickettsia/Chlamydia", "allow_rx": true, "topic_aliases": ["mycobacteria", "tuberculosis", "spirochetes", "rickettsia", "chlamydia"], "keywords": {"mycobacterium tuberculosis": 4, "cord factor": 4, "cbnaat": 4, "mycobacterium leprae": 4, "treponema pallidum": 4, "vdrl": 4, "leptospira": 4, "borrelia": 4, "mycoplasma": 4, "rickettsia": 4, "weil felix": 4, "scrub typhus": 4, "chlamydia trachomatis": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Virology",
+          "tagline": "DNA viruses, respiratory/GI RNA viruses, arboviruses, hepatitis & HIV",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["MI2.7", "MI4.1", "MI6.3"],
+          "submodules": [
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "DNA Viruses (Herpes, Adenovirus, Pox, Parvo, HPV)", "allow_rx": true, "topic_aliases": ["virology", "dna viruses", "herpesviruses"], "keywords": {"herpes simplex": 4, "tzanck": 4, "cowdry": 4, "varicella zoster": 4, "epstein barr": 4, "cytomegalovirus": 4, "owl eye": 4, "hhv 8": 4, "adenovirus": 4, "molluscum": 4, "parvovirus b19": 4, "hpv": 4, "hbv": 3, "guarnieri": 4}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Respiratory & GI RNA Viruses (Influenza, Measles, Polio, Rabies)", "allow_rx": true, "topic_aliases": ["rna viruses", "orthomyxovirus", "paramyxovirus", "rabies", "picornavirus"], "keywords": {"influenza": 4, "antigenic shift": 4, "measles": 4, "warthin finkeldey": 4, "mumps": 4, "rsv": 4, "coronavirus": 4, "poliovirus": 4, "coxsackie": 4, "rotavirus": 4, "norovirus": 4, "rabies": 4, "negri body": 4, "rubella": 4}},
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "Arboviruses, Filoviruses, Hepatitis Viruses & HIV", "allow_rx": true, "topic_aliases": ["hepatitis", "hiv", "arboviruses", "retrovirus"], "keywords": {"dengue": 4, "ns1": 4, "chikungunya": 4, "japanese encephalitis": 4, "zika": 4, "yellow fever": 4, "ebola": 4, "hepatitis a": 4, "hepatitis b": 4, "hbsag": 4, "hepatitis c": 4, "hepatitis e": 4, "hiv": 4, "gp120": 4, "p24": 4, "western blot": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Parasitology & Mycology",
+          "tagline": "Protozoa, helminths, and superficial/subcutaneous/systemic/opportunistic fungi",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["MI2.5", "MI5.1", "MI7.1"],
+          "submodules": [
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Protozoa: Malaria, Leishmania, Amoeba, Toxoplasma & Giardia", "allow_rx": true, "topic_aliases": ["parasitology", "protozoa", "malaria"], "keywords": {"plasmodium falciparum": 4, "vivax": 4, "schuffner": 4, "leishmania donovani": 4, "ld body": 4, "entamoeba histolytica": 4, "giardia lamblia": 4, "trichomonas": 4, "toxoplasma": 4, "cryptosporidium": 4, "naegleria": 4, "trypanosoma": 4, "babesia": 4}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Helminths: Cestodes, Trematodes & Nematodes", "allow_rx": true, "topic_aliases": ["helminths", "cestodes", "trematodes", "nematodes"], "keywords": {"taenia solium": 4, "cysticercosis": 4, "echinococcus": 4, "hydatid": 4, "diphyllobothrium": 4, "schistosoma": 4, "fasciola": 4, "ascaris": 4, "ancylostoma": 4, "enterobius": 4, "strongyloides": 4, "trichinella": 4, "wuchereria": 4, "dracunculus": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Superficial, Subcutaneous, Systemic & Opportunistic Mycoses", "allow_rx": true, "topic_aliases": ["mycology", "fungi", "fungal infections"], "keywords": {"candida": 4, "germ tube": 4, "cryptococcus": 4, "india ink": 4, "aspergillus": 4, "mucor": 4, "rhizopus": 4, "histoplasma": 4, "blastomyces": 4, "coccidioides": 4, "sporothrix": 4, "mycetoma": 4, "rhinosporidiosis": 4, "pneumocystis": 4, "dermatophyte": 4}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Applied & Clinical Microbiology",
+          "tagline": "Syndromic diagnosis of CNS, bloodstream, respiratory, GI, STI & HAI control",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["MI3.7", "MI4.3", "MI8.1"],
+          "submodules": [
+            {"sm_id": "SM-17", "unit_id": "U6", "title": "Bloodstream, CNS & Infective Endocarditis Syndromes", "allow_rx": true, "topic_aliases": ["applied microbiology", "clinical microbiology", "meningitis", "endocarditis"], "keywords": {"meningitis": 4, "csf": 3, "blood culture": 4, "infective endocarditis": 4, "hacek": 4, "sepsis": 3, "enteric fever": 4, "puerperal": 3, "osteomyelitis": 3}},
+            {"sm_id": "SM-18", "unit_id": "U6", "title": "Respiratory, GI & Genitourinary/STI Syndromes", "allow_rx": true, "topic_aliases": ["urinary tract infection", "sti", "diarrhea", "respiratory infection"], "keywords": {"urinary tract infection": 4, "kass criteria": 4, "nongonococcal urethritis": 4, "pelvic inflammatory": 3, "genital ulcer": 4, "food poisoning": 4, "dysentery": 4, "atypical pneumonia": 4, "diarrheal": 3}},
+            {"sm_id": "SM-19", "unit_id": "U6", "title": "Hospital-Acquired Infections & Antibiotic Stewardship", "allow_rx": true, "topic_aliases": ["hospital acquired", "infection control", "hand hygiene"], "keywords": {"hand hygiene": 4, "five moments": 4, "ventilator associated": 4, "catheter associated": 4, "central line": 4, "surgical site infection": 4, "stewardship": 4, "needlestick": 4, "post exposure": 4, "isolation": 3}}
+          ]
+        }
+      ]
+    },
+    "FMT": {
+      "subject_name": "Forensic Medicine & Toxicology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Legal Procedure & Medical Jurisprudence",
+          "tagline": "Inquest, courts, BNS/BNSS, consent, negligence & forensic psychiatry",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["FM1.1", "FM4.1", "FM5.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Inquest, Courts, Witness & IPC/BNS Legal Procedures", "allow_rx": false, "topic_aliases": ["legal procedure", "jurisprudence", "courts", "inquest"], "keywords": {"inquest": 4, "magistrate": 4, "subpoena": 4, "summons": 4, "perjury": 4, "dying declaration": 4, "dying deposition": 4, "expert witness": 4, "hostile witness": 4, "leading question": 4, "bns": 4, "bnss": 4, "ipc": 4, "crpc": 4}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Medical Ethics, Consent, Negligence & NMC/Consumer Acts", "allow_rx": false, "topic_aliases": ["medical ethics", "negligence", "consent", "ethics"], "keywords": {"informed consent": 4, "loco parentis": 4, "therapeutic privilege": 4, "res ipsa loquitur": 4, "contributory negligence": 4, "vicarious liability": 4, "professional misconduct": 4, "infamous conduct": 4, "erasure": 4, "hippocratic": 3, "euthanasia": 4, "organ transplantation": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Forensic Psychiatry & Mental Healthcare Act 2017", "allow_rx": false, "topic_aliases": ["forensic psychiatry", "insanity"], "keywords": {"mc naughten": 4, "irresistible impulse": 4, "lucid interval": 3, "delusion": 3, "kleptomania": 4, "pyromania": 4, "testamentary capacity": 4, "mental healthcare act": 4, "advance directive": 4, "somnambulism": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Identification & Thanatology",
+          "tagline": "Age/stature/dental/fingerprint ID, rigor/livor/algor mortis & autopsy",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["FM2.1", "FM2.11", "FM3.1"],
+          "submodules": [
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Personal Identification: Age, Stature, Bones, Teeth & Dactylography", "allow_rx": false, "topic_aliases": ["identification", "forensic odontology", "anthropology"], "keywords": {"gustafson": 4, "boyd": 3, "eruption": 4, "ossification": 4, "karl pearson": 4, "trotter gleser": 4, "dactylography": 4, "galton": 4, "poroscopy": 4, "cephalic index": 4, "pelvis": 3, "chilotic line": 4, "iscial": 3, "rugoscopy": 4}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Signs of Death, Rigor/Livor/Algor Mortis & Postmortem Changes", "allow_rx": false, "topic_aliases": ["thanatology", "postmortem changes", "signs of death"], "keywords": {"brain death": 4, "algor mortis": 4, "rigor mortis": 4, "cadaveric spasm": 4, "postmortem lividity": 4, "hypostasis": 4, "tache noire": 4, "kevorkian": 4, "marbling": 4, "adipocere": 4, "mummification": 4, "entomology": 4, "time since death": 4}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Autopsy, Exhumation & Artifacts", "allow_rx": false, "topic_aliases": ["autopsy", "postmortem", "exhumation"], "keywords": {"virchow": 4, "rokitansky": 4, "ghon": 4, "lettulle": 4, "exhumation": 4, "embalming": 4, "psychological autopsy": 4, "negative autopsy": 4, "obscure autopsy": 4, "agonal artifact": 4, "viscera preservation": 4, "saturated saline": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Asphyxia, Trauma & Ballistics",
+          "tagline": "Hanging, strangulation, drowning, mechanical wounds, ballistics & thermal trauma",
+          "accent_color": "#117A65",
+          "cbme_refs": ["FM2.20", "FM3.3", "FM3.10"],
+          "submodules": [
+            {"sm_id": "SM-07", "unit_id": "U3", "title": "Violent Asphyxial Deaths: Hanging, Strangulation & Drowning", "allow_rx": false, "topic_aliases": ["asphyxia", "asphyxial deaths", "hanging", "drowning"], "keywords": {"hanging": 4, "ligature mark": 4, "hyoid": 4, "strangulation": 4, "throttling": 4, "garroting": 4, "bansdola": 4, "burking": 4, "café coronary": 4, "drowning": 4, "diatoms": 4, "gettler": 4, "paltauf": 4, "tardieu": 4}},
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Mechanical Injuries, Regional Trauma & Medico-Legal Age of Wounds", "allow_rx": false, "topic_aliases": ["mechanical injuries", "wounds", "regional injuries", "traumatology"], "keywords": {"abrasion": 4, "contusion": 4, "bruise": 4, "laceration": 4, "incised wound": 4, "chop wound": 4, "stab wound": 4, "hesitation cuts": 4, "defense wounds": 4, "grievous hurt": 4, "coup": 4, "contrecoup": 4, "whiplash": 4, "fracture": 3}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Firearm Ballistics, Thermal & Electrical Injuries", "allow_rx": false, "topic_aliases": ["ballistics", "firearms", "thermal injuries", "burns"], "keywords": {"rifled": 4, "shotgun": 4, "choking": 4, "tattooing": 4, "abrasion collar": 4, "entry wound": 4, "exit wound": 4, "beveling": 4, "pugilistic attitude": 4, "heat hematoma": 4, "wilson classification": 3, "joule burn": 4, "arborescent": 4, "lichtenberg": 4, "frostbite": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Sexual Offences, Infanticide & Trace Evidence",
+          "tagline": "Sexual jurisprudence, POCSO, MTP, infanticide & blood/DNA trace analysis",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["FM3.14", "FM3.18", "FM6.1"],
+          "submodules": [
+            {"sm_id": "SM-10", "unit_id": "U4", "title": "Sexual Jurisprudence, POCSO, Pregnancy & Abortion Laws", "allow_rx": false, "topic_aliases": ["sexual offences", "impotence", "pregnancy", "abortion"], "keywords": {"rape": 4, "pocso": 4, "virginity": 4, "hymen": 4, "superfecundation": 4, "superfetation": 4, "mtp act": 4, "criminal abortion": 4, "impotence": 4, "locard": 3, "paraphilia": 4, "sodomy": 4}},
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "Infant Death, Hydrostatic Test, Battered Baby & Blood/DNA Stains", "allow_rx": false, "topic_aliases": ["infanticide", "trace evidence", "blood stains", "dna"], "keywords": {"infanticide": 4, "hydrostatic test": 4, "fodere": 4, "ploucquet": 4, "breslau": 4, "spalding": 3, "battered baby": 4, "caffey": 4, "benzidine": 4, "takayama": 4, "teichmann": 4, "barberio": 4, "florence test": 4, "dna fingerprinting": 4}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Forensic Toxicology",
+          "tagline": "Corrosives, heavy metals, agricultural/plant/animal poisons & drug toxicities",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["FM8.1", "FM9.1", "FM10.1"],
+          "submodules": [
+            {"sm_id": "SM-12", "unit_id": "U5", "title": "General Toxicology, Corrosives & Heavy Metals (Arsenic, Lead, Mercury)", "allow_rx": true, "topic_aliases": ["toxicology", "heavy metals", "corrosives"], "keywords": {"sulfuric acid": 4, "vitriolage": 4, "carbolic acid": 4, "oxalic acid": 4, "arsenic": 4, "aldrich mees": 4, "lead": 4, "burtonian line": 4, "basophilic stippling": 4, "mercury": 4, "minamata": 4, "erethism": 4, "chelator": 3, "activated charcoal": 4}},
+            {"sm_id": "SM-13", "unit_id": "U5", "title": "Agricultural Poisons: Organophosphates, Carbamates & Aluminium Phosphide", "allow_rx": true, "topic_aliases": ["agricultural poisons", "organophosphates", "pesticides"], "keywords": {"organophosphate": 4, "sludge": 3, "atropine": 4, "pralidoxime": 4, "carbamate": 4, "aluminium phosphide": 4, "celphos": 4, "paraquat": 4, "pyrethroid": 3, "organochlorine": 4}},
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Plant & Animal Poisons (Abrus, Datura, Strychnine, Snakebite)", "allow_rx": true, "topic_aliases": ["plant poisons", "snakebite", "animal poisons"], "keywords": {"abrus precatorius": 4, "sui": 4, "ricinus": 4, "datura": 4, "strychnine": 4, "risus sardonicus": 4, "aconite": 4, "hippie": 3, "oleander": 4, "cobra": 4, "krait": 4, "viper": 4, "anti snake venom": 4, "cantharides": 4}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Somniferous, Inebriant & Deliriant Poisons (Opioids, Alcohol, Methanol)", "allow_rx": true, "topic_aliases": ["alcohol", "opioids", "inebriants", "deliriants"], "keywords": {"morphine": 4, "pinpoint pupil": 4, "widmark": 4, "ethyl alcohol": 4, "macewan": 4, "methanol": 4, "formic acid": 4, "fomepizole": 4, "cannabis": 4, "run amok": 4, "cocaine": 4, "magnan": 4, "lsd": 4, "barbiturate": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Cardiac, Asphyxiant (CO/Cyanide) & Drug-Facilitated Poisons", "allow_rx": true, "topic_aliases": ["asphyxiants", "carbon monoxide", "cyanide"], "keywords": {"carbon monoxide": 4, "cherry red": 4, "carboxyhemoglobin": 4, "cyanide": 4, "bitter almond": 4, "hydroxocobalamin": 4, "amyl nitrite": 4, "hydrogen sulfide": 4, "yellow phosphorus": 4, "phossy jaw": 4, "digitalis": 3, "date rape": 4}}
+          ]
+        }
+      ]
+    },
+    "PSM": {
+      "subject_name": "Community Medicine (PSM)",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Concepts of Health, Screening & Epidemiology",
+          "tagline": "Health indicators, prevention levels, screening metrics & epidemiological study designs",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["CM1.1", "CM6.1", "CM7.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "History of Medicine, Indicators of Health & Levels of Prevention", "allow_rx": false, "topic_aliases": ["concept of health", "health indicators", "prevention"], "keywords": {"primordial": 4, "primary prevention": 4, "secondary prevention": 4, "tertiary prevention": 4, "pqli": 4, "hdi": 4, "daly": 4, "hale": 4, "sullivan": 4, "iceberg phenomenon": 4, "john snow": 4, "james lind": 4}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Screening Tests: Sensitivity, Specificity, PPV/NPV & ROC", "allow_rx": false, "topic_aliases": ["screening", "screening of disease"], "keywords": {"sensitivity": 4, "specificity": 4, "positive predictive value": 4, "negative predictive value": 4, "likelihood ratio": 4, "roc curve": 4, "lead time bias": 4, "length bias": 4, "serial testing": 4, "parallel testing": 4, "validity": 3, "reliability": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Study Designs: Cohort, Case-Control, RCT & Bias/Confounding", "allow_rx": false, "topic_aliases": ["epidemiology", "study designs"], "keywords": {"case control": 4, "odds ratio": 4, "cohort": 4, "relative risk": 4, "attributable risk": 4, "randomized controlled": 4, "blinding": 4, "berkson": 4, "hawthorne": 4, "confounding": 4, "bradford hill": 4, "incidence": 3, "prevalence": 3, "epidemic curve": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Biostatistics & Demography",
+          "tagline": "Descriptive statistics, significance tests, regression, demography & contraception",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["CM6.2", "CM9.1", "CM10.6"],
+          "submodules": [
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Central Tendency, Dispersion, Normal Curve & Sampling", "allow_rx": false, "topic_aliases": ["biostatistics", "sampling", "descriptive statistics"], "keywords": {"mean": 3, "median": 4, "mode": 4, "standard deviation": 4, "standard error": 4, "normal distribution": 4, "skewed": 4, "cluster sampling": 4, "stratified sampling": 4, "systematic sampling": 4, "p value": 4, "type i error": 4, "power of study": 4}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Tests of Significance, Chi-Square, ANOVA, Correlation & Regression", "allow_rx": false, "topic_aliases": ["tests of significance", "anova", "chi square"], "keywords": {"chi square": 4, "student t test": 4, "paired t test": 4, "anova": 4, "mann whitney": 4, "wilcoxon": 4, "kruskal wallis": 4, "pearson correlation": 4, "spearman": 4, "regression": 4, "kaplan meier": 4, "forest plot": 4}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Demography, Fertility Indicators & Contraception/Family Planning", "allow_rx": true, "topic_aliases": ["demography", "family planning", "contraception"], "keywords": {"demographic cycle": 4, "sex ratio": 4, "total fertility rate": 4, "net reproduction rate": 4, "couple protection": 4, "pearl index": 4, "copper t": 4, "mala n": 4, "chhaya": 4, "antara": 4, "emergency contraception": 4, "vasectomy": 4, "census": 3}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Communicable Disease Epidemiology & Immunization",
+          "tagline": "Vaccines/cold chain, TB/NTEP, vector-borne/zoonotic diseases & NACO/NLEP",
+          "accent_color": "#117A65",
+          "cbme_refs": ["CM8.1", "CM10.1"],
+          "submodules": [
+            {"sm_id": "SM-07", "unit_id": "U3", "title": "Vaccines, Cold Chain, UIP Schedule & AEFI", "allow_rx": true, "topic_aliases": ["immunization", "vaccines", "cold chain"], "keywords": {"cold chain": 4, "vaccine vial monitor": 4, "ilr": 4, "deep freezer": 4, "bcg": 4, "pentavalent": 4, "rotavirus": 3, "measles": 3, "open vial policy": 4, "aefi": 4, "shake test": 4, "mission indradhanush": 4}},
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Respiratory & Vaccine-Preventable Infections (TB/NTEP, COVID, Measles)", "allow_rx": true, "topic_aliases": ["communicable diseases", "tuberculosis", "ntep", "respiratory infections"], "keywords": {"ntep": 4, "nikshay": 4, "tuberculosis": 3, "annual risk of infection": 4, "diphtheria": 3, "pertussis": 3, "polio": 4, "acute flaccid paralysis": 4, "chickenpox": 3, "measles": 3, "mumps": 3, "covid": 3, "sars": 3}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Vector-Borne, Zoonotic & Water-Borne Diseases (Malaria, Dengue, Rabies)", "allow_rx": true, "topic_aliases": ["vector borne", "zoonotic", "malaria", "rabies", "dengue"], "keywords": {"malaria": 4, "api": 4, "anopheles": 4, "dengue": 4, "aedes": 4, "filariasis": 4, "culex": 4, "kala azar": 4, "sandfly": 4, "rabies": 4, "essen regimen": 4, "cholera": 4, "typhoid": 4, "leptospirosis": 3, "kyasanur": 4}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "STI/HIV (NACO), Leprosy (NLEP) & Emerging Infections", "allow_rx": true, "topic_aliases": ["hiv", "naco", "leprosy", "nlep", "sti"], "keywords": {"naco": 4, "sentinel surveillance": 4, "hiv": 3, "syndromic management": 4, "nlep": 4, "leprosy": 4, "mdt": 3, "yellow fever": 4, "nipah": 4, "monkeypox": 4, "trachoma": 3, "yaws": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Non-Communicable Diseases, Nutrition & Environment",
+          "tagline": "NCD surveillance, PEM/micronutrients, water/air sanitation & vector control",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["CM3.1", "CM5.1", "CM8.2"],
+          "submodules": [
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "NCDs: HTN, DM, Obesity, Blindness & Cancer Screening", "allow_rx": false, "topic_aliases": ["non communicable diseases", "ncd", "blindness", "cancer"], "keywords": {"rule of halves": 4, "npcdcs": 4, "npcb": 4, "who steps": 4, "body mass index": 4, "waist hip ratio": 4, "coronary heart disease": 3, "stroke": 2, "rheumatic heart": 3, "blindness": 4, "cancer registry": 4}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Nutrition, PEM, Micronutrient Deficiencies & Food Adulteration", "allow_rx": true, "topic_aliases": ["nutrition", "nutrition and health", "food adulteration"], "keywords": {"protein": 3, "mid day meal": 4, "icds": 4, "poshan": 4, "anemia mukt bharat": 4, "iodine": 4, "fluorosis": 4, "lathyrism": 4, "boaa": 4, "epidemic dropsy": 4, "argemone": 4, "aflatoxin": 4, "pasteurization": 4, "phosphatase test": 4}},
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "Water, Air, Vector Control, Sanitation & Biomedical Waste", "allow_rx": false, "topic_aliases": ["environment", "entomology", "sanitation", "water"], "keywords": {"horrocks": 4, "orthotolidine": 4, "breakpoint chlorination": 4, "bod": 4, "rapid sand filter": 4, "air quality index": 4, "kata thermometer": 4, "ddt": 4, "paris green": 4, "temephos": 4, "biomedical waste": 4, "septic tank": 4}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "MCH, Occupational Health & Disaster Management",
+          "tagline": "Maternal/infant mortality, RMNCH+A, pneumoconiosis, ESI Act & disaster triage",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["CM10.1", "CM11.1", "CM13.1"],
+          "submodules": [
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Maternal, Neonatal & Child Health Indicators & RMNCH+A", "allow_rx": false, "topic_aliases": ["mch", "maternal and child health", "rmncha"], "keywords": {"maternal mortality ratio": 4, "infant mortality rate": 4, "neonatal mortality": 4, "perinatal mortality": 4, "jsy": 4, "jssk": 4, "asha": 4, "rashtriya bal": 4, "imnci": 4, "growth chart": 4, "low birth weight": 4, "apgar": 3}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Occupational Diseases, Pneumoconiosis, ESI & Factories Act", "allow_rx": false, "topic_aliases": ["occupational health", "esi act", "pneumoconiosis"], "keywords": {"silicosis": 4, "anthracosis": 4, "byssinosis": 4, "bagassosis": 4, "farmer lung": 4, "asbestosis": 4, "esi act": 4, "factories act": 4, "ergonomics": 4, "lead poisoning": 3, "occupational cancer": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Disaster Cycle, Triage & International Health Agencies", "allow_rx": false, "topic_aliases": ["disaster management", "international health", "triage"], "keywords": {"triage": 4, "red tag": 4, "disaster": 4, "mitigation": 4, "who": 4, "unicef": 4, "gobifff": 4, "undp": 4, "red cross": 4, "fao": 3, "ilo": 3}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Health Programs, Planning & Management",
+          "tagline": "NHM, Ayushman Bharat, health economics, management, genetics/geriatrics & SDGs",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["CM14.1", "CM16.1", "CM17.1"],
+          "submodules": [
+            {"sm_id": "SM-17", "unit_id": "U6", "title": "National Health Mission, Ayushman Bharat & Indian Health System", "allow_rx": false, "topic_aliases": ["health programs", "national health programs", "health care of community"], "keywords": {"subcentre": 4, "phc": 4, "chc": 4, "ayushman bharat": 4, "pmjay": 4, "bhore committee": 4, "mudaliar": 4, "kartar singh": 4, "srivastava": 4, "anganwadi": 4, "panchayati raj": 4}},
+            {"sm_id": "SM-18", "unit_id": "U6", "title": "Health Economics, Management Techniques & IEC/BCC", "allow_rx": false, "topic_aliases": ["health planning", "management", "communication", "iec"], "keywords": {"pert": 4, "critical path": 4, "cost benefit": 4, "cost effective": 4, "zero based": 4, "delphi": 4, "spiders": 3, "symposium": 4, "panel discussion": 4, "focus group": 4, "spi": 3}},
+            {"sm_id": "SM-19", "unit_id": "U6", "title": "Genetics, Geriatrics & Mental Health in Community", "allow_rx": false, "topic_aliases": ["genetics", "geriatrics", "mental health"], "keywords": {"eugenics": 4, "euthenics": 4, "hardy weinberg": 4, "genetic counseling": 4, "geriatric": 4, "katz index": 4, "mental health": 3, "tele manas": 4, "alcoholism": 3}},
+            {"sm_id": "SM-20", "unit_id": "U6", "title": "Sustainable Development Goals & Global Health Targets", "allow_rx": false, "topic_aliases": ["sdg", "millennium", "global health"], "keywords": {"sustainable development": 4, "sdg": 4, "sdg 3": 4, "95 95 95": 4, "end tb": 4, "elimination": 3, "eradication": 4, "alma ata": 4, "astana": 4}}
+          ]
+        }
+      ]
+    },
+    "ENT": {
+      "subject_name": "Otorhinolaryngology (ENT)",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Otology (External, Middle & Inner Ear)",
+          "tagline": "Ear anatomy, audiometry, otitis media, cholesteatoma, otosclerosis & vertigo",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["EN1.1", "EN4.1", "EN4.14"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Ear Anatomy, Physiology & Audiometry/Tuning Fork Tests", "allow_rx": false, "topic_aliases": ["ear anatomy", "audiometry", "tuning fork", "otology basics"], "keywords": {"tympanic membrane": 4, "cone of light": 4, "malleus": 3, "stapes": 3, "organ of corti": 4, "rinne": 4, "weber": 4, "schwabach": 4, "abc": 3, "bing": 4, "gelle": 4, "pure tone audiometry": 4, "carhart notch": 4, "tympanometry": 4, "bera": 4, "oae": 4}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "External Ear & Eustachian Tube Disorders", "allow_rx": true, "topic_aliases": ["external ear", "eustachian tube", "otitis externa"], "keywords": {"malignant otitis externa": 4, "pseudomonas": 3, "otomycosis": 4, "aspergillus niger": 4, "furuncle": 4, "perichondritis": 4, "keratosis obturans": 4, "exostosis": 4, "eustachian tube": 4, "patulous": 4, "myringitis bullosa": 4}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Acute/Chronic Otitis Media, Cholesteatoma & Mastoid Complications", "allow_rx": true, "topic_aliases": ["middle ear", "otitis media", "cholesteatoma", "mastoid"], "keywords": {"asom": 4, "csom": 4, "atticoantral": 4, "tubotympanic": 4, "cholesteatoma": 4, "pott puffy": 3, "griseinger": 4, "bezold abscess": 4, "citelli": 4, "petrositis": 4, "gradenigo": 4, "lateral sinus thrombosis": 4, "tobey ayer": 4, "mastoidectomy": 4, "myringotomy": 4}},
+            {"sm_id": "SM-04", "unit_id": "U1", "title": "Otosclerosis, Meniere Disease, BPPV, Acoustic Neuroma & Facial Nerve", "allow_rx": true, "topic_aliases": ["inner ear", "otosclerosis", "meniere", "facial nerve", "acoustic neuroma"], "keywords": {"otosclerosis": 4, "schwartze sign": 4, "paracusis willisii": 4, "stapedotomy": 4, "meniere": 4, "endolymphatic hydrops": 4, "bppv": 4, "dix hallpike": 4, "epley": 4, "acoustic neuroma": 4, "hitselberger": 4, "facial nerve": 4, "bell palsy": 4, "ramsay hunt": 4, "glomus jugulare": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Rhinology & Paranasal Sinuses",
+          "tagline": "Nasal anatomy, epistaxis, rhinosinusitis, fungal sinusitis & nasopharyngeal tumors",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["EN4.22", "EN4.26", "EN4.32"],
+          "submodules": [
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Nasal Anatomy, Epistaxis & Trauma/Septal Disorders", "allow_rx": true, "topic_aliases": ["nose", "rhinology", "epistaxis", "nasal septum"], "keywords": {"little area": 4, "kiesselbach": 4, "woodruff": 4, "epistaxis": 4, "sphenopalatine": 4, "septal hematoma": 4, "deviated nasal septum": 4, "cottle": 4, "le fort": 3, "csf rhinorrhea": 4, "beta 2 transferrin": 4, "young operation": 4}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Rhinosinusitis, Nasal Polyps, Fungal Sinusitis & Granulomas", "allow_rx": true, "topic_aliases": ["paranasal sinuses", "sinusitis", "polyps", "rhinitis"], "keywords": {"ostiomeatal complex": 4, "ethmoidal polyp": 4, "antrochoanal polyp": 4, "killian": 4, "samter": 4, "allergic rhinitis": 4, "mucormycosis": 4, "rhinosporidiosis": 4, "rhinoscleroma": 4, "mikulicz": 4, "atrophic rhinitis": 4, "kartagener": 3}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Nasopharynx, Juvenile Angiofibroma & Sinonasal Tumors", "allow_rx": true, "topic_aliases": ["nasopharynx", "angiofibroma", "sinonasal tumors"], "keywords": {"juvenile nasopharyngeal angiofibroma": 4, "holman miller": 4, "frog face": 4, "nasopharyngeal carcinoma": 4, "trotter triad": 4, "fossa of rosenmuller": 4, "inverted papilloma": 4, "maxillary carcinoma": 4, "ohngren": 4, "esthetioneuroblastoma": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Oral Cavity, Pharynx & Salivary Glands",
+          "tagline": "Tonsils, adenoids, deep neck infections, salivary glands & oral malignancies",
+          "accent_color": "#117A65",
+          "cbme_refs": ["EN4.38", "EN4.40", "EN4.42"],
+          "submodules": [
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Tonsils, Adenoids & Deep Neck Space Infections", "allow_rx": true, "topic_aliases": ["pharynx", "tonsils", "adenoids", "deep neck space"], "keywords": {"adenoid facies": 4, "tonsillectomy": 4, "quinsy": 4, "peritonsillar abscess": 4, "ludwig angina": 4, "parapharyngeal": 4, "retropharyngeal": 4, "griesinger": 3, "thornwaldt": 4, "eagle syndrome": 4}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "Salivary Gland Disorders & Oral/Oropharyngeal Malignancies", "allow_rx": true, "topic_aliases": ["oral cavity", "salivary glands", "oropharynx"], "keywords": {"pleomorphic adenoma": 4, "warthin tumor": 4, "mucoepidermoid": 4, "sialolithiasis": 4, "submandibular": 3, "ranula": 4, "oral submucous fibrosis": 4, "leukoplakia": 4, "erythroplakia": 4, "carcinoma tongue": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Laryngology & Airway",
+          "tagline": "Laryngeal stridor, croup/epiglottitis, vocal cord palsy, laryngeal Ca & tracheostomy",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["EN4.44", "EN4.47", "EN4.50"],
+          "submodules": [
+            {"sm_id": "SM-10", "unit_id": "U4", "title": "Laryngeal Anatomy, Stridor & Acute Epiglottitis/Croup", "allow_rx": true, "topic_aliases": ["larynx", "stridor", "epiglottitis", "croup"], "keywords": {"laryngomalacia": 4, "omega epiglottis": 4, "acute epiglottitis": 4, "thumb sign": 4, "croup": 4, "steeple sign": 4, "reinke space": 4, "posterior cricoarytenoid": 4, "pyriform": 3}},
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "Vocal Cord Paralysis, Benign Lesions & Laryngeal Carcinoma", "allow_rx": true, "topic_aliases": ["vocal cord", "laryngeal carcinoma", "hoarseness"], "keywords": {"vocal cord palsy": 4, "recurrent laryngeal": 4, "superior laryngeal": 4, "wagner grossman": 4, "singer nodule": 4, "juvenile papillomatosis": 4, "glottic carcinoma": 4, "supraglottic": 4, "laryngectomy": 4}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Tracheostomy, Foreign Bodies & Esophageal Disorders", "allow_rx": true, "topic_aliases": ["tracheostomy", "esophagus", "foreign body", "bronchoscopy"], "keywords": {"tracheostomy": 4, "cricothyroidotomy": 4, "foreign body bronchus": 4, "zenker diverticulum": 4, "killian dehiscence": 4, "plummet vinson": 4, "paterson brown kelly": 4, "achalasia": 3, "boerhaave": 3}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Audiology, Rehab & ENT Procedures",
+          "tagline": "Cochlear implants, caloric testing, FESS approaches & pediatric ENT syndromes",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["EN4.18", "EN4.28", "EN4.52"],
+          "submodules": [
+            {"sm_id": "SM-13", "unit_id": "U5", "title": "Hearing Loss, Cochlear Implants & Hearing Aids", "allow_rx": true, "topic_aliases": ["hearing loss", "cochlear implant", "hearing aid"], "keywords": {"cochlear implant": 4, "baha": 4, "presbycusis": 4, "noise induced": 4, "4000 hz": 4, "ototoxicity": 4, "recruitment": 4, "sisi": 4, "tone decay": 4, "sudden sensorineural": 4}},
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Vertigo Workup, Caloric Testing & Vestibular Rehab", "allow_rx": false, "topic_aliases": ["vertigo", "caloric test", "vestibular"], "keywords": {"caloric test": 4, "cows": 4, "frenzel": 4, "nystagmus": 4, "fistula test": 4, "hennebert": 4, "tullio": 4, "romberg": 3, "unterberger": 4}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Endoscopic Sinus Surgery (FESS) & Skull Base Approaches", "allow_rx": true, "topic_aliases": ["fess", "ent surgeries", "skull base"], "keywords": {"fess": 4, "uncinectomy": 4, "messerklinger": 4, "onodi cell": 4, "haller cell": 4, "agger nasi": 4, "kero": 4, "caldwell luc": 4, "tympanoplasty": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Pediatric ENT Syndromes & Emergencies", "allow_rx": true, "topic_aliases": ["pediatric ent", "congenital ent"], "keywords": {"choanal atresia": 4, "charge syndrome": 4, "branchial cyst": 4, "thyroglossal cyst": 4, "subglottic stenosis": 4, "treacher collins": 4, "usher syndrome": 4, "pendred": 4, "waardenburg": 4}}
+          ]
+        }
+      ]
+    },
+    "OPHT": {
+      "subject_name": "Ophthalmology",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Ocular Anatomy, Optics & Refraction",
+          "tagline": "Visual pathway, ocular coats, optics, refractive errors & refractive surgery",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["OP1.1", "OP1.2", "OP1.4"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Eye Embryology, Coats & Visual Pathway Anatomy", "allow_rx": false, "topic_aliases": ["anatomy of eye", "ocular anatomy", "embryology of eye"], "keywords": {"cornea": 3, "bowman": 4, "descemet": 4, "uvea": 3, "fovea": 4, "macula": 3, "schlemm": 4, "tenon": 3, "surface ectoderm": 4, "neuroectoderm": 4, "optic vesicle": 4, "ciliary body": 3, "zonule": 3}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Optics, Refractive Errors, Retinoscopy & Refractive Surgery", "allow_rx": true, "topic_aliases": ["optics", "refraction", "refractive errors", "myopia", "hypermetropia"], "keywords": {"myopia": 4, "hypermetropia": 4, "astigmatism": 4, "sturm conoid": 4, "presbyopia": 4, "anisometropia": 4, "retinoscopy": 4, "jackson cross cylinder": 4, "pinhole": 4, "lasik": 4, "smile": 3, "cycloplegic": 4, "atropine": 3, "purkinje": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Anterior Segment: Conjunctiva, Cornea & Lens",
+          "tagline": "Conjunctivitis, trachoma, corneal ulcers, keratoconus, cataract & uveitis",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["OP3.1", "OP4.1", "OP6.1", "OP7.1"],
+          "submodules": [
+            {"sm_id": "SM-03", "unit_id": "U2", "title": "Conjunctivitis, Trachoma, Pterygium & Dry Eye", "allow_rx": true, "topic_aliases": ["conjunctiva", "trachoma", "pterygium", "dry eye"], "keywords": {"trachoma": 4, "herbert pits": 4, "arlt line": 4, "safe strategy": 4, "vernal keratoconjunctivitis": 4, "horner trantas": 4, "cobblestone": 4, "pterygium": 4, "stocker line": 4, "ophthalmia neonatorum": 4, "phlyctenular": 4, "schirmer": 4}},
+            {"sm_id": "SM-04", "unit_id": "U2", "title": "Corneal Ulcers (Bacterial/Fungal/Viral/Acanthamoeba) & Keratoplasty", "allow_rx": true, "topic_aliases": ["cornea", "corneal ulcer", "keratoplasty", "keratoconus"], "keywords": {"dendritic ulcer": 4, "acanthamoeba": 4, "ring infiltrate": 4, "fungal corneal": 4, "feathery margin": 4, "hypopyon": 4, "keratoconus": 4, "munson sign": 4, "fleischer ring": 4, "corneal dystrophy": 4, "keratoplasty": 4, "natamycin": 4}},
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Cataract Types, Biometry, Phacoemulsification & Complications", "allow_rx": true, "topic_aliases": ["lens", "cataract", "phacoemulsification"], "keywords": {"cataract": 4, "sunflower cataract": 4, "rosette cataract": 4, "morgagnian": 4, "snowflake cataract": 4, "phacoemulsification": 4, "biometry": 4, "srk": 4, "posterior capsular opacification": 4, "endophthalmitis": 4, "ectopia lentis": 4, "marfan": 3}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Sclera & Uveitis (Anterior/Posterior, Vogt-Koyanagi-Harada)", "allow_rx": true, "topic_aliases": ["uvea", "uveitis", "sclera", "scleritis"], "keywords": {"anterior uveitis": 4, "keratic precipitates": 4, "mutton fat": 4, "festooned pupil": 4, "fuchs heterochromic": 4, "hla b27": 4, "vogt koyanagi harada": 4, "behcet": 4, "episcleritis": 4, "scleritis": 4, "phenylephrine": 3, "pars planitis": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Glaucoma",
+          "tagline": "Aqueous dynamics, gonioscopy, perimetry & primary/secondary glaucoma management",
+          "accent_color": "#117A65",
+          "cbme_refs": ["OP6.7"],
+          "submodules": [
+            {"sm_id": "SM-07", "unit_id": "U3", "title": "Aqueous Dynamics, Tonometry, Gonioscopy & Visual Fields", "allow_rx": false, "topic_aliases": ["tonometry", "gonioscopy", "perimetry", "aqueous humor"], "keywords": {"goldmann applanation": 4, "schiotz": 4, "gonioscopy": 4, "schwalbe": 4, "trabecular meshwork": 4, "scleral spur": 4, "bjerum": 4, "seidel scotoma": 4, "roenne nasal step": 4, "cup disc ratio": 4, "imbert fick": 4}},
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Open-Angle, Angle-Closure & Congenital Glaucoma Management", "allow_rx": true, "topic_aliases": ["glaucoma", "angle closure", "open angle"], "keywords": {"primary open angle": 4, "acute angle closure": 4, "buphthalmos": 4, "haab striae": 4, "trabeculectomy": 4, "iridotomy": 4, "pseudoexfoliation": 4, "neovascular glaucoma": 4, "latanoprost": 4, "pilocarpine": 4, "mannitol": 3, "timolol": 3}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Retina, Vitreous & Neuro-Ophthalmology",
+          "tagline": "Retinopathies, vascular occlusions, retinal detachment, retinoblastoma & optic nerve",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["OP8.1", "OP8.2", "OP8.5"],
+          "submodules": [
+            {"sm_id": "SM-09", "unit_id": "U4", "title": "Diabetic/Hypertensive Retinopathy & Vascular Occlusions", "allow_rx": true, "topic_aliases": ["retina", "diabetic retinopathy", "hypertensive retinopathy", "crao", "crvo"], "keywords": {"diabetic retinopathy": 4, "microaneurysm": 4, "neovascularization": 4, "panretinal photocoagulation": 4, "ranibizumab": 4, "keith wagener": 4, "crao": 4, "cherry red spot": 4, "cattle trucking": 4, "crvo": 4, "blood and thunder": 4, "retinopathy of prematurity": 4}},
+            {"sm_id": "SM-10", "unit_id": "U4", "title": "Retinal Detachment, AMD, Retinoblastoma & Inherited Dystrophies", "allow_rx": true, "topic_aliases": ["retinal detachment", "retinoblastoma", "retinitis pigmentosa", "vitreous"], "keywords": {"rhegmatogenous": 4, "exudative detachment": 4, "tractional": 4, "macular degeneration": 4, "drusen": 4, "retinoblastoma": 4, "flexner wintersteiner": 4, "retinitis pigmentosa": 4, "bone spicule": 4, "stargardt": 4, "best disease": 4, "central serous": 4}},
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "Optic Neuritis, Papilledema, Pupillary Reflexes & Visual Field Defects", "allow_rx": false, "topic_aliases": ["neuro ophthalmology", "optic nerve", "pupil", "visual pathway"], "keywords": {"papilledema": 4, "optic neuritis": 4, "rapd": 4, "marcus gunn": 4, "argyll robertson": 4, "adie pupil": 4, "hemianopia": 4, "pie in the sky": 4, "bitemporal": 4, "meyer loop": 4, "foster kennedy": 4, "leber hereditary": 4}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Strabismus, Orbit, Oculoplasty & Community Ophth",
+          "tagline": "Squint, eyelids/lacrimal apparatus, orbital cellulitis, trauma & NPCB blindness",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["OP2.1", "OP9.1", "OP9.4"],
+          "submodules": [
+            {"sm_id": "SM-12", "unit_id": "U5", "title": "Extraocular Muscles, Amblyopia, Paralytic & Non-Paralytic Squint", "allow_rx": true, "topic_aliases": ["squint", "strabismus", "extraocular muscles", "amblyopia"], "keywords": {"strabismus": 4, "hirschberg": 4, "cover uncover": 4, "esotropia": 4, "exotropia": 4, "amblyopia": 4, "superior oblique": 4, "parks three step": 4, "duane syndrome": 4, "brown syndrome": 4, "sixth nerve": 4, "intorsion": 4}},
+            {"sm_id": "SM-13", "unit_id": "U5", "title": "Eyelids, Lacrimal System & Nasolacrimal Duct Obstruction", "allow_rx": true, "topic_aliases": ["eyelids", "lacrimal", "adnexa"], "keywords": {"chalazion": 4, "hordeolum": 4, "stye": 4, "entropion": 4, "ectropion": 4, "ptosis": 4, "levator palpebrae": 4, "dacryocystitis": 4, "dcr": 4, "epiphora": 4, "nasolacrimal": 4, "trichiasis": 4}},
+            {"sm_id": "SM-14", "unit_id": "U5", "title": "Orbital Cellulitis, Thyroid Eye Disease & Orbital Tumors", "allow_rx": true, "topic_aliases": ["orbit", "proptosis", "thyroid eye disease"], "keywords": {"orbital cellulitis": 4, "preseptal": 4, "proptosis": 4, "graves ophthalmopathy": 4, "thyroid eye": 4, "dalrymple": 4, "von graefe": 4, "blowout fracture": 4, "enophthalmos": 4, "teardrop sign": 4, "cavernous hemangioma": 4}},
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Ocular Trauma, Chemical Burns & Sympathetic Ophthalmia", "allow_rx": true, "topic_aliases": ["ocular trauma", "chemical burn", "sympathetic ophthalmia"], "keywords": {"alkali burn": 4, "hyphema": 4, "vossius ring": 4, "commotio retinae": 4, "berlin edema": 4, "sympathetic ophthalmia": 4, "dalen fuchs": 4, "chalcosis": 4, "siderosis bulbi": 4, "seidel test": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "NPCB, Vitamin A Deficiency & Causes of Blindness", "allow_rx": true, "topic_aliases": ["community ophthalmology", "npcb", "vitamin a", "blindness"], "keywords": {"npcb": 4, "xerophthalmia": 4, "bitot spots": 4, "keratomalacia": 4, "night blindness": 4, "vision 2020": 4, "blindness": 4, "snellen": 4, "who definition": 4, "eye bank": 4}}
+          ]
+        }
+      ]
+    },
+    "MEDI": {
+      "subject_name": "General Medicine",
+      "units": [
+        {
+          "unit_id": "U1",
+          "title": "Cardiology",
+          "tagline": "Heart failure, cardiomyopathies, ACS/STEMI, arrhythmias, valvular disease & IE",
+          "accent_color": "#C0392B",
+          "cbme_refs": ["IM1.1", "IM2.1"],
+          "submodules": [
+            {"sm_id": "SM-01", "unit_id": "U1", "title": "Heart Failure, Cardiomyopathies & Pericardial Disease", "allow_rx": true, "topic_aliases": ["heart failure", "cardiomyopathy", "pericardium", "pericarditis"], "keywords": {"heart failure": 4, "hfref": 4, "cardiomyopathy": 4, "hypertrophic": 3, "takotsubo": 4, "pericarditis": 4, "cardiac tamponade": 4, "beck triad": 4, "pulsus paradoxus": 4, "constrictive pericarditis": 4, "kussmaul": 4, "bnp": 3}},
+            {"sm_id": "SM-02", "unit_id": "U1", "title": "Coronary Artery Disease, ACS & STEMI Management", "allow_rx": true, "topic_aliases": ["coronary artery disease", "ischemic heart disease", "stemi", "acs"], "keywords": {"stemi": 4, "nstemi": 4, "myocardial infarction": 4, "troponin": 4, "pci": 4, "thrombolysis": 4, "prinzmetal": 4, "dressler": 4, "papillary muscle": 3, "Killip": 4, "timi": 4, "grace": 3}},
+            {"sm_id": "SM-03", "unit_id": "U1", "title": "Cardiac Arrhythmias, ECG & Channelopathies", "allow_rx": true, "topic_aliases": ["arrhythmias", "ecg", "cardiology"], "keywords": {"atrial fibrillation": 4, "cha2ds2": 4, "wpw": 4, "delta wave": 4, "svt": 4, "vt": 4, "torsades": 4, "brugada": 4, "long qt": 4, "mobitz": 4, "wenckebach": 4, "complete heart block": 4, "cardioversion": 3}},
+            {"sm_id": "SM-04", "unit_id": "U1", "title": "Valvular Heart Disease, Infective Endocarditis & Hypertension", "allow_rx": true, "topic_aliases": ["valvular heart disease", "infective endocarditis", "hypertension", "rheumatic fever"], "keywords": {"mitral stenosis": 4, "mitral regurgitation": 4, "aortic stenosis": 4, "gallavardin": 4, "aortic regurgitation": 4, "austin flint": 4, "infective endocarditis": 4, "duke criteria": 4, "osler node": 4, "hypertensive emergency": 4, "jvp": 3, "jones criteria": 4}}
+          ]
+        },
+        {
+          "unit_id": "U2",
+          "title": "Pulmonology & Critical Care",
+          "tagline": "Asthma/COPD, pneumonia, ILD, pneumoconiosis, pleural disease, PE & ARDS",
+          "accent_color": "#1A5276",
+          "cbme_refs": ["IM3.1", "IM4.1"],
+          "submodules": [
+            {"sm_id": "SM-05", "unit_id": "U2", "title": "Obstructive Airways: Asthma, COPD & Bronchiectasis", "allow_rx": true, "topic_aliases": ["obstructive lung", "asthma", "copd", "bronchiectasis"], "keywords": {"asthma": 4, "copd": 4, "gold criteria": 4, "fev1": 3, "bronchiectasis": 4, "kartagener": 3, "abpa": 4, "allergic bronchopulmonary": 4, "status asthmaticus": 4, "pulsus paradoxus": 3}},
+            {"sm_id": "SM-06", "unit_id": "U2", "title": "Pneumonia, Interstitial Lung Disease & Pneumoconiosis", "allow_rx": true, "topic_aliases": ["pulmonology", "respiratory", "pneumonia", "ild", "tuberculosis"], "keywords": {"community acquired pneumonia": 4, "curb 65": 4, "sarcoidosis": 4, "lofgren": 4, "idiopathic pulmonary fibrosis": 4, "uip": 4, "hypersensitivity pneumonitis": 4, "silicosis": 4, "asbestosis": 4, "lung abscess": 3}},
+            {"sm_id": "SM-07", "unit_id": "U2", "title": "Pleural Effusion, Pneumothorax, PE & ARDS/Ventilation", "allow_rx": true, "topic_aliases": ["pleura", "pulmonary embolism", "ards", "critical care"], "keywords": {"light criteria": 4, "pleural effusion": 4, "empyema": 4, "pneumothorax": 4, "pulmonary embolism": 4, "wells score": 4, "d dimer": 3, "ards": 4, "berlin criteria": 4, "peep": 4, "pulmonary hypertension": 4}}
+          ]
+        },
+        {
+          "unit_id": "U3",
+          "title": "Nephrology, Fluids & Electrolytes",
+          "tagline": "Sodium/potassium/acid-base disorders, AKI/CKD/RRT & glomerular/tubular syndromes",
+          "accent_color": "#117A65",
+          "cbme_refs": ["IM9.1", "IM10.1"],
+          "submodules": [
+            {"sm_id": "SM-08", "unit_id": "U3", "title": "Sodium, Potassium, Calcium & Acid-Base Disorders", "allow_rx": true, "topic_aliases": ["electrolytes", "acid base", "hyponatremia", "hyperkalemia"], "keywords": {"hyponatremia": 4, "osmotic demyelination": 4, "hypernatremia": 4, "hyperkalemia": 4, "hypokalemia": 4, "u wave": 4, "anion gap": 4, "winters": 4, "osmolar gap": 4, "metabolic alkalosis": 4, "respiratory acidosis": 4}},
+            {"sm_id": "SM-09", "unit_id": "U3", "title": "AKI, CKD & Renal Replacement Therapy", "allow_rx": true, "topic_aliases": ["aki", "ckd", "renal failure", "dialysis"], "keywords": {"acute kidney injury": 4, "fena": 4, "muddy brown": 4, "acute tubular necrosis": 4, "chronic kidney disease": 4, "kdigo": 4, "hemodialysis": 4, "peritoneal dialysis": 4, "osteodystrophy": 4, "contrast nephropathy": 3, "hepatorenal": 4}},
+            {"sm_id": "SM-10", "unit_id": "U3", "title": "Glomerulonephritis, Nephrotic Syndrome & RTA", "allow_rx": true, "topic_aliases": ["nephrology", "glomerulonephritis", "nephrotic", "rta"], "keywords": {"nephrotic syndrome": 4, "nephritic": 4, "iga nephropathy": 4, "rpgn": 4, "renal tubular acidosis": 4, "fanconi": 4, "bartter": 4, "gitelman": 4, "liddle": 4, "polycystic kidney": 3, "lupus nephritis": 4}}
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "title": "Gastroenterology & Hepatology",
+          "tagline": "Esophagus/PUD/GI bleed, malabsorption/IBD, viral/autoimmune hepatitis & cirrhosis",
+          "accent_color": "#884EA0",
+          "cbme_refs": ["IM5.1", "IM15.1"],
+          "submodules": [
+            {"sm_id": "SM-11", "unit_id": "U4", "title": "Esophagus, PUD, H. pylori & GI Bleeding", "allow_rx": true, "topic_aliases": ["gastroenterology", "esophagus", "peptic ulcer", "gi bleed"], "keywords": {"achalasia": 4, "gerd": 4, "barrett": 4, "peptic ulcer": 4, "h pylori": 4, "zollinger ellison": 4, "upper gi bleed": 4, "rockall": 4, "variceal bleed": 4, "terlipressin": 3, "dieulafoy": 4}},
+            {"sm_id": "SM-12", "unit_id": "U4", "title": "Malabsorption, IBD & Colorectal Disorders", "allow_rx": true, "topic_aliases": ["ibd", "malabsorption", "celiac", "diarrhea"], "keywords": {"celiac disease": 4, "anti ttg": 4, "tropical sprue": 4, "whipple": 4, "crohn": 4, "ulcerative colitis": 4, "toxic megacolon": 4, "irritable bowel": 4, "rome iv": 4, "clostridioides": 3}},
+            {"sm_id": "SM-13", "unit_id": "U4", "title": "Viral Hepatitis, Autoimmune/Metabolic Liver Disease", "allow_rx": true, "topic_aliases": ["hepatology", "hepatitis", "liver"], "keywords": {"hepatitis b": 4, "hepatitis c": 4, "autoimmune hepatitis": 4, "primary biliary cholangitis": 4, "primary sclerosing": 4, "wilson disease": 4, "kayser fleischer": 4, "hemochromatosis": 4, "nafld": 4, "meld": 4}},
+            {"sm_id": "SM-14", "unit_id": "U4", "title": "Cirrhosis, Portal Hypertension, Ascites & Pancreatitis", "allow_rx": true, "topic_aliases": ["cirrhosis", "portal hypertension", "ascites", "pancreatitis"], "keywords": {"cirrhosis": 4, "portal hypertension": 4, "saag": 4, "spontaneous bacterial peritonitis": 4, "hepatic encephalopathy": 4, "lactulose": 3, "budd chiari": 4, "acute pancreatitis": 4, "ranson": 4, "chronic pancreatitis": 4}}
+          ]
+        },
+        {
+          "unit_id": "U5",
+          "title": "Endocrinology & Metabolism",
+          "tagline": "Pituitary/SIADH, thyroid emergencies, adrenal/parathyroid & diabetes/DKA",
+          "accent_color": "#D4AC0D",
+          "cbme_refs": ["IM11.1", "IM12.1"],
+          "submodules": [
+            {"sm_id": "SM-15", "unit_id": "U5", "title": "Pituitary, Prolactinoma, Acromegaly & SIADH/DI", "allow_rx": true, "topic_aliases": ["pituitary", "siadh", "diabetes insipidus"], "keywords": {"prolactinoma": 4, "cabergoline": 3, "acromegaly": 4, "igf 1": 4, "sheehan": 4, "empty sella": 4, "siadh": 4, "diabetes insipidus": 4, "water deprivation": 4, "hypopituitarism": 4}},
+            {"sm_id": "SM-16", "unit_id": "U5", "title": "Thyroid Disorders & Endocrine Emergencies", "allow_rx": true, "topic_aliases": ["thyroid", "endocrinology"], "keywords": {"graves disease": 4, "thyroid storm": 4, "burch wartofsky": 4, "myxedema coma": 4, "subacute thyroiditis": 4, "de quervain": 4, "sick euthyroid": 4, "amiodarone thyroid": 4}},
+            {"sm_id": "SM-17", "unit_id": "U5", "title": "Adrenal (Cushing/Addison/Pheo) & Parathyroid/Calcium", "allow_rx": true, "topic_aliases": ["adrenal", "parathyroid", "calcium", "cushing"], "keywords": {"cushing syndrome": 4, "dexamethasone suppression": 4, "addison disease": 4, "cosyntropin": 4, "conn syndrome": 4, "pheochromocytoma": 4, "metanephrines": 4, "hyperparathyroidism": 4, "hypoparathyroidism": 4, "chvostek": 4, "trousseau": 4}},
+            {"sm_id": "SM-18", "unit_id": "U5", "title": "Diabetes Mellitus, DKA, HHS & Metabolic Syndrome", "allow_rx": true, "topic_aliases": ["diabetes mellitus", "dka", "hhs"], "keywords": {"diabetic ketoacidosis": 4, "dka": 4, "hhs": 4, "hyperosmolar": 4, "hba1c": 4, "mody": 4, "lada": 4, "somogyi": 4, "dawn phenomenon": 4, "diabetic nephropathy": 3, "hypoglycemia": 4, "whipple triad": 4}}
+          ]
+        },
+        {
+          "unit_id": "U6",
+          "title": "Neurology",
+          "tagline": "Stroke/headache, seizures/CNS infections, movement/dementia & NMJ/neuropathy",
+          "accent_color": "#5D7A96",
+          "cbme_refs": ["IM17.1", "IM18.1", "IM19.1"],
+          "submodules": [
+            {"sm_id": "SM-19", "unit_id": "U6", "title": "Stroke, TIA, Intracranial Hemorrhage & Headache", "allow_rx": true, "topic_aliases": ["neurology", "stroke", "cerebrovascular", "headache"], "keywords": {"ischemic stroke": 4, "nihss": 4, "alteplase": 3, "subarachnoid hemorrhage": 4, "thunderclap": 4, "migraine": 4, "cluster headache": 4, "trigeminal neuralgia": 4, "raised icp": 3, "cerebral venous thrombosis": 4}},
+            {"sm_id": "SM-20", "unit_id": "U6", "title": "Seizures, Epilepsy & CNS Infections", "allow_rx": true, "topic_aliases": ["seizures", "epilepsy", "meningitis", "encephalitis"], "keywords": {"status epilepticus": 4, "absence seizure": 4, "juvenile myoclonic": 4, "west syndrome": 3, "bacterial meningitis": 4, "herpes encephalitis": 4, "tb meningitis": 4, "neurocysticercosis": 4, "brain abscess": 4}},
+            {"sm_id": "SM-21", "unit_id": "U6", "title": "Movement Disorders, Dementia & Demyelinating Disease", "allow_rx": true, "topic_aliases": ["movement disorders", "parkinson", "dementia", "multiple sclerosis"], "keywords": {"parkinson": 4, "progressive supranuclear": 4, "multiple system atrophy": 4, "huntington": 4, "alzheimer": 4, "lewy body": 4, "normal pressure hydrocephalus": 4, "multiple sclerosis": 4, "nmo": 4, "aquaporin 4": 4}},
+            {"sm_id": "SM-22", "unit_id": "U6", "title": "Neuromuscular Junction, Neuropathies & Myopathies", "allow_rx": true, "topic_aliases": ["neuromuscular", "neuropathy", "myopathy", "guillain barre"], "keywords": {"myasthenia gravis": 4, "lambert eaton": 4, "guillain barre": 4, "albuminocytologic": 4, "cidp": 4, "amyotrophic lateral sclerosis": 4, "motor neuron": 4, "polymyositis": 4, "dermatomyositis": 3, "syringomyelia": 4}}
+          ]
+        },
+        {
+          "unit_id": "U7",
+          "title": "Rheumatology, Hematology & Infectious Diseases",
+          "tagline": "RA/SLE/spondyloarthritis, systemic vasculitis, hematology & FUO/HIV/tropical",
+          "accent_color": "#D35400",
+          "cbme_refs": ["IM7.1", "IM22.1", "IM25.1"],
+          "submodules": [
+            {"sm_id": "SM-23", "unit_id": "U7", "title": "RA, SLE, Spondyloarthropathies & Crystal Arthropathies", "allow_rx": true, "topic_aliases": ["rheumatology", "arthritis", "sle", "gout"], "keywords": {"rheumatoid arthritis": 4, "anti ccp": 4, "felty": 4, "sle": 4, "ankylosing spondylitis": 4, "psoriatic arthritis": 4, "reactive arthritis": 4, "gout": 4, "pseudogout": 4, "sjogren": 4, "scleroderma": 4}},
+            {"sm_id": "SM-24", "unit_id": "U7", "title": "Systemic Vasculitis & Connective Tissue Diseases", "allow_rx": true, "topic_aliases": ["vasculitis", "connective tissue"], "keywords": {"anca": 4, "granulomatosis with polyangiitis": 4, "egpa": 4, "microscopic polyangiitis": 4, "polyarteritis nodosa": 4, "takayasu": 4, "giant cell arteritis": 4, "behcet": 4, "igg4": 4, "antiphospholipid": 4}},
+            {"sm_id": "SM-25", "unit_id": "U7", "title": "Anemias, Leukemias, Lymphomas & Coagulopathies", "allow_rx": true, "topic_aliases": ["hematology", "anemia", "leukemia", "lymphoma"], "keywords": {"aplastic anemia": 4, "autoimmune hemolytic": 4, "warm antibody": 4, "sickle cell crisis": 4, "acute myeloid leukemia": 4, "chronic myeloid": 4, "multiple myeloma": 4, "hlh": 4, "tumor lysis": 4, "thrombocytopenia": 4, "hit": 4}},
+            {"sm_id": "SM-26", "unit_id": "U7", "title": "Fever of Unknown Origin, Sepsis, HIV & Tropical Infections", "allow_rx": true, "topic_aliases": ["infectious diseases", "hiv", "sepsis", "fuo", "tropical"], "keywords": {"sepsis": 4, "qsofa": 4, "fever of unknown origin": 4, "opportunistic": 4, "pneumocystis": 4, "cryptococcal": 4, "malaria": 4, "dengue": 4, "enteric fever": 4, "leptospirosis": 4, "scrub typhus": 4, "melioidosis": 4}}
+          ]
+        }
+      ]
+    },

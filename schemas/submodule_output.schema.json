@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MedAtlasSubModuleSynthesis",
+  "description": "Strict schema enforced on GPT-OSS 120B worker outputs for compiling both Full Visual Study and Rapid Revision (~32% length) modules.",
+  "type": "object",
+  "required": [
+    "sm_id",
+    "unit_id",
+    "subject_code",
+    "title",
+    "essence",
+    "cbme_codes",
+    "intro_paragraphs",
+    "irreducible_core",
+    "clinical_bridge",
+    "pyq_traps",
+    "food_for_thought",
+    "clinical_pearl",
+    "mnemonic",
+    "pharmacology_or_interventions",
+    "clinical_scenario",
+    "cross_references",
+    "discrimination_edges"
+  ],
+  "properties": {
+    "sm_id": {"type": "string", "pattern": "^SM-[0-9]{2}$"},
+    "unit_id": {"type": "string"},
+    "subject_code": {"type": "string"},
+    "title": {"type": "string"},
+    "essence": {"type": "string", "description": "One-sentence high-yield framing italicized under header."},
+    "cbme_codes": {"type": "array", "items": {"type": "string"}},
+    "intro_paragraphs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Included in Visual mode; stripped automatically in RAPID mode."
+    },
+    "irreducible_core": {
+      "type": "object",
+      "required": ["summary_flow", "tables", "kv_blocks", "examined_alerts"],
+      "properties": {
+        "summary_flow": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "sublabel", "tone"],
+            "properties": {
+              "label": {"type": "string"},
+              "sublabel": {"type": "string"},
+              "tone": {"type": "string", "enum": ["default", "red", "green", "purple", "gold", "teal", "grey"]}
+            }
+          }
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["heading", "columns", "rows"],
+            "properties": {
+              "heading": {"type": "string"},
+              "columns": {"type": "array", "items": {"type": "string"}},
+              "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}
+            }
+          }
+        },
+        "kv_blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["heading", "pairs"],
+            "properties": {
+              "heading": {"type": "string"},
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["key", "value"],
+                  "properties": {"key": {"type": "string"}, "value": {"type": "string"}}
+                }
+              }
+            }
+          }
+        },
+        "examined_alerts": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "clinical_bridge": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Bedside workup logic; included in Visual mode, stripped in RAPID mode."
+    },
+    "pyq_traps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trap_title", "discriminator_rule", "source_qids"],
+        "properties": {
+          "trap_title": {"type": "string"},
+          "discriminator_rule": {"type": "string"},
+          "is_negative_stem": {"type": "boolean"},
+          "source_qids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "food_for_thought": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "First-principles / historical insight; Visual mode only."
+    },
+    "clinical_pearl": {"type": "string"},
+    "mnemonic": {
+      "type": "object",
+      "required": ["phrase", "imagery", "mappings"],
+      "properties": {
+        "phrase": {"type": "string"},
+        "imagery": {"type": "string"},
+        "mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["token", "meaning"],
+            "properties": {"token": {"type": "string"}, "meaning": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "pharmacology_or_interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent_or_procedure", "role", "caution_or_contraindication"],
+        "properties": {
+          "agent_or_procedure": {"type": "string"},
+          "role": {"type": "string"},
+          "caution_or_contraindication": {"type": "string"}
+        }
+      }
+    },
+    "clinical_scenario": {
+      "type": "object",
+      "required": ["title", "vignette_paragraphs", "resolution_headline", "resolution_paragraphs"],
+      "properties": {
+        "title": {"type": "string"},
+        "vignette_paragraphs": {"type": "array", "items": {"type": "string"}},
+        "resolution_headline": {"type": "string"},
+        "resolution_paragraphs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "cross_references": {"type": "array", "items": {"type": "string"}},
+    "discrimination_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept_a", "concept_b", "target_subject_or_unit", "discriminator_summary", "qids"],
+        "properties": {
+          "concept_a": {"type": "string"},
+          "concept_b": {"type": "string"},
+          "target_subject_or_unit": {"type": "string"},
+          "discriminator_summary": {"type": "string"},
+          "qids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

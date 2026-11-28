@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MedAtlasSubjectUnifiedMap",
+  "description": "Strict schema enforced on Gemini Neon Hydrogen outputs for generating interactive Subject Unified Maps, SVG Constellation Graphs, Cascade Chains, Intervention Matrices, and 30-Second Speed References.",
+  "type": "object",
+  "required": [
+    "subject_code",
+    "subject_name",
+    "subtitle",
+    "stats",
+    "units",
+    "graph_nodes",
+    "graph_edges",
+    "cross_unit_discriminations",
+    "integration_case_chains",
+    "intervention_map",
+    "cbme_competencies",
+    "speed_reference_cards",
+    "operating_rules"
+  ],
+  "properties": {
+    "subject_code": {"type": "string"},
+    "subject_name": {"type": "string"},
+    "subtitle": {"type": "string"},
+    "stats": {
+      "type": "object",
+      "required": ["units", "submodules", "questions", "clinical_cases", "cbme_competencies", "atomic_facts"],
+      "properties": {
+        "units": {"type": "integer"},
+        "submodules": {"type": "integer"},
+        "questions": {"type": "integer"},
+        "clinical_cases": {"type": "integer"},
+        "cbme_competencies": {"type": "integer"},
+        "atomic_facts": {"type": "integer"}
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "title", "tagline", "accent_color", "submodule_tags", "question_count", "cbme_refs"],
+        "properties": {
+          "unit_id": {"type": "string"},
+          "title": {"type": "string"},
+          "tagline": {"type": "string"},
+          "accent_color": {"type": "string"},
+          "submodule_tags": {"type": "array", "items": {"type": "string"}},
+          "question_count": {"type": "integer"},
+          "cbme_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "graph_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "unit_id", "weight", "color"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "unit_id": {"type": "string"},
+          "weight": {"type": "number"},
+          "color": {"type": "string"}
+        }
+      }
+    },
+    "graph_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "concept_pair", "why_link_matters", "pyq_count"],
+        "properties": {
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "concept_pair": {"type": "string"},
+          "why_link_matters": {"type": "string"},
+          "pyq_count": {"type": "integer"}
+        }
+      }
+    },
+    "cross_unit_discriminations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept", "unit_a", "unit_b", "why_link_matters"],
+        "properties": {
+          "concept": {"type": "string"},
+          "unit_a": {"type": "string"},
+          "unit_b": {"type": "string"},
+          "why_link_matters": {"type": "string"}
+        }
+      }
+    },
+    "integration_case_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "title", "accent_color", "steps"],
+        "properties": {
+          "unit_id": {"type": "string"},
+          "title": {"type": "string"},
+          "accent_color": {"type": "string"},
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["sm_ref", "decision_point"],
+              "properties": {"sm_ref": {"type": "string"}, "decision_point": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "intervention_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "mechanism_summary", "units_touched"],
+        "properties": {
+          "name": {"type": "string"},
+          "mechanism_summary": {"type": "string"},
+          "units_touched": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "cbme_competencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "description", "level", "core", "certifiable", "units"],
+        "properties": {
+          "code": {"type": "string"},
+          "description": {"type": "string"},
+          "level": {"type": "string"},
+          "core": {"type": "boolean"},
+          "certifiable": {"type": "boolean"},
+          "units": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "speed_reference_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "title", "accent_color", "anchors"],
+        "properties": {
+          "unit_id": {"type": "string"},
+          "title": {"type": "string"},
+          "accent_color": {"type": "string"},
+          "anchors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "operating_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "headline", "detail", "accent_color"],
+        "properties": {
+          "unit_id": {"type": "string"},
+          "headline": {"type": "string"},
+          "detail": {"type": "string"},
+          "accent_color": {"type": "string"}
+        }
+      }
+    }
+  }
+}
